@@ -17,41 +17,57 @@ Plataforma educativa de la Unidad Educativa San Agustín para acercarse a la Len
 ## Estructura del proyecto
 
 ```
-index.html              Estructura de la página (única página; el contenido se dibuja con JavaScript)
-css/
-  styles.css            Estilos generales (secciones 0 a 8; el orden importa)
-  movil.css             Ajustes para teléfono y tablet, vertical y horizontal (se carga después de styles.css)
-js/
-  tema.js               Modo claro/oscuro (se carga primero para evitar el parpadeo blanco)
-  datos.js              TODO el contenido: videos, alfabeto, módulos de teoría, preguntas
-  app.js                Lógica principal: navegación, páginas, cuestionario, buscador, modo clase
-  visor-letras.js       Visor ampliado del abecedario (teclado, deslizar, pantalla completa)
-  visor-glosario.js     Lector por secciones del Glosario LSEC (zoom, pantalla completa)
-  identidad.js          Elementos institucionales: frases de San Agustín y lema del colegio
-sw.js                   Modo sin conexión (service worker): guarda la plataforma en el teléfono
-manifest.webmanifest    Datos para «Instalar / Añadir a la pantalla de inicio» (nombre, colores, íconos)
-assets/
-  images/               Escudo, ilustraciones y recortes del abecedario (alfabeto/ y alfabeto/mini/)
-  fondos/               Fondos decorativos SVG por sección
-  documentos/paginas/   Las 50 páginas del glosario como imágenes (pNN grande, tNN miniatura)
-    m/                  Versión liviana (1800 px) de cada página: la usan teléfono y tablet; con zoom se carga la grande
+LSEC-main/
+├─ index.html               Estructura de la página (única página; el contenido se dibuja con JavaScript)
+├─ sw.js                    Modo sin conexión (service worker). Debe quedar en la raíz
+├─ manifest.webmanifest     Datos para «Instalar / Añadir a la pantalla de inicio»
+├─ README.md                Esta guía
+│
+├─ css/                     Estilos
+│  ├─ styles.css            Generales: colores, tipografía, estructura, componentes y secciones
+│  ├─ iconos.css            Íconos (máscaras SVG) de menú, tarjetas y temas
+│  ├─ visores.css           Glosario con zoom/pantalla completa y visor ampliado del abecedario
+│  └─ movil.css             Teléfono y tablet (se carga al final)
+│
+├─ js/                      Código, agrupado por función
+│  ├─ nucleo/               tema.js (modo claro/oscuro) · app.js (navegación y páginas) · identidad.js (frases y lema)
+│  ├─ datos/                datos.js (TODO el contenido) · preguntas-actividades.js (banco de preguntas)
+│  ├─ chatbot/              chatbot.js (interfaz) · chatbot-config.js (URL pública del Worker)
+│  └─ visores/              visor-letras.js (abecedario ampliado) · visor-glosario.js (lector del glosario)
+│
+├─ assets/                  Imágenes y recursos
+│  ├─ images/
+│  │  ├─ logos/             Escudo del colegio e íconos de la app
+│  │  ├─ ilustraciones/     Ilustraciones sueltas
+│  │  ├─ san-agustin/       Retratos, vitrales y pinturas de San Agustín (con CREDITOS.md)
+│  │  └─ alfabeto/          Una imagen por letra (y mini/ con las versiones livianas)
+│  ├─ fondos/
+│  │  ├─ arcos/             Trama de arcos (Inicio)
+│  │  ├─ tramas/            Una trama de fondo por sección (incluye la de robots del Chatbot)
+│  │  ├─ ilustraciones/     Ilustración SVG de cada sección
+│  │  └─ adornos/           Rayos, adorno de sección y trama del menú
+│  └─ documentos/paginas/   Las páginas del glosario como imágenes (pNN grande, tNN miniatura)
+│
+├─ cloudflare-worker/       Servidor del chatbot (worker.js) e INSTRUCCIONES.md
+└─ docs/                    Notas internas del proyecto (estado del chatbot, progreso del rediseño)
 ```
 
-Los scripts usan `defer` y deben cargarse en este orden: `datos.js` → `app.js` → `visor-letras.js` → `visor-glosario.js` → `identidad.js`.
+Los scripts usan `defer` y deben cargarse en este orden (así está en `index.html`): `datos/datos.js` → `datos/preguntas-actividades.js` → `chatbot/chatbot-config.js` → `chatbot/chatbot.js` → `nucleo/app.js` → `visores/visor-letras.js` → `visores/visor-glosario.js` → `nucleo/identidad.js`. `nucleo/tema.js` va primero y sin `defer`.
 
 ## Cómo editar el contenido
-- **Textos, videos, módulos de «Aprende LSEC» y preguntas:** edita solo `js/datos.js`.
-- **Secciones del glosario:** lista `SECTIONS` al inicio de `js/visor-glosario.js`.
-- **Colores y estilos:** `css/styles.css`. Cada sección puede ajustar a la anterior; los ajustes de teléfono y tablet están en `css/movil.css`, que debe cargarse después de `styles.css`.
+- **Textos, videos, módulos de «Aprende LSEC» y preguntas:** edita solo `js/datos/datos.js`.
+- **Secciones del glosario:** lista `SECTIONS` al inicio de `js/visores/visor-glosario.js`.
+- **Colores y estilos:** `css/styles.css` (las fichas de color están en la sección 0, arriba del archivo). Orden de carga en `index.html`: `styles.css` → `iconos.css` → `visores.css` → `movil.css`.
+- **Imágenes de San Agustín:** `assets/images/san-agustin/` (`retrato.webp`, `vitral.webp`, `escritorio.webp`, `medallon.webp`, `pintura-hero.webp` = pintura de la portada, fundida con el fondo mediante máscaras CSS). Para cambiar una, reemplaza el archivo conservando el nombre; las ventanas en arco recortan la imagen sin deformarla.
 - **Imagen de una letra:** reemplaza el archivo en `assets/images/alfabeto/` conservando el nombre exacto (`a.png`, `ch.png`, `ñ.png`, `ll.png`, `rr.png`…). Si existe `assets/images/alfabeto/hd/<letra>.png`, el visor la usa automáticamente.
-- **Escudo:** `logo-san-agustin.png` es el original en alta resolución (980 × 1090, fondo transparente). La página usa `logo-san-agustin-256.png`, una copia liviana para los tamaños reales en pantalla. Si cambias el escudo, genera de nuevo la copia de 256 px de ancho.
+- **Escudo:** `assets/images/logos/logo-san-agustin.png` es el original en alta resolución (980 × 1090, fondo transparente). La página usa `logo-san-agustin-256.png`, una copia liviana para los tamaños reales en pantalla. Si cambias el escudo, genera de nuevo la copia de 256 px de ancho.
 
 ## Funciones
 - Navegación entre secciones desde el menú lateral y las tarjetas de inicio.
 - Abecedario con 30 fichas (incluye CH, LL y RR), selección, vista ampliada y botones anterior/siguiente.
 - Videoteca con miniaturas, reproductores bajo demanda, buscador por tema y enlace alternativo a YouTube.
-- 30 módulos en «Aprende LSEC» que se abren en ventanas de lectura, con «Para conversar en clase» (3 preguntas propias por lectura, en `theoryPrompts` de `js/datos.js`) y actividad breve.
-- Actividades: tres juegos con ícono propio (Verdadero o falso, Opción múltiple y Adivina la seña). Cada partida sortea 10 al azar de un banco de 100 en Verdadero o falso y en Opción múltiple (en Adivina la seña, 10 de las 30 letras; las preguntas adicionales están en `js/preguntas-actividades.js`), mezcla las respuestas y evita repetir las de la partida anterior. Para cambiar el tamaño de la partida, edita `ACTIVITY_ROUND_SIZE` en `js/app.js`.
+- 30 módulos en «Aprende LSEC» que se abren en ventanas de lectura, con «Para conversar en clase» (3 preguntas propias por lectura, en `theoryPrompts` de `js/datos/datos.js`) y actividad breve.
+- Actividades: tres juegos con ícono propio (Verdadero o falso, Opción múltiple y Adivina la seña). Cada partida sortea 10 al azar de un banco de 100 en Verdadero o falso y en Opción múltiple (en Adivina la seña, 10 de las 30 letras; las preguntas adicionales están en `js/datos/preguntas-actividades.js`), mezcla las respuestas y evita repetir las de la partida anterior. Para cambiar el tamaño de la partida, edita `ACTIVITY_ROUND_SIZE` en `js/nucleo/app.js`.
 - Cultura e inclusión (seis temas) y «El proyecto» (propósito, objetivos, dedicatoria y agradecimientos).
 - Glosario LSEC: las 50 páginas del PDF por secciones, con zoom y pantalla completa.
 - Buscador general, modo oscuro, modo clase, menú adaptable a celular e impresión.
@@ -100,3 +116,14 @@ El contenido se genera con JavaScript. Si ves el menú pero el centro vacío:
 
 
 
+
+
+## Chatbot LSEC (integración añadida)
+La sección Chatbot LSEC se integró en la versión actual sin reemplazar el diseño ni los módulos más recientes.
+- Entrada en el menú lateral, justo debajo de «Actividades», y tarjeta de acceso desde Inicio.
+- Interfaz en `js/chatbot/chatbot.js`; la URL pública del Worker se configura en `js/chatbot/chatbot-config.js`.
+- La clave de Gemini debe permanecer como secreto `GEMINI_API_KEY` en Cloudflare.
+- Código del servidor e instrucciones: `cloudflare-worker/`.
+- Tras integrar el chatbot, `sw.js` utiliza la versión `lsec-v23`.
+
+La conexión con el Worker y las respuestas de Gemini fueron comprobadas en la prueba realizada durante la integración. Esta copia contiene la URL del Worker en `js/chatbot/chatbot-config.js`. Antes de publicar esta versión, confirma que el Worker desplegado tenga `SITE_ORIGIN` configurado con el dominio exacto de la web. Consulta `CHATBOT_LSEC_ESTADO.md` y `cloudflare-worker/INSTRUCCIONES.md`.

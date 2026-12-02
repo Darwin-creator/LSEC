@@ -37,13 +37,14 @@ function go(page) {
   if (page === "actividades" && currentPage !== "actividades" && typeof activitiesState !== "undefined") activitiesState.view = "menu";
   currentPage = page;
   document.querySelectorAll(".nav-link").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
-  document.getElementById("pageCrumb").textContent = { inicio: "Inicio", alfabeto: "Abecedario", videoteca: "Videoteca", teoria: "Aprende LSEC", actividades: "Actividades", cultura: "Cultura e inclusión", proyecto: "El proyecto", glosario: "Glosario LSEC" }[page];
+  document.getElementById("pageCrumb").textContent = { inicio: "Inicio", alfabeto: "Abecedario", videoteca: "Videoteca", teoria: "Aprende LSEC", actividades: "Actividades", cultura: "Cultura e inclusión", chatbot: "Chatbot LSEC", proyecto: "El proyecto", glosario: "Glosario LSEC" }[page];
   document.getElementById("sidebar").classList.remove("open");
   if (page === "alfabeto") warmLetterImages();
   render();
   /* En teléfono y tablet el salto arriba es inmediato (el CSS tiene scroll suave y tardaba casi un segundo). */
   const instant = window.matchMedia("(max-width:1024px), (pointer:coarse)").matches;
   window.scrollTo({ top: 0, behavior: instant ? "instant" : "auto" });
+  if (page === "chatbot" && window.chatbotScrollToLast) window.chatbotScrollToLast();
 }
 
 function pageIntro(kicker, title, desc, tag = "") {
@@ -52,8 +53,8 @@ function pageIntro(kicker, title, desc, tag = "") {
 
 function home() {
   return `
-<section class="hero"><div class="hero-copy"><div class="eyebrow">UNA ESCUELA MÁS INCLUSIVA</div><h1>Aprendemos<br>con las <span>manos.</span></h1><p class="lead">Un espacio para descubrir la Lengua de Señas Ecuatoriana, acercarnos a su cultura y construir una comunicación más inclusiva en nuestra comunidad educativa.</p><div class="button-row"><button class="btn btn-primary" data-go="alfabeto">Explorar el abecedario <b>→</b></button><button class="btn btn-light" data-go="teoria">Comenzar a aprender</button></div></div><div class="hero-art"><img src="assets/images/hero-illustration.svg" alt="Ilustración de dos estudiantes comunicándose con gestos amistosos"></div></section>
-<div class="stats-row"><div class="stat-card"><strong>7</strong><span>Secciones para aprender y practicar</span></div><div class="stat-card"><strong>100%</strong><span>Enfoque educativo e inclusivo</span></div><div class="stat-card"><strong>LSEC</strong><span>Contenido centrado en Ecuador</span></div></div>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">UNA ESCUELA MÁS INCLUSIVA</div><h1>Aprendemos<br>con las <span>manos.</span></h1><p class="lead">Un espacio para descubrir la Lengua de Señas Ecuatoriana, acercarnos a su cultura y construir una comunicación más inclusiva en nuestra comunidad educativa.</p><div class="button-row"><button class="btn btn-primary" data-go="alfabeto">Explorar el abecedario <b>→</b></button><button class="btn btn-light" data-go="teoria">Comenzar a aprender</button></div></div><div class="hero-art"><img src="assets/images/san-agustin/portada-vitral.webp" width="1940" height="810" alt="San Agustín de Hipona frente a un vitral verde, con manos que forman señas de la LSEC"></div></section>
+<div class="stats-row"><div class="stat-card"><strong>8</strong><span>Secciones para aprender y practicar</span></div><div class="stat-card"><strong>100%</strong><span>Enfoque educativo e inclusivo</span></div><div class="stat-card"><strong>LSEC</strong><span>Contenido centrado en Ecuador</span></div></div>
 <div class="section-head"><div><h2>Explora la plataforma</h2><p>Encuentra una forma divertida de acercarte a la LSEC.</p></div></div>
 <div class="feature-grid">
  ${feature("A", "Abecedario", "Conoce el alfabeto manual y consulta recursos audiovisuales.", "alfabeto")}
@@ -61,6 +62,7 @@ function home() {
  ${feature("▤", "Aprende LSEC", "Descubre qué es la lengua, sus elementos y su uso.", "teoria")}
  ${feature("✳", "Actividades", "Comprueba lo aprendido con preguntas y retos breves.", "actividades")}
  ${feature("♡", "Cultura e inclusión", "Conoce la importancia de la comunidad y la accesibilidad.", "cultura")}
+ ${feature("✧", "Chatbot LSEC", "Pregunta sobre lenguas de señas, historia y cultura sorda.", "chatbot")}
  ${feature("ⓘ", "El proyecto", "Conoce el propósito educativo de LSEC San Agustín.", "proyecto")}
 </div>
 <div class="callout"><div><h3>La inclusión empieza con la comunicación.</h3><p>Aprender una lengua también es acercarse a las personas y a su cultura.</p></div><button class="btn" data-go="cultura">Descubrir más →</button></div>
@@ -79,7 +81,7 @@ function resource(title, desc, url) {
 function alphabetPage() {
   return `${pageIntro("PRIMEROS PASOS", "El abecedario", "Selecciona cualquier ficha para ver el recorte de la lámina que compartiste. También puedes avanzar y retroceder entre letras.", "30 fichas visuales")}
 <div class="alphabet-layout"><section class="panel"><div class="section-head" style="margin-top:0"><div><h3>Explora las letras</h3><p>Pulsa una tarjeta para ver la imagen ampliada.</p></div></div><div class="letter-grid">${alphabet.map((l) => `<button class="letter-btn letter-tile ${selectedLetter === l ? "selected" : ""}" data-letter="${l}" aria-label="Ver letra ${l}"><img src="assets/images/alfabeto/mini/${l.toLowerCase()}.png" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${letterImage[l]}'"><span>${l.toLowerCase()}</span></button>`).join("")}</div></section>
-<section class="panel letter-detail"><span class="pill">FICHA DE LA LETRA</span><div class="big-letter">${selectedLetter.toLowerCase()}</div><h3>${["CH", "LL", "RR"].includes(selectedLetter) ? "Combinación " + selectedLetter : "Letra " + selectedLetter}</h3><div class="sign-image-wrap" data-letter-zoom title="Pulsa para ampliar"><img class="sign-image" src="${letterImage[selectedLetter]}" alt="Imagen de la seña ${selectedLetter} tomada de la lámina proporcionada" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="visual-placeholder" style="display:none">No se encontró la imagen: ${letterImage[selectedLetter]}</div><span class="zoom-badge" aria-hidden="true">⤢</span></div><p class="lead" style="font-size:11px;max-width:280px">Observa la posición de la mano y las flechas de movimiento que aparecen en la lámina.</p><button class="btn btn-primary zoom-btn" data-letter-zoom><svg class="lv-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Ampliar y pantalla completa</button><div class="letter-controls"><button class="btn btn-light" data-letter-prev ${selectedLetter === alphabet[0] ? "disabled" : ""}>← Anterior</button><button class="btn btn-light" data-letter-next ${selectedLetter === alphabet[alphabet.length - 1] ? "disabled" : ""}>Siguiente →</button></div><div class="button-row" style="justify-content:center"><a class="btn btn-primary" href="${OFFICIAL_DICT}" target="_blank" rel="noopener">Consultar diccionario LSEC ↗</a><button class="btn btn-light" data-go="videoteca">Ver videos</button></div></section></div>`;
+<section class="panel letter-detail"><span class="pill">FICHA DE LA LETRA</span><div class="big-letter">${selectedLetter.toLowerCase()}</div><h3>${["CH", "LL", "RR"].includes(selectedLetter) ? "Combinación " + selectedLetter : "Letra " + selectedLetter}</h3><div class="sign-image-wrap" data-letter-zoom title="Pulsa para ampliar"><img class="sign-image" src="${letterImage[selectedLetter]}" alt="Imagen de la seña ${selectedLetter} tomada de la lámina proporcionada" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="visual-placeholder" style="display:none">No se encontró la imagen: ${letterImage[selectedLetter]}</div><span class="zoom-badge" aria-hidden="true">⤢</span></div><p class="lead" style="font-size:11px;max-width:280px">Observa la posición de la mano y las flechas de movimiento que aparecen en la lámina.</p><button class="btn btn-primary zoom-btn" data-letter-zoom><svg class="lv-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Ampliar y pantalla completa</button><div class="letter-controls"><button class="btn btn-light" data-letter-prev>← Anterior</button><button class="btn btn-light" data-letter-next>Siguiente →</button></div><div class="button-row" style="justify-content:center"><a class="btn btn-primary" href="${OFFICIAL_DICT}" target="_blank" rel="noopener">Consultar diccionario LSEC ↗</a><button class="btn btn-light" data-go="videoteca">Ver videos</button></div></section></div>`;
 }
 
 function extraVideoCard(v, i) {
@@ -273,7 +275,7 @@ const activitiesQuestionBanks = (() => {
     mc: [...baseMc, ...selectedChallengeMc].slice(0, 30)
   };
 
-  // Preguntas adicionales (js/preguntas-actividades.js): se suman a las 30 originales
+  // Preguntas adicionales (js/datos/preguntas-actividades.js): se suman a las 30 originales
   // de cada modalidad para llegar a 100. Si ese archivo no cargara, todo sigue con las 30.
   const extra = (typeof extraActivityQuestions !== "undefined" && extraActivityQuestions) || { vf: [], mc: [] };
   const merge = (base, more) => {
@@ -408,7 +410,7 @@ function activities() {
 
 function cultura() {
   return `${pageIntro("PERSONAS, LENGUA Y COMUNIDAD", "Cultura e inclusión", "Conoce la cultura, la identidad, los derechos y las experiencias de la comunidad sorda. Esta sección propone comprender la inclusión desde el respeto y la participación, con especial atención al contexto ecuatoriano.", "Comprender para incluir")}
-<div class="culture-banner"><div><div class="eyebrow" style="color:#e7c77e">COMUNICACIÓN PARA TODOS</div><h2>La inclusión se construye en comunidad.</h2><p>Reconocer la lengua y cultura de las personas sordas significa respetar sus formas de comunicación, promover su participación y escuchar sus propias experiencias. La LSEC es una lengua viva y su comunidad debe tener un papel central en su enseñanza y difusión.</p><a class="btn btn-light" href="https://fenasec-ecu.wixsite.com/fenasec/bienvenido-a-web" target="_blank" rel="noopener">Conocer FENASEC ↗</a></div><img src="assets/images/inclusion-illustration.svg" alt="Ilustración decorativa de personas diversas compartiendo y comunicándose"></div>
+<div class="culture-banner"><div><div class="eyebrow" style="color:#e7c77e">COMUNICACIÓN PARA TODOS</div><h2>La inclusión se construye en comunidad.</h2><p>Reconocer la lengua y cultura de las personas sordas significa respetar sus formas de comunicación, promover su participación y escuchar sus propias experiencias. La LSEC es una lengua viva y su comunidad debe tener un papel central en su enseñanza y difusión.</p><a class="btn btn-light" href="https://fenasec-ecu.wixsite.com/fenasec/bienvenido-a-web" target="_blank" rel="noopener">Conocer FENASEC ↗</a></div><img src="assets/images/ilustraciones/inclusion-illustration.svg" alt="Ilustración decorativa de personas diversas compartiendo y comunicándose"></div>
 <div class="section-head"><div><h2>Explora los temas</h2><p>Abre cada tema para conocer sus ideas principales y conversar sobre cómo aplicarlas en la vida diaria.</p></div></div>
 <div class="culture-topic-grid">
 <article class="culture-topic"><div class="culture-topic-icon">◉</div><span class="activity-kicker">IDENTIDAD Y COMUNIDAD</span><h3>Cultura e identidad sorda</h3><p>La cultura sorda reúne experiencias, formas de encuentro, expresiones artísticas, asociaciones y prácticas compartidas por personas sordas. No es idéntica para todos: cada persona construye su identidad de manera propia.</p><details><summary>Leer contenido completo</summary><p>Para muchas personas sordas, la lengua de señas es un elemento central de comunicación, pertenencia y transmisión cultural. Los encuentros comunitarios, las organizaciones, el arte visual, el teatro, el deporte y las redes de apoyo crean espacios donde se comparten experiencias y conocimientos. Es importante evitar pensar en la comunidad sorda como un grupo homogéneo: existen diferencias de edad, región, trayectoria educativa, preferencias lingüísticas y experiencias personales. La mejor manera de conocer esta cultura es acercarse a sus integrantes, reconocer sus voces y respetar cómo cada persona se identifica.</p><h4>Para conversar en clase</h4><ul><li>¿Por qué una lengua también puede ser parte de una identidad cultural?</li><li>¿Cómo podemos conocer la cultura sorda sin recurrir a estereotipos?</li><li>¿Por qué es importante que las personas sordas cuenten sus propias experiencias?</li></ul></details></article>
@@ -493,7 +495,7 @@ function morphChildren(live, next) {
 
 let lastRenderedPage = null;
 function render() {
-  const pages = { inicio: home, alfabeto: alphabetPage, videoteca: videoPage, teoria: theoryPage, actividades: activities, cultura, proyecto, glosario: glosarioPage };
+  const pages = { inicio: home, alfabeto: alphabetPage, videoteca: videoPage, teoria: theoryPage, actividades: activities, cultura, chatbot: window.chatbotPage, proyecto, glosario: glosarioPage };
   const html = pages[currentPage]();
   const samePage = lastRenderedPage === currentPage && (currentPage === "alfabeto" || currentPage === "actividades") && app.firstElementChild;
   if (samePage) {
@@ -596,13 +598,13 @@ document.addEventListener("click", (e) => {
   }
   const prev = e.target.closest("[data-letter-prev]");
   if (prev) {
-    selectedLetter = alphabet[Math.max(0, alphabet.indexOf(selectedLetter) - 1)];
+    selectedLetter = alphabet[(alphabet.indexOf(selectedLetter) - 1 + alphabet.length) % alphabet.length]; // antes de la A viene la Z
     render();
     return;
   }
   const next = e.target.closest("[data-letter-next]");
   if (next) {
-    selectedLetter = alphabet[Math.min(alphabet.length - 1, alphabet.indexOf(selectedLetter) + 1)];
+    selectedLetter = alphabet[(alphabet.indexOf(selectedLetter) + 1) % alphabet.length]; // tras la Z vuelve a la A
     render();
     return;
   }
@@ -692,28 +694,6 @@ document.getElementById("mobileMenu").addEventListener("click", () => document.g
 document.getElementById("teacherMode").addEventListener("click", () => {
   document.body.classList.toggle("presentation");
   showToast(document.body.classList.contains("presentation") ? "Modo clase activado · pulsa Ctrl+P para imprimir" : "Modo clase desactivado");
-});
-
-document.getElementById("globalSearch").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    const q = e.target.value.trim().toLowerCase();
-    if (!q) return;
-    const letter = alphabet.find((x) => x.toLowerCase() === q);
-    if (letter) {
-      selectedLetter = letter;
-      go("alfabeto");
-    } else {
-      go("videoteca");
-      setTimeout(() => {
-        const inp = document.getElementById("videoSearch");
-        if (inp) {
-          inp.value = e.target.value;
-          inp.dispatchEvent(new Event("input"));
-        }
-      }, 0);
-      showToast("Buscando recursos relacionados en la videoteca.");
-    }
-  }
 });
 
 document.addEventListener("keydown", (e) => {

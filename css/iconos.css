@@ -1,0 +1,101 @@
+/* ==========================================================================
+   ICONOS · máscaras SVG (trazo uniforme, heredan el color con currentColor)
+   Cada elemento define --ic; los componentes lo pintan con mask (ver styles.css).
+   ========================================================================== */
+.nav-link[data-page=inicio] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E"); }
+.nav-link[data-page=alfabeto] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 11V6a2 2 0 0 0-4 0'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-4 0v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-4 0v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/svg%3E"); }
+.nav-link[data-page=videoteca] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='m10 9 5 3-5 3z'/%3E%3C/svg%3E"); }
+.nav-link[data-page=teoria] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E"); }
+.nav-link[data-page=glosario] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z'/%3E%3Cpath d='M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3'/%3E%3Cpath d='M9 8h6'/%3E%3C/svg%3E"); }
+.nav-link[data-page=actividades] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12.5 2.8 2.8L16 9.5'/%3E%3C/svg%3E"); }
+.nav-link[data-page=cultura] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/%3E%3C/svg%3E"); }
+.nav-link[data-page=proyecto] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E"); }
+.feature-card[data-go=inicio] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E"); }
+.feature-card[data-go=alfabeto] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 11V6a2 2 0 0 0-4 0'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-4 0v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-4 0v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/svg%3E"); }
+.feature-card[data-go=videoteca] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='m10 9 5 3-5 3z'/%3E%3C/svg%3E"); }
+.feature-card[data-go=teoria] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E"); }
+.feature-card[data-go=glosario] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z'/%3E%3Cpath d='M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3'/%3E%3Cpath d='M9 8h6'/%3E%3C/svg%3E"); }
+.feature-card[data-go=actividades] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12.5 2.8 2.8L16 9.5'/%3E%3C/svg%3E"); }
+.feature-card[data-go=cultura] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/%3E%3C/svg%3E"); }
+.feature-card[data-go=proyecto] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=indice] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M8%206h13M8%2012h13M8%2018h13'/%3E%3Cpath%20d='M3%206h.01M3%2012h.01M3%2018h.01'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=intro] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z'/%3E%3Cpath%20d='M14%203v5h5'/%3E%3Cpath%20d='M9%2013h6M9%2017h6'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=lectura] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M2%2012s3.6-7%2010-7%2010%207%2010%207-3.6%207-10%207S2%2012%202%2012z'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='3'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=cuerpo] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='5'%20r='2.5'/%3E%3Cpath%20d='M12%208.5V15'/%3E%3Cpath%20d='M6%2010.5l6-2%206%202'/%3E%3Cpath%20d='M9%2021l3-6%203%206'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=alfabeto] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M18%2011V6a2%202%200%200%200-4%200'/%3E%3Cpath%20d='M14%2010V4a2%202%200%200%200-4%200v2'/%3E%3Cpath%20d='M10%2010.5V6a2%202%200%200%200-4%200v8'/%3E%3Cpath%20d='M18%208a2%202%200%201%201%204%200v6a8%208%200%200%201-8%208h-2c-2.8%200-4.5-.86-6-2.34l-3.6-3.6a2%202%200%200%201%202.83-2.82L7%2015'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=glosario] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%2019.5A2.5%202.5%200%200%201%206.5%2017H20V3H6.5A2.5%202.5%200%200%200%204%205.5z'/%3E%3Cpath%20d='M4%2019.5A2.5%202.5%200%200%200%206.5%2022H20v-5'/%3E%3Cpath%20d='M9.5%2013%2012%206.5%2014.5%2013'/%3E%3Cpath%20d='M10.4%2011h3.2'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=expresiones] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M21%2012a8%208%200%200%201-11.6%207.1L3%2021l1.9-5.4A8%208%200%201%201%2021%2012z'/%3E%3Cpath%20d='M8.5%2012h.01M12%2012h.01M15.5%2012h.01'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=dias] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='5'%20width='18'%20height='16'%20rx='3'/%3E%3Cpath%20d='M16%203v4M8%203v4M3%2010h18'/%3E%3Cpath%20d='M8%2014h.01M12%2014h.01M16%2014h.01M8%2017.5h.01M12%2017.5h.01'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=numeros] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%209h14M5%2015h14'/%3E%3Cpath%20d='M10%204%208%2020M16%204l-2%2016'/%3E%3C/svg%3E"); }
+.glo-card[data-sec=indicealfa] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='11'%20cy='11'%20r='7'/%3E%3Cpath%20d='m20%2020-3.5-3.5'/%3E%3Cpath%20d='M8.5%2013.5%2011%208l2.5%205.5M9.4%2012h3.2'/%3E%3C/svg%3E"); }
+.culture-topic:nth-child(1) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5'/%3E%3C/svg%3E"); }
+.culture-topic:nth-child(2) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M5 7h14'/%3E%3Cpath d='M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z'/%3E%3C/svg%3E"); }
+.culture-topic:nth-child(3) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z'/%3E%3C/svg%3E"); }
+.culture-topic:nth-child(4) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E"); }
+.culture-topic:nth-child(5) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z'/%3E%3C/svg%3E"); }
+.culture-topic:nth-child(6) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/%3E%3C/svg%3E"); }
+
+/* ==========================================================================
+   VISIBILIDAD DE ICONOS EN MODO CLARO
+   Solo refuerza el contraste (fondo del círculo, borde, tinta y grosor del trazo).
+   No cambia tamaños de las fichas, posiciones ni el modo oscuro.
+   ========================================================================== */
+html:not([data-theme=dark]) .feature-card { --chip-ink: var(--verde-hondo); }
+html:not([data-theme=dark]) .feature-card:nth-child(3n+2) { --chip-ink: #6b4700; }
+html:not([data-theme=dark]) .feature-card:nth-child(3n) { --chip-ink: var(--rojo-hondo); }
+
+html:not([data-theme=dark]) .feature-icon {
+  background: color-mix(in srgb, var(--chip-bar) 24%, #fff);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--chip-bar) 55%, transparent);
+}
+html:not([data-theme=dark]) .feature-icon::before {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 .7px currentColor);
+}
+html:not([data-theme=dark]) .glo-card .feature-icon::before { width: 26px; height: 26px; }
+
+html:not([data-theme=dark]) .culture-topic-icon {
+  --ct: var(--rojo);
+  --ct-ink: var(--rojo-hondo);
+  background: color-mix(in srgb, var(--ct) 24%, #fff);
+  color: var(--ct-ink);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ct) 55%, transparent);
+}
+html:not([data-theme=dark]) .culture-topic:nth-child(3n+2) .culture-topic-icon { --ct: var(--verde); --ct-ink: var(--verde-hondo); background: color-mix(in srgb, var(--ct) 24%, #fff); color: var(--ct-ink); }
+html:not([data-theme=dark]) .culture-topic:nth-child(3n) .culture-topic-icon { --ct: var(--oro); --ct-ink: #6b4700; background: color-mix(in srgb, var(--ct) 30%, #fff); color: var(--ct-ink); }
+html:not([data-theme=dark]) .culture-topic-icon::before {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 .7px currentColor);
+}
+
+/* Centrado del glifo dentro de su ficha (solo alinea; no cambia tamaños ni posiciones de las fichas) */
+.feature-icon, .culture-topic-icon { align-content: center; }
+
+/* ==========================================================================
+   TRAMA DE ICONOS DEL FONDO · MODO CLARO
+   Se superpone la misma trama sobre sí misma (mismas posiciones y tamaño) para
+   que los iconos de cada sección se noten a simple vista. Inicio y modo oscuro
+   no cambian.
+   ========================================================================== */
+html:not([data-theme=dark]):not(:has(.nav-link.active[data-page=inicio])) body::before {
+  background-image: var(--trama), var(--trama);
+  background-position: 0 0, 0 0;
+  background-size: var(--trama-tam), var(--trama-tam);
+  background-repeat: repeat, repeat;
+  opacity: .7;
+}
+@media (max-width: 640px) {
+  html:not([data-theme=dark]):not(:has(.nav-link.active[data-page=inicio])) body::before { opacity: .5; }
+}
+
+/* Menú lateral: icono centrado dentro de su arco (solo alinea; no cambia tamaños ni posiciones) */
+.nav-icon { align-content: center; }
+
+/* ==========================================================================
+   ICONO DEL CHATBOT · cara de robot (misma técnica de máscara que los demás iconos:
+   hereda color, hover, activo y modo oscuro del menú y de las tarjetas)
+   ========================================================================== */
+:root { --ic-robot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7V4.6'/%3E%3Ccircle cx='12' cy='3.2' r='1.3' fill='black'/%3E%3Crect x='4' y='7' width='16' height='13' rx='4.5'/%3E%3Cpath d='M2 12.5v3.5M22 12.5v3.5'/%3E%3Ccircle cx='9' cy='13' r='1.3' fill='black'/%3E%3Ccircle cx='15' cy='13' r='1.3' fill='black'/%3E%3Cpath d='M9.4 16.6c1.5 1 3.7 1 5.2 0'/%3E%3C/svg%3E"); }
+.nav-link[data-page=chatbot], .feature-card[data-go=chatbot] { --ic: var(--ic-robot); }

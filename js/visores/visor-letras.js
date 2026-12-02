@@ -75,8 +75,8 @@ function renderLetterViewer(){
   v.querySelector(".lv-count").textContent = `${i + 1} / ${alphabet.length}`;
   v.querySelector(".lv-letter").textContent = `${l} ${l.toLowerCase()}`;
   v.querySelector(".lv-name").textContent = ["CH","LL","RR"].includes(l) ? `Combinación ${l}` : `Letra ${l}`;
-  v.querySelector(".lv-prev").disabled = i === 0;
-  v.querySelector(".lv-next").disabled = i === alphabet.length - 1;
+  v.querySelector(".lv-prev").disabled = false;   // «anterior» da la vuelta: A → Z
+  v.querySelector(".lv-next").disabled = false;   // «siguiente» da la vuelta: Z → A
   img.alt = `Seña de la letra ${l}`;
   img.onerror = null;
   img.src = letterImage[l];
@@ -100,8 +100,9 @@ function openLetterViewer(letter){
 }
 
 function stepLetterViewer(dir){
-  const next = alphabet[alphabet.indexOf(selectedLetter) + dir];
-  if(!next) return;
+  const i = alphabet.indexOf(selectedLetter);
+  // Navegación circular: «Siguiente» en la Z vuelve a la A, y «Anterior» en la A va a la Z.
+  const next = alphabet[(i + dir + alphabet.length) % alphabet.length];
   selectedLetter = next;
   renderLetterViewer();
 }
