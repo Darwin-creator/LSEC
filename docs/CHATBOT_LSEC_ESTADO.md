@@ -1,0 +1,42 @@
+# Estado de implementación · Chatbot LSEC
+
+## Integrado en esta versión
+- «Chatbot LSEC» está en el menú lateral, justo antes de «El proyecto».
+- Hay una tarjeta de acceso desde Inicio.
+- Interfaz conversacional adaptable, preguntas sugeridas, contador, Enter para enviar y Shift+Enter para nueva línea.
+- Cliente JavaScript y configuración pública con la URL del Worker.
+- La clave de Gemini permanece en Cloudflare como secreto; no está en HTML ni JavaScript de la página.
+- El Service Worker precarga el cliente/configuración del chatbot y usa `lsec-v24`.
+- Código del Worker e instrucciones de despliegue incluidos en `cloudflare-worker/`.
+
+## Pruebas registradas en la integración
+- Se comprobó que el Worker respondía correctamente a una solicitud de prueba.
+- Se corrigió el modelo Gemini en Cloudflare y se volvió a probar.
+- Gemini respondió a una pregunta educativa sobre los cinco parámetros formativos de las lenguas de señas.
+- La prueba se hizo en la conversación de integración; no se pudo repetir desde este entorno porque no tiene acceso a la red.
+
+## Verificación antes de publicar esta copia
+1. Confirma que `SITE_ORIGIN` en Cloudflare coincide exactamente con el dominio publicado, sin barra final.
+2. Publica la carpeta del sitio.
+3. Abre la sección Chatbot LSEC y envía una pregunta sugerida.
+4. Si falla, revisa F12 → Console y el mensaje del chatbot. Un error 403 normalmente indica un origen no permitido; 429 indica límite temporal; 502 indica un problema del servicio/modelo.
+5. Si los dispositivos ya visitaron el sitio, el cambio a `lsec-v24` fuerza la actualización del caché del Service Worker.
+
+## Seguridad y uso responsable
+- No coloques la clave API de Gemini en la web; debe ser un secreto del Worker.
+- No escribas nombres completos, direcciones, contraseñas ni información privada.
+- CORS restringe navegadores de otros orígenes, pero no evita por sí solo solicitudes automatizadas. Antes de una difusión amplia, conviene activar límites/protección antiabuso en Cloudflare.
+- Verifica las respuestas de IA y consulta materiales validados por docentes o personas sordas para aprender señas concretas.
+
+## Revisión y mejoras (1 dic 2026 · caché `lsec-v25`)
+- Icono: el botón del menú y la tarjeta de Inicio no tenían definida su máscara de icono (por eso se veía un bloque raro). Ahora usan una cara de robot (`--ic-robot` en `css/iconos.css`) con los mismos efectos que los demás botones y modo oscuro.
+- El encabezado del chat tiene un robot animado (parpadea, la antena late y "piensa" mientras responde; se desactiva con «reducir movimiento»).
+- La conversación ya no se pierde al cambiar de sección, hay botón «Borrar conversación» y las respuestas de Gemini se muestran con listas, negritas y títulos (texto escapado, sin HTML inyectable).
+- El estado de conexión ya no es un texto fijo: consulta `/health` del Worker y muestra Conectado / Sin clave / Sin conexión.
+- Modo oscuro: el texto dorado del chat tenía poco contraste; corregido.
+- Se limpió un comentario CSS con `\n` literales.
+
+## Versión 3 (caché `lsec-v36`)
+- Worker: mente amplia (responde cualquier tema seguro), anti-repetición con análisis del historial, conocimiento ampliado (ÁREAS 21-23), proyecto completo con reparto de créditos y lectura de `lsec-knowledge.json`.
+- Cliente: límites ampliados (1.500 caracteres, 30 mensajes de memoria), enlaces Markdown clicables, enlaces internos `lsec://` que abren la sección, saludo y sugerencias nuevas.
+- `build.js` ahora también genera `lsec-knowledge.json`.
