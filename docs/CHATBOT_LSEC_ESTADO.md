@@ -40,3 +40,16 @@
 - Worker: mente amplia (responde cualquier tema seguro), anti-repetición con análisis del historial, conocimiento ampliado (ÁREAS 21-23), proyecto completo con reparto de créditos y lectura de `lsec-knowledge.json`.
 - Cliente: límites ampliados (1.500 caracteres, 30 mensajes de memoria), enlaces Markdown clicables, enlaces internos `lsec://` que abren la sección, saludo y sugerencias nuevas.
 - `build.js` ahora también genera `lsec-knowledge.json`.
+
+## Worker V7 (5 dic 2026)
+- Se conserva la versión 6 de los hechos verificados y se mejora la organización del contexto.
+- El núcleo conversacional se aplica a todas las consultas; la biblioteca extensa de LSEC se agrega cuando el tema corresponde, y los hechos del proyecto solo se incluyen en preguntas sobre el proyecto o la plataforma.
+- La recuperación de `lsec-knowledge.json` usa una puntuación tipo BM25, prioriza títulos y se apoya en sinónimos para encontrar materiales pertinentes.
+- Se clasifica la intención de la pregunta (seguimiento, comparación, ejemplo, procedimiento, resumen, lista, definición o verificación).
+- La búsqueda web se activa para datos actuales, fuentes y hechos específicos que requieren comprobación; no se ejecuta en todas las preguntas.
+- El historial se limita por cantidad y tamaño total para conservar continuidad sin enviar conversaciones excesivamente grandes.
+- La anti-repetición evita copiar respuestas, pero no obliga a inventar ni añadir datos irrelevantes.
+- Modelo principal: `gemini-3.5-flash-lite`. Respaldo predeterminado: `gemini-3.8-flash`. Las variables `GEMINI_MODEL` y `GEMINI_FALLBACK_MODELS` pueden reemplazar esta configuración.
+- Se conserva el cliente `chatbot.js`, su configuración y los estilos: esta actualización modifica el Worker y este documento, no la interfaz.
+- La continuidad conversacional depende del historial que el navegador envía mientras la conversación está abierta. No se guarda ni se entrena un modelo con conversaciones personales; para añadir conocimiento permanente al sitio, se actualiza el contenido fuente y se regenera `lsec-knowledge.json`.
+- Verificación realizada en este entorno: sintaxis JavaScript del Worker, cliente y `build.js`; pruebas simuladas de recuperación, respuesta general, consulta LSEC, búsqueda selectiva, respuesta verificada del proyecto y respaldo tras un HTTP 429. No se ejecutó una llamada real a Gemini ni se publicó en Cloudflare.
