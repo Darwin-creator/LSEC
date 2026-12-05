@@ -47,7 +47,8 @@ try {
 function splitPage(section, html) {
   const parts = String(html).split(/<(?=article|div class="notice|div class="culture-banner|div class="section-head)/i);
   let lastHead = section;
-  parts.forEach(p => {
+  parts.forEach((p, idx) => {
+    if (idx > 0) p = "<" + p; // el split quita el "<" inicial: se restituye para que clean() elimine bien la etiqueta
     const h = p.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i);
     const title = h ? clean(h[1]) : lastHead;
     if (h) lastHead = title;
