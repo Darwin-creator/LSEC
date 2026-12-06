@@ -48,3 +48,16 @@ test('el Worker ofrece estado operativo sin exponer secretos', () => {
   assert.match(worker, /pathname\.endsWith\("\/healthz"\)/);
   assert.match(worker, /version:\s*"10"/);
 });
+test('las respuestas sobre autoría no mencionan a docentes y existe la ficha del asistente', () => {
+  const rich = worker.slice(worker.indexOf('const FAQ_RICH'), worker.indexOf('PROJECT_FAQ.push('));
+  assert.ok(rich.length > 500);
+  assert.doesNotMatch(rich, /docente/i);
+  assert.match(worker, /id:\s*"asistente_ia"/);
+  assert.match(worker, /function qualityProblems/);
+});
+test('un tema nuevo no se mezcla con la pregunta anterior', () => {
+  assert.match(worker, /function isFollowUp/);
+  assert.match(worker, /const retrievalQuery = followUp && lastUser/);
+  assert.match(worker, /TEMA NUEVO/);
+  assert.match(worker, /function isOffTopicProject/);
+});

@@ -61,3 +61,10 @@
 - El aprendizaje supervisado sigue siendo opcional: solo se activa si Cloudflare tiene configurado el binding `LSEC_MEMORY`. Revisa y valida las notas antes de guardarlas; no se guardan respuestas libres ni historiales de conversación.
 - Las valoraciones requieren el binding opcional `FEEDBACK_KV`; almacena solo la valoración y una categoría, con caducidad. Sin el binding, el chatbot muestra que no pudo guardar la valoración.
 - Para desplegar esta actualización, publica el Worker en Cloudflare y conserva `KNOWLEDGE_URL` apuntando al `lsec-knowledge.json` actualizado. No se hizo despliegue ni prueba en vivo.
+
+## Correcciones posteriores del Worker V10 (5 dic 2026)
+- Las respuestas sobre la autoría del proyecto distinguen las clases de la plataforma y atribuyen el trabajo a los estudiantes, sin adjudicarlo a docentes, autoridades o familias.
+- Se añadieron respuestas verificadas sobre quién desarrolló la plataforma, qué es el asistente y los cursos/contenidos impartidos.
+- El Worker distingue seguimientos reales de preguntas que cambian de tema; evita arrastrar contexto previo y evita que proyectos escolares no relacionados activen respuestas sobre el proyecto LSEC.
+- Se reforzaron los controles de repetición y una revisión de calidad para respuestas demasiado breves cuando se pide una explicación; las solicitudes explícitas de brevedad se respetan.
+- Las pruebas V10 cubren estas correcciones además de la integración existente. Para aplicarlas en producción, despliega `cloudflare-worker/worker.js` en Cloudflare; publicar el sitio por sí solo no actualiza el Worker.

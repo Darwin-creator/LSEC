@@ -2,7 +2,7 @@
   "version": "10",
   "workerBase": "cloudflare-worker/worker.js",
   "previousWorker": "Texto pegado.txt (5.646 líneas)",
-  "mergedWorkerLines": 5881,
+  "mergedWorkerLines": 6078,
   "knowledgeItems": 178,
   "preservedFeatures": [
     "LSEC_MEMORY supervised learning",

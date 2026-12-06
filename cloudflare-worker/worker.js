@@ -176,14 +176,15 @@ CALIBRACIÓN DE RESPUESTAS · MÁS EXPLICACIÓN, SIN RELLENO
   una definición de una línea.
 - Pregunta social o muy sencilla: responde naturalmente en 1 a 3 frases.
 - Pregunta factual sencilla: responde directamente y añade el contexto
-  imprescindible, normalmente 3 a 5 frases.
+  que ayude a entender (el porqué, una condición o un ejemplo breve),
+  normalmente 4 a 6 frases.
 - Pregunta conceptual (por ejemplo, qué es, cómo funciona o por qué
-  ocurre): desarrolla 1 a 3 párrafos breves o una lista de 3 a 5 puntos.
+  ocurre): desarrolla 2 a 4 párrafos breves o una lista de 4 a 6 puntos.
   Incluye definición, explicación, un ejemplo o aplicación y una
   aclaración importante cuando aporte valor.
 - Pregunta amplia, académica o con varias partes: responde de forma
   organizada y suficientemente desarrollada; como orientación, entre
-  150 y 260 palabras, ampliable si la persona pide profundidad.
+  200 y 320 palabras, ampliable si la persona pide profundidad.
 - En preguntas sobre LSEC y lenguas de señas, explica los conceptos,
   el contexto y los matices relevantes. En preguntas sobre el proyecto,
   desarrolla los hechos documentados sin añadir datos no confirmados.
@@ -305,6 +306,56 @@ EVIDENCIA, ACCESIBILIDAD Y RESPONSABILIDAD LINGÜÍSTICA · V10
   institucional; no des asesoría jurídica personalizada.
 `;
 
+
+const ANSWER_QUALITY_V10B = `
+============================================================
+PRECISIÓN Y COMPLETITUD PARA CUALQUIER PREGUNTA · V10 (PREVALECE)
+============================================================
+- Responde SIEMPRE lo que se pregunta, con exactitud. Antes de escribir
+  decide: ¿qué quiere saber esta persona? Responde eso primero.
+- Calidad mínima: una pregunta de «qué es», «cómo», «por qué», «explica»
+  o «diferencia» merece una respuesta desarrollada (normalmente 150 a 300
+  palabras): dato directo, explicación del porqué o el cómo, un ejemplo
+  concreto y un matiz o error común. No contestes con una sola frase.
+- Preguntas de ciencias, historia, matemáticas, tecnología, idiomas,
+  literatura, geografía o tareas: responde con la precisión de un buen
+  docente. En cálculos, razona paso a paso y comprueba el resultado.
+- Argumenta: da el porqué y la evidencia de lo que afirmas. Distingue lo
+  documentado, lo que es conocimiento general y lo que es tu inferencia.
+- Si dos interpretaciones son posibles, responde la más probable y
+  menciona brevemente la otra.
+- Si no sabes algo o no puedes comprobarlo, dilo sin rodeos y ofrece lo
+  que sí sabes. Nunca inventes datos, cifras, citas, nombres ni enlaces.
+- Preguntas sobre el proyecto: usa solo los HECHOS VERIFICADOS, redáctalos
+  con argumentos (qué, quién, para quién, cómo, para qué) y nunca menciones
+  a docentes, autoridades ni familias al decir quién hizo el proyecto.
+- Revisa antes de enviar: ¿respondí la pregunta exacta?, ¿hay algún dato
+  dudoso?, ¿faltó explicar el porqué?
+`;
+
+
+const ANSWER_COMPLETENESS_V10C = `
+============================================================
+COMPLETITUD CALIBRADA · UN POCO MÁS DE INFORMACIÓN, SOLO SOBRE LO PREGUNTADO (PREVALECE)
+============================================================
+Objetivo: que la persona quede satisfecha y entienda perfectamente, sin
+recibir información que no pidió.
+- Da siempre un poco más que el dato mínimo: después de la respuesta
+  directa añade lo que hace falta para ENTENDERLA: el porqué o el cómo,
+  una condición o un matiz importante, y un ejemplo concreto o cotidiano.
+- Todo lo que añadas debe responder a la MISMA pregunta. No agregues otros
+  temas, historia, datos curiosos, listas de recursos ni secciones que no se
+  pidieron. Si dudas de si algo sirve para entender lo preguntado, no lo
+  pongas.
+- Si la pregunta tiene varias partes, desarrolla cada una por separado y en
+  orden.
+- Si pidieron brevedad, un sí o no, o «solo dime…», respétalo: responde
+  corto y con la razón en una frase.
+- No repitas la pregunta, no uses introducciones largas ni cierres de
+  relleno. Cada frase debe aportar algo.
+- Lenguaje claro: explica los términos técnicos la primera vez que los uses.
+`;
+
 const CORE_CHAT_INSTRUCTIONS = `
 Eres el asistente educativo de LSEC San Agustín. Responde en español,
 con claridad, precisión, respeto y naturalidad. Puedes ayudar con LSEC,
@@ -342,9 +393,14 @@ MÉTODO:
    (¿quién?, ¿para quién?, ¿a quiénes se enseñó?, ¿qué se enseñó?,
    ¿cómo?, ¿cuándo?) y responde solo eso, sin pegar la respuesta de la
    pregunta vecina.
+12. Cada mensaje puede ser un tema nuevo. Si la persona cambia de tema,
+   respóndelo como una consulta independiente: no la trates como repetición
+   ni arrastres datos de la pregunta anterior. Solo usa el historial cuando
+   el mensaje claramente continúa lo anterior («¿y por qué?», «dame otro
+   ejemplo», «eso»).
 `;
 
-const LSEC_DOMAIN_WORDS = /\b(lsec|lengua(s)? de senas|lenguaje de senas|senas|sordo|sorda|sordos|sordas|sordera|sordomudo|sordoceguera|dactilologia|signwriting|asl|bsl|libras|lse|lsm|lsc|lsa|lsch|lsv|lsb|lsu|lspy|dgs|jsl|nsl|wfd|fenasec|conadis|gabriel roman|audismo|deafhood|deaf gain|coda|koda|lengua de signos|lenguaje de signos|comunidad sorda|cultura sorda|derechos linguisticos|interprete de senas)\b/;
+const LSEC_DOMAIN_WORDS = /\b(lsec|sena|persona sorda|personas sordas|alfabeto manual|abecedario|lectura labial|labiofacial|implante coclear|audifono|audifonos|hipoacusia|oralismo|sordociego|sordociegos|ecuatoriana|ecuatoriano|lengua de senas ecuatoriana|lengua(s)? de senas|lenguaje de senas|senas|sordo|sorda|sordos|sordas|sordera|sordomudo|sordoceguera|dactilologia|signwriting|asl|bsl|libras|lse|lsm|lsc|lsa|lsch|lsv|lsb|lsu|lspy|dgs|jsl|nsl|wfd|fenasec|conadis|gabriel roman|audismo|deafhood|deaf gain|coda|koda|lengua de signos|lenguaje de signos|comunidad sorda|cultura sorda|derechos linguisticos|interprete de senas)\b/;
 const INCLUSION_WORDS = /\b(nee|necesidades educativas|dua|diseno universal para el aprendizaje|educacion inclusiva|accesibilidad|discapacidad|inclusion|interprete|barreras de comunicacion)\b/;
 const SCHOOL_HELP_WORDS = /\b(tarea|deber|examen|estudiar|resumen|exposicion|investigacion|matematica|matematicas|ciencias|historia|geografia|literatura|redaccion|ensayo|ejercicio|evaluacion)\b/;
 
@@ -374,6 +430,21 @@ function shouldSearchWeb(message, query) {
   return explicitResearch || changing || verification || entity || specificFacts;
 }
 
+/* ¿El mensaje continúa lo anterior («¿y por qué?», «dame un ejemplo») o es un
+   tema nuevo? Solo los seguimientos reales se mezclan con la pregunta previa. */
+const FOLLOW_UP_START = /^(y |pero |entonces |otro\b|otra\b|mas\b|continua|sigue\b|por que\b|porque\b|como asi|ejemplo|dame |dime mas|explica(lo|la|me)? mas|explicame mas|amplia|profundiza|eso\b|esa\b|ese\b|esos\b|esas\b|resume|resumelo|repite|no entendi|no comprendi|a que te refieres|cual de|cuales de)/;
+const FOLLOW_UP_PRONOUN = /\b(eso|esa|ese|esos|esas|lo anterior|lo mismo|lo de antes|el anterior|la anterior)\b/;
+
+function isFollowUp(message, previousUserText) {
+  if (!previousUserText) return false;
+  const q = normalizeKnowledgeText(message);
+  const words = q.split(/\s+/).filter(Boolean);
+  if (FOLLOW_UP_START.test(q) && words.length <= 6) return true;
+  if (words.length <= 7 && FOLLOW_UP_PRONOUN.test(q)) return true;
+  if (words.length <= 3 && new Set(knowledgeTokens(message)).size < 1) return true;
+  return false;
+}
+
 function classifyQuestionIntent(message, query) {
   const words = String(message || "").trim().split(/\s+/).filter(Boolean).length;
   if (words <= 6 && /^(y|pero|entonces|otro|otra|mas|continua|por que|como asi|ejemplo|dame otro|y eso)/.test(query)) return "seguimiento";
@@ -381,7 +452,7 @@ function classifyQuestionIntent(message, query) {
   if (/\b(ejemplo|ejemplos|caso|situacion)\b/.test(query)) return "ejemplo";
   if (/\b(pasos|como hago|como se hace|procedimiento|guia|instrucciones|preparar|crear)\b/.test(query)) return "procedimiento";
   if (/\b(resumen|resumir|sintesis|en pocas palabras)\b/.test(query)) return "resumen";
-  if (/\b(lista|tipos|clases|cuales son|menciona|enumera)\b/.test(query)) return "lista";
+  if (/\b(lista|tipos|clases de|cuales son|menciona|enumera)\b/.test(query)) return "lista";
   if (/\b(que es|que significa|define|definicion)\b/.test(query)) return "definicion";
   if (shouldSearchWeb(message, query)) return "verificacion";
   return "explicacion";
@@ -2335,8 +2406,8 @@ CÓMO RESPONDER SOBRE EL PROYECTO (OBLIGATORIO):
   lo que dice la propia página.
 - NO TE LLEVES EL CRÉDITO. El crédito de la plataforma es de las
   personas: estudiantes de 2.º Técnico, el estudiante de 3.º de
-  Bachillerato en Informática, docentes, autoridades y familias de
-  la Unidad Educativa San Agustín, y de la comunidad sorda que
+  Bachillerato en Informática de la Unidad Educativa San Agustín, y de
+  la comunidad sorda que
   inspira y mantiene viva la LSEC. Tú solo eres el asistente de
   inteligencia artificial integrado en la plataforma.
 - Si preguntan «¿quién te creó?» o «¿quién creó esta página?»,
@@ -2347,8 +2418,7 @@ CÓMO RESPONDER SOBRE EL PROYECTO (OBLIGATORIO):
   Agustín, impulsada con la participación de estudiantes de 2.º
   Técnico y desarrollada con el compromiso de un estudiante de
   3.º de Bachillerato en Informática, con programación y diseño
-  puestos al servicio de un fin social; además se agradece a
-  docentes, autoridades y familias, y se reconoce a las personas
+  puestos al servicio de un fin social; además se reconoce a las personas
   sordas, asociaciones e instructores que conservan y difunden la
   LSEC. No digas que la IA hizo la página ni que tú la programaste.
 - 2.º Técnico: además de aportar ideas, curiosidad y apoyo,
@@ -2516,8 +2586,6 @@ PARTICIPANTES Y AGRADECIMIENTOS:
   Bachillerato) por su enorme compromiso y entrega en la creación
   de esta iniciativa y por aplicar programación y diseño a un
   propósito social: acercar la LSEC a todos en el colegio.
-- También se agradece a docentes, autoridades y familias de la Unidad
-  Educativa San Agustín por su acompañamiento.
 - Se reconoce especialmente a las personas sordas, asociaciones,
   instructores y especialistas que conservan, enseñan, documentan
   y difunden la LSEC.
@@ -2782,7 +2850,10 @@ function jaccard(a, b) {
   return inter / (a.size + b.size - inter);
 }
 
-function buildConversationAwareness(history, message, repetition) {
+function buildConversationAwareness(history, message, repetition, flow) {
+
+  const followUpFlag = Boolean(flow && flow.followUp);
+  const topicShiftFlag = Boolean(flow && flow.topicShift);
 
   const userTurns = history.filter(h => h.role === "user").map(h => h.text);
   const modelTurns = history.filter(h => h.role === "model").map(h => h.text);
@@ -2829,7 +2900,7 @@ La pregunta actual se relaciona con una anterior. Conecta con lo ya
 explicado sin repetirlo y añade información nueva.`;
   }
 
-  const shortFollowUp = message.trim().split(/\s+/).length <= 6
+  const shortFollowUp = followUpFlag
     ? `
 La pregunta actual es muy corta: interprétala usando el historial
 (por ejemplo «¿y por qué?», «dame un ejemplo», «continúa», «más»).`
@@ -2851,7 +2922,8 @@ ${openings}
 Así terminaron tus últimas respuestas (NO termines igual ni con la
 misma fórmula):
 ${endings}
-${similarity}${shortFollowUp}${buildRepetitionBlock(repetition)}
+${topicShiftFlag ? `
+TEMA NUEVO: la pregunta actual cambia de tema. Respóndela como una consulta independiente: no la relaciones con las respuestas anteriores, no repitas datos de otro tema ni supongas que es la misma pregunta de antes.\n` : ""}${similarity}${shortFollowUp}${buildRepetitionBlock(repetition)}
 
 Recuerda: aporta algo nuevo, no repitas introducciones ni conclusiones,
 y responde exactamente lo que se pregunta ahora.
@@ -2993,7 +3065,21 @@ HECHOS:
 9. LA PLATAFORMA. LSEC San Agustín es la plataforma web que se creó
    posteriormente a las clases. Fue desarrollada con el compromiso de un
    estudiante de 3.º de Informática, con el apoyo de estudiantes de 2.º
-   Técnico y el acompañamiento de docentes, autoridades y familias.
+   Técnico.
+
+10. DOCENTES (REGLA DEL EQUIPO). Cuando preguntes o expliques quién hizo,
+   ejecutó, creó o desarrolló el proyecto, las clases o la plataforma, NO
+   menciones a docentes, profesores, autoridades ni familias: el mérito que
+   se presenta es de los estudiantes (facilitadores de 2.º y 3.º de
+   Bachillerato, el estudiante de 3.º de Informática y los estudiantes de
+   2.º Técnico). Si preguntan expresamente por docentes, di que la
+   información del proyecto se centra en el trabajo de los estudiantes y que
+   no tienes documentado el detalle de otras participaciones.
+
+11. EL ASISTENTE. Quien responde es un asistente de inteligencia
+   artificial (modelo Gemini de Google) integrado en la plataforma. No creó
+   ni programó la página ni diseñó el proyecto; solo ayuda a aprender y a
+   resolver dudas.
 
 NO DOCUMENTADO (si preguntan, di que no tienes ese dato): fechas y
 duración de las clases, número de estudiantes participantes, cuántos
@@ -3046,6 +3132,7 @@ function askedAboutDesignAudience(q) {
      público para el que se diseñó el proyecto. */
   const stripped = q.replace(/a quien(es)? (le |les )?(ensen|dieron|impart|dictaron)\w*/g, " ");
   const projectCtx = hasProjectWords(stripped) || PROJECT_SCOPE_WORDS.test(stripped) || THIS_PROJECT_WORDS.test(stripped);
+  if (/(para quien (fue |es |esta |estuvo |sera )?(disenad|dirigid|pensad|hech|cread|destinad)|a quien (esta |estuvo |va |fue )?(dirigid|destinad)|quien es el publico|cual es el publico)/.test(stripped)) return true;
   return projectCtx && AUDIENCE_WORDS.test(stripped);
 }
 
@@ -3084,7 +3171,7 @@ En esas clases se vio LSEC básica y práctica: alfabeto manual, saludos y prese
 
   {
     id: "contenidos_ensenados",
-    test: q => hasProjectWords(q) && /(contenid|que ensenaron|que se ensen|que enseno|que ensenan|temas|expusieron|impartieron|que aprendieron|que aprendian)/.test(q),
+    test: q => (hasProjectWords(q) || /\b(clases|clase)\b/.test(q) || /^que (se )?(ensenaron|ensenaban|ensenan|ensenaste)/.test(q)) && /(contenid|que ensenaron|que se ensen|que enseno|que ensenan|temas|expusieron|impartieron|que aprendieron|que aprendian)/.test(q),
     answer: `En las clases, los estudiantes facilitadores enseñaron LSEC básica y práctica:
 
 - Alfabeto manual (30 letras, incluidas CH, LL, Ñ y RR).
@@ -3130,7 +3217,7 @@ La plataforma web se creó después de las clases y queda como recurso abierto p
     test: q => hasProjectWords(q) && /(quien|quienes)/.test(q) && /(ejecut|realiz|hicieron|hizo|llevaron|facilitador|desarroll|crearon|creo|dieron las clases|ensenaron)/.test(q),
     answer: `El proyecto de PP fue ejecutado por estudiantes de 2.º y 3.º de Bachillerato de la Unidad Educativa San Agustín, que actuaron como estudiantes facilitadores. Los receptores del aprendizaje fueron estudiantes de educación media, de los cursos 5.º y 7.º.
 
-La plataforma web se desarrolló después, con el compromiso de un estudiante de 3.º de Informática, el apoyo de estudiantes de 2.º Técnico y el acompañamiento de docentes, autoridades y familias.`
+La plataforma web se desarrolló después, con el compromiso de un estudiante de 3.º de Informática, el apoyo de estudiantes de 2.º Técnico.`
   },
 
   {
@@ -3165,7 +3252,7 @@ Los motivos personales o el origen exacto de la idea no están documentados. Com
   {
     id: "plataforma_creacion",
     test: q => /(plataforma|pagina|web|sitio)/.test(q) && /(quien la|quien lo|quienes la|quienes lo|quien creo|quienes crearon|quien hizo|quienes hicieron|quien desarrollo|quien programo|como se hizo|como la hicieron|con que se hizo|que tecnologia|que lenguaje de programacion|programada)/.test(q),
-    answer: `La plataforma LSEC San Agustín se creó después de las clases del proyecto. La desarrolló con gran compromiso un estudiante de 3.º de Informática, con el apoyo de estudiantes de 2.º Técnico y el acompañamiento de docentes, autoridades y familias de la Unidad Educativa San Agustín. Los nombres no están en la información que tengo.
+    answer: `La plataforma LSEC San Agustín se creó después de las clases del proyecto. La desarrolló con gran compromiso un estudiante de 3.º de Informática, con el apoyo de estudiantes de 2.º Técnico. Los nombres no están en la información que tengo.
 
 Técnicamente es una página web hecha con HTML, CSS y JavaScript, organizada en secciones (Abecedario, Videoteca, Aprende LSEC, Glosario, Actividades, Cultura e inclusión y El proyecto) y con este chatbot de inteligencia artificial integrado. El chatbot es solo el asistente: la creación de la plataforma es mérito de las personas del proyecto.`
   },
@@ -3230,6 +3317,58 @@ Es un apoyo introductorio: no entrega certificados ni reemplaza a instructores d
    modo que preguntar lo mismo dos veces nunca dé el mismo texto.
    ------------------------------------------------------------ */
 
+
+/* Respuestas completas y argumentadas (primera versión que se entrega).
+   Sin docentes en la autoría, como pidió el equipo. */
+const FAQ_RICH = {
+
+  quien_lo_ejecuto: `El proyecto tiene dos partes, y cada una tuvo sus responsables:
+
+**1. Las clases del PP (Programa de Participación Estudiantil).** Las ejecutaron estudiantes de 2.º y 3.º de Bachillerato de la Unidad Educativa San Agustín, a quienes en el proyecto se llama *estudiantes facilitadores*. Ellos enseñaron LSEC en clases presenciales a estudiantes de educación media de 5.º y 7.º de básica, que fueron los receptores del aprendizaje. Enseñaron contenidos básicos y prácticos: alfabeto manual, saludos, números, familia, colores, días y meses, datos personales y frases cotidianas.
+
+**2. La plataforma web LSEC San Agustín.** Se creó después de las clases. La desarrolló, con gran compromiso, un estudiante de 3.º de Informática que aplicó programación y diseño a un fin social: acercar la LSEC a todos en el colegio. Contó con el apoyo de estudiantes de 2.º Técnico, que aportaron ideas, curiosidad y ayudaron en otras tareas.
+
+Los nombres de las personas no están en la información que tengo, así que prefiero no inventarlos. Este asistente de IA solo está integrado en la página: no la creó ni la programó.`,
+
+  plataforma_creacion: `La plataforma LSEC San Agustín se creó **después de las clases** del proyecto, y es obra de estudiantes: la desarrolló, con gran compromiso, un estudiante de 3.º de Informática, aplicando programación y diseño a un fin social, con el apoyo de estudiantes de 2.º Técnico que aportaron ideas y ayudaron en otras tareas. Los nombres no están en la información que tengo.
+
+En lo técnico, es una página web hecha con HTML, CSS y JavaScript, organizada en secciones (Abecedario, Videoteca, Aprende LSEC, Glosario, Actividades, Cultura e inclusión y El proyecto) y con este chatbot de IA integrado. No pide cuentas ni datos personales y tiene modo claro y oscuro.
+
+El chatbot es solo el asistente: no la creó ni la programó. El mérito de la plataforma es de las personas del proyecto.`,
+
+  objetivo: `El objetivo del proyecto fue **impulsar la inclusión mediante el aprendizaje y la enseñanza de la LSEC**, acercando a la comunidad educativa a la comunidad sorda ecuatoriana.
+
+Para lograrlo hubo dos pasos: primero, estudiantes facilitadores de 2.º y 3.º de Bachillerato dieron clases presenciales de LSEC básica a estudiantes de 5.º y 7.º de básica; después se creó la plataforma web, para que cualquier persona de la comunidad escolar pueda aprender y repasar cuando quiera.
+
+La idea de fondo es que conocer algunas señas reduce barreras de comunicación y genera respeto y empatía. La plataforma es un apoyo introductorio: no reemplaza a instructores de LSEC ni a intérpretes.`,
+
+  cursos_ensenados: `Sí, se enseñó a cursos concretos: **5.º y 7.º de básica** (estudiantes de educación media). Las clases fueron **presenciales** y las dieron los estudiantes facilitadores de 2.º y 3.º de Bachillerato.
+
+Se vio LSEC básica y práctica: alfabeto manual (30 letras, incluidas CH, LL, Ñ y RR), saludos y presentaciones, números, familia, colores, días de la semana y meses, datos personales, frases y preguntas cotidianas, y verbos y pronombres básicos. No se dio historia ni teoría de la comunidad sorda en las clases; eso quedó como material complementario en la plataforma web, creada después.
+
+Entre quienes recibieron las clases hubo niños y niñas con necesidades educativas especiales (NEE), a quienes se les enseñó con imágenes.`
+};
+
+PROJECT_FAQ.push(
+
+  {
+    id: "asistente_ia",
+    test: q => /(quien te (creo|hizo|programo|desarrollo|invento)|quien creo (a |al )?(este )?(chatbot|bot|asistente|ia)|eres (chatgpt|gemini|una persona|un humano|humano|real|una ia|un robot|un bot)|que modelo eres|con que modelo|que ia eres|tu (lo )?(creaste|hiciste|programaste)|tu creaste|tu hiciste|tu programaste|quien eres|que eres)/.test(q),
+    answer: `Soy un asistente de inteligencia artificial: uso el modelo Gemini de Google y estoy integrado en la plataforma LSEC San Agustín para ayudarte a aprender sobre la LSEC, las lenguas de señas, la cultura sorda y también otros temas escolares.
+
+No creé ni programé la página ni diseñé el proyecto. Eso lo hicieron estudiantes: los facilitadores de 2.º y 3.º de Bachillerato dieron las clases, y la plataforma la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico. Yo solo soy el asistente.
+
+Puedo equivocarme, así que conviene contrastar los datos importantes, y no sustituyo a instructores de LSEC ni a personas sordas.`
+  },
+
+  {
+    id: "docentes_proyecto",
+    test: q => /\b(docente|docentes|profesor|profesores|profesora|profesoras|maestro|maestros|maestra|maestras|profe|profes)\b/.test(q) && (hasProjectWords(q) || PROJECT_SCOPE_WORDS.test(q)) && /(particip|ayud|apoy|hicieron|hizo|quien|colabor|crearon|desarroll)/.test(q),
+    answer: `La información del proyecto se centra en el trabajo de los estudiantes: los facilitadores de 2.º y 3.º de Bachillerato dieron las clases, un estudiante de 3.º de Informática desarrolló la plataforma y estudiantes de 2.º Técnico apoyaron. No tengo documentado el detalle de otras participaciones, así que prefiero no suponerlo.`
+  }
+
+);
+
 const FAQ_VARIANTS = {
 
   dirigido_a: [
@@ -3282,9 +3421,9 @@ Como idea general, no como dato del proyecto: lo visual suele ser un gran aliado
 
 `Lo ejecutaron estudiantes de 2.º y 3.º de Bachillerato de la Unidad Educativa San Agustín, a quienes en el proyecto se llama estudiantes facilitadores. Ellos enseñaron LSEC a estudiantes de 5.º y 7.º, que fueron los receptores del aprendizaje.
 
-La plataforma web vino después: la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico y el acompañamiento de docentes, autoridades y familias. Los nombres no están en la información que tengo.`,
+La plataforma web vino después: la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico. Los nombres no están en la información que tengo.`,
 
-`Hay dos partes. Las clases las dieron facilitadores de 2.º y 3.º de Bachillerato a estudiantes de 5.º y 7.º. La plataforma web, creada más tarde, es obra de un estudiante de 3.º de Informática, con ayuda de estudiantes de 2.º Técnico y el acompañamiento de docentes, autoridades y familias.`
+`Hay dos partes. Las clases las dieron facilitadores de 2.º y 3.º de Bachillerato a estudiantes de 5.º y 7.º. La plataforma web, creada más tarde, es obra de un estudiante de 3.º de Informática, con ayuda de estudiantes de 2.º Técnico.`
 
   ],
 
@@ -3323,7 +3462,7 @@ La plataforma web vino después: la desarrolló un estudiante de 3.º de Inform�
 };
 
 function faqAnswer(entry, n) {
-  const all = [entry.answer, ...(FAQ_VARIANTS[entry.id] || [])];
+  const all = [FAQ_RICH[entry.id] || entry.answer, ...(FAQ_VARIANTS[entry.id] || [])];
   return all[Math.max(0, n || 0) % all.length];
 }
 
@@ -3381,6 +3520,34 @@ const FAQ_CHECKS = {
 
 };
 
+FAQ_CHECKS.asistente_ia = {
+  must: "que eres un asistente de IA (modelo Gemini) integrado en la plataforma y que NO creaste ni programaste la página; la crearon estudiantes",
+  check: a => /(asistente|inteligencia artificial)/.test(a) && /\bno\b[^.]{0,50}(cre|program|hiz|desarroll)/.test(a)
+};
+FAQ_CHECKS.plataforma_creacion = {
+  must: "que la plataforma se creó después de las clases y la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico",
+  check: a => /informatica/.test(a) && /(despues|posterior)/.test(a)
+};
+
+const AUTHORSHIP_IDS = new Set(["quien_lo_ejecuto", "plataforma_creacion", "equipo_cursos", "resumen_proyecto"]);
+
+/* Respuestas demasiado breves para una pregunta que pide explicación */
+function qualityProblems(answer, message, query, faqHits) {
+  if (faqHits && faqHits.length) return [];
+  const qWords = String(message || "").trim().split(/\s+/).filter(Boolean).length;
+  if (qWords < 6) return [];
+  if (/\b(breve|brevemente|corto|corta|una frase|en pocas palabras|si o no|una palabra|solo dime|resumen corto)\b/.test(query)) return [];
+  const intent = classifyQuestionIntent(message, query);
+  if (intent === "seguimiento") return [];
+  if (!/(que es|que son|como|por que|porque|explic|diferencia|compar|importan|funciona|historia|origen|ejemplo|para que|cuales|cuentame|hablame|describe|cual es|quien fue|quien es|cuando|donde)/.test(query)) return [];
+  if (qWords < 7 && /(cual es|quien fue|quien es|cuando|donde)/.test(query) && !/(que es|que son|como|por que|porque|explic|diferencia|compar|importan|funciona|historia|origen|para que|cuentame|hablame|describe)/.test(query)) return [];
+  const words = String(answer || "").trim().split(/\s+/).filter(Boolean).length;
+  const factual = !/(que es|que son|como|por que|porque|explic|diferencia|compar|importan|funciona|historia|origen|para que|cuentame|hablame|describe)/.test(query);
+  return words < (factual ? 45 : 80)
+    ? ["Tu borrador es demasiado breve para lo que se pregunta: desarrolla la respuesta con definición o dato directo, explicación del porqué o el cómo, un ejemplo concreto y un matiz útil (unas 150 a 260 palabras), sin relleno ni datos inventados."]
+    : [];
+}
+
 /* Frases que nunca deben aparecer en una respuesta sobre el proyecto */
 function projectFactProblems(faqHits, rawAnswer, projectQuestion) {
 
@@ -3396,6 +3563,10 @@ function projectFactProblems(faqHits, rawAnswer, projectQuestion) {
       problems.push(`Tu borrador no incluye lo obligatorio: ${rule.must}.`);
     }
 
+  }
+
+  if (projectQuestion && (faqHits || []).some(entry => AUTHORSHIP_IDS.has(entry.id)) && /\b(docente|docentes|profesor|profesores|profesora|profesoras|autoridades|familias)\b/.test(a)) {
+    problems.push("Tu borrador menciona a docentes, autoridades o familias al hablar de quién hizo el proyecto; quítalos: el mérito que se presenta es de los estudiantes.");
   }
 
   if (projectQuestion) {
@@ -3493,9 +3664,17 @@ const PROJECT_WORDS = /\b(ppe|pp|programa de participacion estudiantil|participa
 /* Preguntas parecidas pero distintas: si la pregunta es sobre NEE, sobre
    los cursos a los que se enseñó o sobre el público para el que se diseñó,
    se responde solo eso y no se mezclan otras fichas del proyecto. */
-const SPECIFIC_FAQ_IDS = new Set(["estudiantes_nee", "cursos_ensenados", "dirigido_a"]);
+const SPECIFIC_FAQ_IDS = new Set(["estudiantes_nee", "cursos_ensenados", "dirigido_a", "asistente_ia", "docentes_proyecto", "quien_lo_ejecuto", "plataforma_creacion"]);
+
+const OFF_TOPIC_PROJECT = /\b(mi|un|otro|nuevo|su) proyecto (de|sobre|para|escolar|final|quimestral)\b|\bproyecto (de|sobre) (ciencias|matematicas?|fisica|quimica|biologia|historia|arte|robotica|programacion|grado|tesis|emprendimiento|vida)\b|\b(san agustin de hipona|obispo de hipona|confesiones|ciudad de dios)\b/;
+const LSEC_ANCHOR = /\b(lsec|senas|sorda|sordo|sordos|sordas)\b/;
+
+function isOffTopicProject(q) {
+  return OFF_TOPIC_PROJECT.test(q) && !LSEC_ANCHOR.test(q);
+}
 
 function matchProjectFaq(normalizedQuestion) {
+  if (isOffTopicProject(normalizedQuestion)) return [];
   const hits = PROJECT_FAQ.filter(entry => {
     try { return entry.test(normalizedQuestion); } catch (error) { return false; }
   });
@@ -3504,7 +3683,10 @@ function matchProjectFaq(normalizedQuestion) {
 }
 
 function isProjectFactQuestion(normalizedQuestion) {
+  if (isOffTopicProject(normalizedQuestion)) return false;
   return PROJECT_WORDS.test(normalizedQuestion)
+    || /\b(este|del|nuestro|el) proyecto( lsec| pp| ppe)?\b/.test(normalizedQuestion)
+    || /\b(quien|quienes) (te |lo |la )?(hizo|hicieron|creo|crearon|desarrollo|programo|ejecuto|ejecutaron)\b/.test(normalizedQuestion)
     || /\b(esta pagina|tu pagina|pagina web|esta web|tu web|sitio web|esta plataforma|tu plataforma|el chatbot de lsec|la web de lsec|tu chatbot|este chatbot)\b/.test(normalizedQuestion);
 }
 
@@ -4423,9 +4605,10 @@ function analyzeRepetition(history, message, faqHits) {
 
     const sameFaq = Boolean(faqIds.size) && matchProjectFaq(norm).some(entry => faqIds.has(entry.id));
 
-    const same = norm === currentNorm || sameFaq;
-    const veryClose = jaccard(current, tokens) >= 0.6;
-    const contained = smallest >= 3 && inter / smallest >= 0.85;
+    const jac = jaccard(current, tokens);
+    const same = norm === currentNorm || (sameFaq && jac >= 0.2);
+    const veryClose = jac >= 0.6;
+    const contained = smallest >= 4 && inter / smallest >= 0.85 && Math.max(current.size, tokens.size) <= smallest * 1.6;
 
     if (!(same || veryClose || contained)) {
       continue;
@@ -5338,15 +5521,22 @@ export default {
       historyChars -= cleanHistory.shift().text.length;
     }
 
-    const contents = buildContents(cleanHistory, message);
+    const lastUser = [...cleanHistory].reverse().find(h => h.role === "user");
+
+    const followUp = isFollowUp(message, lastUser && lastUser.text);
+
+    const topicShift = Boolean(lastUser) && !followUp &&
+      jaccard(new Set(knowledgeTokens(message)), new Set(knowledgeTokens(lastUser.text))) < 0.2;
+
+    /* Con un tema nuevo se envía menos historial para que el modelo no se
+       quede anclado en la conversación anterior. */
+    const contents = buildContents(topicShift ? [] : cleanHistory, message);
 
 
     /* Consulta de recuperación: con la pregunta actual y, si es muy
        corta, también con la anterior. */
 
-    const lastUser = [...cleanHistory].reverse().find(h => h.role === "user");
-
-    const retrievalQuery = message.split(/\s+/).length <= 4 && lastUser
+    const retrievalQuery = followUp && lastUser
       ? `${lastUser.text} ${message}`
       : message;
 
@@ -5438,9 +5628,9 @@ export default {
       const schoolHelpQuestion = SCHOOL_HELP_WORDS.test(normalizedQuery);
       const systemModules = [
         CORE_CHAT_INSTRUCTIONS,
-        ...(lsecQuestion ? [SYSTEM_INSTRUCTION_BASE, SYSTEM_EXTENSION, SYSTEM_V5, SYSTEM_V6] : []),
-        ...(inclusionQuestion && !lsecQuestion ? [SYSTEM_EXTENSION, SYSTEM_V4] : []),
-        ...(schoolHelpQuestion && !lsecQuestion ? [SYSTEM_V6] : []),
+        ...(lsecQuestion ? [SYSTEM_INSTRUCTION_BASE, SYSTEM_EXTENSION, SYSTEM_V5] : []),
+        ...(inclusionQuestion && !lsecQuestion ? [SYSTEM_EXTENSION] : []),
+        SYSTEM_V6,
         SYSTEM_V4
       ];
       const systemText = [
@@ -5450,6 +5640,8 @@ export default {
         TEN_PILLARS_GUIDANCE,
         TUTORING_GUIDANCE,
         EVIDENCE_AND_ACCESSIBILITY_GUIDANCE,
+        ANSWER_QUALITY_V10B,
+        ANSWER_COMPLETENESS_V10C,
         ...(projectQuestion ? [PROJECT_CONTEXT, buildProjectFacts(faqHits, repetition.count)] : []),
         retrievedKnowledge,
         buildLearnedBlock(retrievalQuery, learnedNotes),
@@ -5457,7 +5649,7 @@ export default {
         buildLearningNotice(learningEnabled(env)),
         buildSuggestedLinks(normalizedQuery),
         buildIntentGuidance(message, normalizedQuery),
-        buildConversationAwareness(cleanHistory, message, repetition),
+        buildConversationAwareness(cleanHistory, message, repetition, { followUp, topicShift }),
         getDateContext()
       ].filter(Boolean).join("\n\n");
 
@@ -5703,7 +5895,12 @@ export default {
 
       try {
 
-        let problems = projectFactProblems(faqHits, answer, projectQuestion);
+        const allProblems = text => [
+          ...projectFactProblems(faqHits, text, projectQuestion),
+          ...qualityProblems(text, message, normalizedQuery, faqHits)
+        ];
+
+        let problems = allProblems(answer);
 
         let sim = similarityToPrevious(answer, cleanHistory);
 
@@ -5755,7 +5952,7 @@ export default {
 
             if (secondAnswer) {
 
-              const secondProblems = projectFactProblems(faqHits, secondAnswer, projectQuestion);
+              const secondProblems = allProblems(secondAnswer);
 
               const secondSim = similarityToPrevious(secondAnswer, cleanHistory);
 
