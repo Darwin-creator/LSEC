@@ -236,7 +236,9 @@
     const l = list();
     if (!l) return;
     l.insertAdjacentHTML("beforeend", messageHTML(role, text, opts));
-    if (role === "assistant") scrollToStart(l.lastElementChild);
+    const message = l.lastElementChild;
+    if (role === "assistant") scrollToStart(message);
+    return message;
   }
   function removePending() { document.querySelectorAll("#chatbotMessages .chat-message.is-pending").forEach(el => el.remove()); }
 
@@ -251,6 +253,52 @@
     if (error && error.name === "AbortError") return "La respuesta tardó demasiado. Inténtalo de nuevo en unos segundos.";
     if (error && error.userMessage) return error.userMessage;
     return "No se pudo conectar con el servidor del chatbot. Comprueba tu conexión a internet e inténtalo de nuevo.";
+  }
+
+  function addFeedbackControls(article) {
+    if (!article || article.querySelector(".chatbot-feedback")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "chatbot-feedback";
+    wrap.setAttribute("aria-label", "Valora esta respuesta");
+    const prompt = document.createElement("span");
+    prompt.textContent = "¿Te resultó útil?";
+    const yes = document.createElement("button");
+    yes.type = "button";
+    yes.dataset.chatFeedback = "helpful";
+    yes.textContent = "👍 Sí";
+    yes.setAttribute("aria-label", "Respuesta útil");
+    const no = document.createElement("button");
+    no.type = "button";
+    no.dataset.chatFeedback = "not_helpful";
+    no.textContent = "👎 No";
+    no.setAttribute("aria-label", "Respuesta no útil");
+    const status = document.createElement("span");
+    status.className = "chatbot-feedback-status";
+    status.setAttribute("aria-live", "polite");
+    wrap.append(prompt, yes, no, status);
+    article.append(wrap);
+  }
+
+  async function sendFeedback(button) {
+    const wrap = button.closest(".chatbot-feedback");
+    if (!wrap || wrap.dataset.sent === "true") return;
+    const status = wrap.querySelector(".chatbot-feedback-status");
+    const buttons = wrap.querySelectorAll("button");
+    buttons.forEach(item => { item.disabled = true; });
+    try {
+      const response = await fetch(apiBase() + "/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating: button.dataset.chatFeedback, category: "respuesta-educativa" })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "No se pudo guardar la valoración.");
+      wrap.dataset.sent = "true";
+      if (status) status.textContent = "Gracias por tu valoración.";
+    } catch (error) {
+      buttons.forEach(item => { item.disabled = false; });
+      if (status) status.textContent = error.message || "Valoración no disponible.";
+    }
   }
 
   async function sendQuestion(question) {
@@ -284,7 +332,7 @@
       history = history.slice(-MAX_HISTORY);
       store("assistant", answer);
       removePending();
-      addMessage("assistant", answer);
+      addFeedbackControls(addMessage("assistant", answer));
       status = "ok"; lastCheck = Date.now(); paintStatus();
     } catch (error) {
       const text = friendly(error);
@@ -301,6 +349,8 @@
 
   /* ---------- Eventos (delegados: sobreviven a cada render de la página) ---------- */
   document.addEventListener("click", event => {
+    const feedback = event.target.closest("[data-chat-feedback]");
+    if (feedback) { sendFeedback(feedback); return; }
     const internal = event.target.closest("[data-lsec-go]");
     if (internal) {
       event.preventDefault();

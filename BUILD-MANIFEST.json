@@ -1,0 +1,28 @@
+{
+  "version": "10",
+  "workerBase": "cloudflare-worker/worker.js",
+  "previousWorker": "Texto pegado.txt (5.646 líneas)",
+  "mergedWorkerLines": 5881,
+  "knowledgeItems": 178,
+  "preservedFeatures": [
+    "LSEC_MEMORY supervised learning",
+    "/admin",
+    "verified project facts",
+    "RAG retrieval",
+    "conversation history",
+    "anti-repetition",
+    "selective web search",
+    "Gemini fallback",
+    "local fallback",
+    "safe link filtering"
+  ],
+  "newFeatures": [
+    "knowledge base from actual platform data",
+    "tutoring guidance",
+    "evidence/accessibility guidance",
+    "/healthz",
+    "frontend feedback buttons"
+  ],
+  "note": "No live deployment or Gemini API test was performed.",
+  "notes": "Pruebas locales superadas; no se ha realizado despliegue ni llamada real a Gemini/Cloudflare. La biblioteca requiere URL pública accesible y la configuración Cloudflare descrita en README-V10.txt."
+}

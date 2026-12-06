@@ -14,7 +14,7 @@
    · Subir VERSION NO vuelve a descargar las imágenes: solo subir IMG_VERSION lo hace.
    · Videos de YouTube y otros sitios externos → no se tocan.
    ========================================================================== */
-const VERSION = "lsec-v37";
+const VERSION = "lsec-v38";
 const IMG_VERSION = "i1";
 const CACHE_CORE = VERSION + "-core";
 const CACHE_RUNTIME = "lsec-img-" + IMG_VERSION;

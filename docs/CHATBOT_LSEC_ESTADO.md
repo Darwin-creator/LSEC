@@ -57,6 +57,7 @@
 ## Worker V10 y conocimiento actualizado (5 dic 2026)
 - Se actualizó `cloudflare-worker/worker.js` con guía de tutoría, evaluación formativa y accesibilidad; también incorpora `/healthz` y retroalimentación anónima opcional en `/feedback`.
 - Se renovó `lsec-knowledge.json` con 178 materiales basados en la plataforma, incluidos cuestionarios con respuestas y explicaciones.
+- La interfaz ahora permite valorar cada respuesta; los bundles publicados se regeneraron y el Service Worker pasó a `lsec-v38`.
 - El aprendizaje supervisado sigue siendo opcional: solo se activa si Cloudflare tiene configurado el binding `LSEC_MEMORY`. Revisa y valida las notas antes de guardarlas; no se guardan respuestas libres ni historiales de conversación.
-- `/feedback` requiere el binding opcional `FEEDBACK_KV`; almacena solo la valoración y una categoría, con caducidad.
+- Las valoraciones requieren el binding opcional `FEEDBACK_KV`; almacena solo la valoración y una categoría, con caducidad. Sin el binding, el chatbot muestra que no pudo guardar la valoración.
 - Para desplegar esta actualización, publica el Worker en Cloudflare y conserva `KNOWLEDGE_URL` apuntando al `lsec-knowledge.json` actualizado. No se hizo despliegue ni prueba en vivo.
