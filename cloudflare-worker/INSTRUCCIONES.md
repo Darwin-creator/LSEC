@@ -30,6 +30,12 @@
 4. Abre `https://nombre-worker.tu-cuenta.workers.dev/health`. Debe mostrar `ok: true`, `configured: true` y `knowledgeItems` mayor que 0 (si es 0, revisa `KNOWLEDGE_URL` y que `lsec-knowledge.json` esté publicado).
 5. Abre la web publicada, entra en **Chatbot LSEC** y prueba una pregunta.
 
+## Funciones opcionales de V10
+- **Aprendizaje supervisado:** crea un namespace KV en Cloudflare y enlázalo al Worker con el nombre `LSEC_MEMORY`. Si está habilitado, registra preguntas anonimizadas por hasta 120 días para que el equipo las revise en `/admin`. Configura `ADMIN_TOKEN` como secreto de al menos 12 caracteres para proteger el panel. Sin este binding, el chatbot sigue funcionando sin registrar preguntas.
+- **Retroalimentación:** enlaza otro namespace KV con el nombre `FEEDBACK_KV` para habilitar `POST /feedback`. Solo se guardan la valoración y una categoría breve; los registros expiran a los 180 días. Sin el binding, este endpoint queda deshabilitado.
+- **Estado operativo:** `GET /healthz` devuelve la versión del Worker sin exponer claves ni nombres de bindings.
+- **Privacidad:** no solicites datos personales en el chat. La anonimización reduce datos identificables, pero no garantiza eliminarlos si una persona los escribe de otra forma.
+
 ## Límites, privacidad y publicación
 - El plan gratuito de Cloudflare Workers indica un máximo de **100.000 solicitudes por día**, pero cada mensaje también consume una solicitud a Gemini. Los límites de Gemini son independientes y normalmente son el límite que se alcanza primero.
 - El límite gratuito de Gemini depende del modelo, la cuenta y los límites vigentes en AI Studio. No prometemos 100.000 respuestas de Gemini al día.

@@ -51,5 +51,12 @@
 - La anti-repetición evita copiar respuestas, pero no obliga a inventar ni añadir datos irrelevantes.
 - Modelo principal: `gemini-3.5-flash-lite`. Respaldo predeterminado: `gemini-3.8-flash`. Las variables `GEMINI_MODEL` y `GEMINI_FALLBACK_MODELS` pueden reemplazar esta configuración.
 - Se conserva el cliente `chatbot.js`, su configuración y los estilos: esta actualización modifica el Worker y este documento, no la interfaz.
-- La continuidad conversacional depende del historial que el navegador envía mientras la conversación está abierta. No se guarda ni se entrena un modelo con conversaciones personales; para añadir conocimiento permanente al sitio, se actualiza el contenido fuente y se regenera `lsec-knowledge.json`.
+- La continuidad conversacional depende del historial que el navegador envía mientras la conversación está abierta. No se entrena un modelo con conversaciones personales. El registro opcional de preguntas y su retención se describen abajo; para añadir conocimiento permanente al sitio, se actualiza el contenido fuente y se regenera `lsec-knowledge.json`.
 - Verificación realizada en este entorno: sintaxis JavaScript del Worker, cliente y `build.js`; pruebas simuladas de recuperación, respuesta general, consulta LSEC, búsqueda selectiva, respuesta verificada del proyecto y respaldo tras un HTTP 429. No se ejecutó una llamada real a Gemini ni se publicó en Cloudflare.
+
+## Worker V10 y conocimiento actualizado (5 dic 2026)
+- Se actualizó `cloudflare-worker/worker.js` con guía de tutoría, evaluación formativa y accesibilidad; también incorpora `/healthz` y retroalimentación anónima opcional en `/feedback`.
+- Se renovó `lsec-knowledge.json` con 178 materiales basados en la plataforma, incluidos cuestionarios con respuestas y explicaciones.
+- El aprendizaje supervisado sigue siendo opcional: solo se activa si Cloudflare tiene configurado el binding `LSEC_MEMORY`. Revisa y valida las notas antes de guardarlas; no se guardan respuestas libres ni historiales de conversación.
+- `/feedback` requiere el binding opcional `FEEDBACK_KV`; almacena solo la valoración y una categoría, con caducidad.
+- Para desplegar esta actualización, publica el Worker en Cloudflare y conserva `KNOWLEDGE_URL` apuntando al `lsec-knowledge.json` actualizado. No se hizo despliegue ni prueba en vivo.
