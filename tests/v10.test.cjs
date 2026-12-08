@@ -5,7 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const worker = fs.readFileSync(path.join(root, 'cloudflare-worker/worker.js'), 'utf8');
 const knowledge = JSON.parse(fs.readFileSync(path.join(root, 'lsec-knowledge.json'), 'utf8'));
-const client = fs.readFileSync(path.join(root, 'js/chatbot.js'), 'utf8');
+const client = fs.readFileSync(path.join(root, 'js/chatbot/chatbot.js'), 'utf8');
 const oldFunctions = ['isLsecDomainQuestion','isInclusionQuestion','shouldSearchWeb','classifyQuestionIntent','buildIntentGuidance','getDateContext','buildTeacherNotes','loadPlatformKnowledge','retrievePlatformKnowledge','buildRetrievedKnowledge','buildConversationAwareness','faqAnswer','projectFactProblems','matchProjectFaq','buildProjectFacts','analyzeRepetition','buildRepetitionBlock','buildLocalFallback','learningEnabled','redactForLearning','learnFromQuestion','loadLearnedNotes','buildLearnedBlock','buildLearningNotice','adminResponse','safeEqual','adminAuthorized','handleAdmin','callGeminiOnce'];
 test('el Worker conserva las funciones clave de aprendizaje, panel, RAG y conversación', () => {
   for (const name of oldFunctions) assert.match(worker, new RegExp(`function\\s+${name}\\b`), `Falta ${name}`);

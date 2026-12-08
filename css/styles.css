@@ -52,10 +52,10 @@
   --acc: var(--verde);
   --acc-suave: var(--verde-suave);
   --acc-tinta: var(--verde-hondo);
-  --art: url(../assets/fondos/ilustracion-inicio.svg);
+  --art: url(../assets/fondos/ilustraciones/ilustracion-inicio.svg);
   /* Trama del fondo (cambia en cada sección; ver más abajo) */
-  --trama: url(../assets/fondos/arcos.svg);
-  --trama-claro: url(../assets/fondos/arcos-claro.svg);
+  --trama: url(../assets/fondos/arcos/arcos.svg);
+  --trama-claro: url(../assets/fondos/arcos/arcos-claro.svg);
   --trama-tam: 132px 152px;
 
   /* Forma */
@@ -81,22 +81,22 @@
 }
 
 /* Acento por sección: cada página tiene su propio color de apoyo */
-html:has(.nav-link.active[data-page=alfabeto]) { --art: url(../assets/fondos/ilustracion-alfabeto.svg); }
-html:has(.nav-link.active[data-page=videoteca]) { --acc: var(--rojo); --acc-suave: var(--rojo-suave); --acc-tinta: var(--rojo-hondo); --art: url(../assets/fondos/ilustracion-videoteca.svg); }
-html:has(.nav-link.active[data-page=teoria]) { --acc: var(--oro); --acc-suave: var(--oro-suave); --acc-tinta: var(--oro-hondo); --art: url(../assets/fondos/ilustracion-teoria.svg); }
-html:has(.nav-link.active[data-page=glosario]) { --art: url(../assets/fondos/ilustracion-glosario.svg); }
-html:has(.nav-link.active[data-page=actividades]) { --acc: var(--oro); --acc-suave: var(--oro-suave); --acc-tinta: var(--oro-hondo); --art: url(../assets/fondos/ilustracion-actividades.svg); }
-html:has(.nav-link.active[data-page=cultura]) { --acc: var(--rojo); --acc-suave: var(--rojo-suave); --acc-tinta: var(--rojo-hondo); --art: url(../assets/fondos/ilustracion-cultura.svg); }
-html:has(.nav-link.active[data-page=proyecto]) { --art: url(../assets/fondos/ilustracion-proyecto.svg); }
+html[data-seccion=alfabeto][data-seccion=alfabeto][data-seccion=alfabeto] { --art: url(../assets/fondos/ilustraciones/ilustracion-alfabeto.svg); }
+html[data-seccion=videoteca][data-seccion=videoteca][data-seccion=videoteca] { --acc: var(--rojo); --acc-suave: var(--rojo-suave); --acc-tinta: var(--rojo-hondo); --art: url(../assets/fondos/ilustraciones/ilustracion-videoteca.svg); }
+html[data-seccion=teoria][data-seccion=teoria][data-seccion=teoria] { --acc: var(--oro); --acc-suave: var(--oro-suave); --acc-tinta: var(--oro-hondo); --art: url(../assets/fondos/ilustraciones/ilustracion-teoria.svg); }
+html[data-seccion=glosario][data-seccion=glosario][data-seccion=glosario] { --art: url(../assets/fondos/ilustraciones/ilustracion-glosario.svg); }
+html[data-seccion=actividades][data-seccion=actividades][data-seccion=actividades] { --acc: var(--oro); --acc-suave: var(--oro-suave); --acc-tinta: var(--oro-hondo); --art: url(../assets/fondos/ilustraciones/ilustracion-actividades.svg); }
+html[data-seccion=cultura][data-seccion=cultura][data-seccion=cultura] { --acc: var(--rojo); --acc-suave: var(--rojo-suave); --acc-tinta: var(--rojo-hondo); --art: url(../assets/fondos/ilustraciones/ilustracion-cultura.svg); }
+html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] { --art: url(../assets/fondos/ilustraciones/ilustracion-proyecto.svg); }
 
 /* Trama de fondo propia de cada sección: motivos relacionados con su tema (Inicio conserva los arcos) */
-html:has(.nav-link.active[data-page=alfabeto]) { --trama: url(../assets/fondos/trama-alfabeto.svg); --trama-claro: url(../assets/fondos/trama-alfabeto-claro.svg); --trama-tam: 280px 280px; }
-html:has(.nav-link.active[data-page=videoteca]) { --trama: url(../assets/fondos/trama-videoteca.svg); --trama-claro: url(../assets/fondos/trama-videoteca-claro.svg); --trama-tam: 280px 280px; }
-html:has(.nav-link.active[data-page=teoria]) { --trama: url(../assets/fondos/trama-teoria.svg); --trama-claro: url(../assets/fondos/trama-teoria-claro.svg); --trama-tam: 280px 280px; }
-html:has(.nav-link.active[data-page=glosario]) { --trama: url(../assets/fondos/trama-glosario.svg); --trama-claro: url(../assets/fondos/trama-glosario-claro.svg); --trama-tam: 280px 280px; }
-html:has(.nav-link.active[data-page=actividades]) { --trama: url(../assets/fondos/trama-actividades.svg); --trama-claro: url(../assets/fondos/trama-actividades-claro.svg); --trama-tam: 280px 280px; }
-html:has(.nav-link.active[data-page=cultura]) { --trama: url(../assets/fondos/trama-cultura.svg); --trama-claro: url(../assets/fondos/trama-cultura-claro.svg); --trama-tam: 280px 280px; }
-html:has(.nav-link.active[data-page=proyecto]) { --trama: url(../assets/fondos/trama-proyecto.svg); --trama-claro: url(../assets/fondos/trama-proyecto-claro.svg); --trama-tam: 280px 280px; }
+html[data-seccion=alfabeto][data-seccion=alfabeto][data-seccion=alfabeto] { --trama: url(../assets/fondos/tramas/trama-alfabeto.svg); --trama-claro: url(../assets/fondos/tramas/trama-alfabeto-claro.svg); --trama-tam: 280px 280px; }
+html[data-seccion=videoteca][data-seccion=videoteca][data-seccion=videoteca] { --trama: url(../assets/fondos/tramas/trama-videoteca.svg); --trama-claro: url(../assets/fondos/tramas/trama-videoteca-claro.svg); --trama-tam: 280px 280px; }
+html[data-seccion=teoria][data-seccion=teoria][data-seccion=teoria] { --trama: url(../assets/fondos/tramas/trama-teoria.svg); --trama-claro: url(../assets/fondos/tramas/trama-teoria-claro.svg); --trama-tam: 280px 280px; }
+html[data-seccion=glosario][data-seccion=glosario][data-seccion=glosario] { --trama: url(../assets/fondos/tramas/trama-glosario.svg); --trama-claro: url(../assets/fondos/tramas/trama-glosario-claro.svg); --trama-tam: 280px 280px; }
+html[data-seccion=actividades][data-seccion=actividades][data-seccion=actividades] { --trama: url(../assets/fondos/tramas/trama-actividades.svg); --trama-claro: url(../assets/fondos/tramas/trama-actividades-claro.svg); --trama-tam: 280px 280px; }
+html[data-seccion=cultura][data-seccion=cultura][data-seccion=cultura] { --trama: url(../assets/fondos/tramas/trama-cultura.svg); --trama-claro: url(../assets/fondos/tramas/trama-cultura-claro.svg); --trama-tam: 280px 280px; }
+html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] { --trama: url(../assets/fondos/tramas/trama-proyecto.svg); --trama-claro: url(../assets/fondos/tramas/trama-proyecto-claro.svg); --trama-tam: 280px 280px; }
 
 /* Modo oscuro (se activa con data-theme="dark" en <html>) */
 html[data-theme=dark] {
@@ -116,10 +116,10 @@ html[data-theme=dark] {
   --fx-press: 0 3px 8px rgba(0, 0, 0, .5);
   --acc-tinta: #7fdca3;
 }
-html[data-theme=dark]:has(.nav-link.active[data-page=videoteca]),
-html[data-theme=dark]:has(.nav-link.active[data-page=cultura]) { --acc-tinta: #ff9aa8; }
-html[data-theme=dark]:has(.nav-link.active[data-page=teoria]),
-html[data-theme=dark]:has(.nav-link.active[data-page=actividades]) { --acc-tinta: #f2c85f; }
+html[data-theme=dark][data-seccion=videoteca][data-seccion=videoteca][data-seccion=videoteca],
+html[data-theme=dark][data-seccion=cultura][data-seccion=cultura][data-seccion=cultura] { --acc-tinta: #ff9aa8; }
+html[data-theme=dark][data-seccion=teoria][data-seccion=teoria][data-seccion=teoria],
+html[data-theme=dark][data-seccion=actividades][data-seccion=actividades][data-seccion=actividades] { --acc-tinta: #f2c85f; }
 
 /* ==========================================================================
    1 · BASE Y TIPOGRAFÍA
@@ -184,7 +184,7 @@ html[data-theme=dark] body::before { background-image: var(--trama-claro); opaci
 .skip-link:focus { top: 12px; }
 
 /* Marcador de carga: invisible al inicio, solo aparece si la carga tarda más de ~1,2 s */
-.boot { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 50vh; color: var(--tenue); font-weight: 700; opacity: 0; animation: boot-show .3s ease 1.2s forwards; }
+.boot { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 100vh; min-height: 100dvh; color: var(--tenue); font-weight: 700; opacity: 0; animation: boot-show .3s ease 1.2s forwards; }
 .boot-spinner { width: 22px; height: 22px; border: 3px solid color-mix(in srgb, var(--verde) 20%, transparent); border-top-color: var(--verde); border-radius: 50%; animation: boot-spin .8s linear infinite; }
 .boot-error { max-width: 760px; margin: 30px auto; border-color: #e5b6b6; }
 .boot-error .eyebrow { color: var(--rojo-hondo); }
@@ -237,7 +237,7 @@ html[data-theme=dark] body::before { background-image: var(--trama-claro); opaci
   padding: 14px 14px 14px;
   color: #e5f1e9;
   background:
-    url(../assets/fondos/menu-trama.svg) 0 0 / 264px 304px repeat,
+    url(../assets/fondos/adornos/menu-trama.svg) 0 0 / 264px 304px repeat,
     linear-gradient(175deg, var(--verde-hondo) 0%, var(--verde-noche) 100%);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -254,7 +254,7 @@ html[data-theme=dark] body::before { background-image: var(--trama-claro); opaci
   background: linear-gradient(180deg, var(--oro) 0 34%, var(--rojo) 34% 67%, var(--verde-2) 67%);
   pointer-events: none;
 }
-html[data-theme=dark] .sidebar { background-image: url(../assets/fondos/menu-trama.svg), linear-gradient(175deg, #0a3b22 0%, #06281a 55%, #041b11 100%); }
+html[data-theme=dark] .sidebar { background-image: url(../assets/fondos/adornos/menu-trama.svg), linear-gradient(175deg, #0a3b22 0%, #06281a 55%, #041b11 100%); }
 
 .brand {
   display: flex;
@@ -644,7 +644,7 @@ html[data-theme=dark] .page-intro::before { filter: brightness(1.35) saturate(.8
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url(../assets/fondos/rayos.svg) right center / auto 130% no-repeat;
+  background: url(../assets/fondos/adornos/rayos.svg) right center / auto 130% no-repeat;
   opacity: .3;
   pointer-events: none;
   mask-image: linear-gradient(90deg, transparent 38%, #000 70%);
@@ -672,6 +672,7 @@ html[data-theme=dark] .page-intro::before { filter: brightness(1.35) saturate(.8
   -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.5) 26%, #000 55%);
   mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.5) 26%, #000 55%);
 }
+.hero-art picture { display: contents; } /* el <picture> no cambia la composición: la imagen se mide contra .hero-art */
 .hero-art img {
   display: block;
   width: 100%;
@@ -802,7 +803,7 @@ html[data-theme=dark] .feature-card:nth-child(3n) { --chip-ink: #ff9aa8; }
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url(../assets/fondos/arcos-claro.svg) right center / 132px 152px repeat;
+  background: url(../assets/fondos/arcos/arcos-claro.svg) right center / 132px 152px repeat;
   opacity: 1;
   mask-image: linear-gradient(90deg, transparent 40%, #000);
   -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000);
@@ -826,7 +827,7 @@ html[data-theme=dark] .feature-card:nth-child(3n) { --chip-ink: #ff9aa8; }
      San Agustín en el lado derecho, más pequeño y con los bordes fundidos; un velo suave protege la lectura de la cita */
   background:
     radial-gradient(ellipse 34% 76% at 78% 52%, rgba(4, 38, 20, .68) 0%, rgba(4, 38, 20, .5) 52%, rgba(4, 38, 20, 0) 100%),
-    url(../assets/fondos/arcos-claro.svg) 0 0 / 132px 152px repeat,
+    url(../assets/fondos/arcos/arcos-claro.svg) 0 0 / 132px 152px repeat,
     url(../assets/images/san-agustin/fondo-inspiracion.webp) 99% 64% / auto 86% no-repeat,
     radial-gradient(ellipse 38% 90% at 100% 0%, rgba(224, 163, 26, .2), rgba(224, 163, 26, 0) 70%),
     radial-gradient(ellipse 30% 80% at 12% 55%, rgba(31, 122, 66, .34), rgba(31, 122, 66, 0) 100%),
@@ -840,7 +841,7 @@ html[data-theme=dark] .feature-card:nth-child(3n) { --chip-ink: #ff9aa8; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url(../assets/fondos/rayos.svg) 92% 40% / auto 150% no-repeat;
+  background: url(../assets/fondos/adornos/rayos.svg) 92% 40% / auto 150% no-repeat;
   opacity: .16;
   -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 80%);
   mask-image: linear-gradient(90deg, transparent 30%, #000 80%);
@@ -1175,7 +1176,7 @@ html[data-theme=dark] .feedback.is-incorrect { color: #ffb0bb; }
     linear-gradient(115deg, var(--verde-noche), var(--verde-hondo) 60%, var(--verde));
   box-shadow: var(--sombra-2);
 }
-.culture-banner::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url(../assets/fondos/rayos.svg) right center / auto 130% no-repeat; opacity: .4; }
+.culture-banner::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url(../assets/fondos/adornos/rayos.svg) right center / auto 130% no-repeat; opacity: .4; }
 /* El texto del banner trae un color escrito en el HTML generado: se necesita !important para igualarlo */
 .culture-banner .eyebrow { color: #f2c85f !important; }
 .culture-banner h2 { color: #fff; font-size: clamp(1.5rem, 2.5vw, 1.95rem); max-width: none; text-wrap: wrap; }
@@ -1239,7 +1240,7 @@ html[data-theme=dark] .culture-topic:nth-child(3n) .culture-topic-icon { color: 
 .culture-resources { margin-top: 8px; }
 
 /* El proyecto: retrato de San Agustín dentro de una ventana en arco */
-html:has(.nav-link.active[data-page=proyecto]) .page-intro::before {
+html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro::before {
   top: -4px;
   width: 168px;
   aspect-ratio: 358 / 466;
@@ -1250,10 +1251,10 @@ html:has(.nav-link.active[data-page=proyecto]) .page-intro::before {
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--oro) 22%, transparent), var(--sombra-2);
   z-index: 0;
 }
-html:has(.nav-link.active[data-page=proyecto]) .page-intro > div { z-index: 1; align-self: flex-start; }
-html:has(.nav-link.active[data-page=proyecto]) .page-intro { min-height: 276px; }
-html:has(.nav-link.active[data-page=proyecto]) .page-intro .pill { position: absolute; right: 0; top: 232px; }
-html[data-theme=dark]:has(.nav-link.active[data-page=proyecto]) .page-intro::before { filter: none; }
+html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro > div { z-index: 1; align-self: flex-start; }
+html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro { min-height: 276px; }
+html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro .pill { position: absolute; right: 0; top: 232px; }
+html[data-theme=dark][data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro::before { filter: none; }
 
 /* ==========================================================================
    10 · VENTANA DE LECTURA · AVISO · MODO CLASE · IMPRESIÓN
@@ -1450,8 +1451,14 @@ html[data-theme=dark] .callout .btn { color: #5b0b1a; }
 html[data-theme=dark] .callout .btn-primary { color: #2b1d00; }
 html[data-theme=dark] .content-modal .eyebrow { color: #ff9aa8; }
 
-/* ==========================================================================\n   CHATBOT LSEC · asistente educativo (módulo independiente)\n   ========================================================================== */
-html:has(.nav-link.active[data-page=chatbot]) { --acc: var(--oro); --acc-suave: var(--oro-suave); --acc-tinta: var(--oro-hondo); --art: url(../assets/fondos/ilustracion-teoria.svg); --trama: url(../assets/fondos/trama-chatbot.svg); --trama-claro: url(../assets/fondos/trama-chatbot-claro.svg); --trama-tam: 280px 280px; }
+/* ==========================================================================
+   CHATBOT LSEC · asistente educativo (módulo independiente)
+   Colores con variables: se adapta solo al modo claro y al oscuro.
+   ========================================================================== */
+html[data-seccion=chatbot][data-seccion=chatbot][data-seccion=chatbot] { --acc: var(--oro); --acc-suave: var(--oro-suave); --acc-tinta: var(--oro-hondo); --art: url(../assets/fondos/ilustraciones/ilustracion-teoria.svg); }
+html[data-seccion=chatbot][data-seccion=chatbot][data-seccion=chatbot] { --trama: url(../assets/fondos/tramas/trama-chatbot.svg); --trama-claro: url(../assets/fondos/tramas/trama-chatbot-claro.svg); --trama-tam: 280px 280px; }
+html[data-theme=dark][data-seccion=chatbot][data-seccion=chatbot][data-seccion=chatbot] { --acc-tinta: #f2c85f; }
+
 .chatbot-shell { overflow: hidden; border: 1px solid var(--linea); border-radius: 24px; background: var(--superficie); box-shadow: var(--sombra-2); }
 
 /* Encabezado con el robot */
