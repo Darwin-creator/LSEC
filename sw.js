@@ -11,7 +11,7 @@
    · Imágenes, íconos y tipografías → primero lo guardado (instantáneo); las páginas del glosario se guardan al verlas.
    · Videos de YouTube y otros sitios externos → no se tocan.
    ========================================================================== */
-const VERSION = "lsec-v25";
+const VERSION = "lsec-v27";
 const CACHE_CORE = VERSION + "-core";
 const CACHE_RUNTIME = VERSION + "-runtime";
 
@@ -50,6 +50,8 @@ const PRECACHE = [
   "assets/fondos/trama-videoteca-claro.svg",
   "assets/fondos/trama-teoria.svg",
   "assets/fondos/trama-teoria-claro.svg",
+  "assets/fondos/trama-chatbot.svg",
+  "assets/fondos/trama-chatbot-claro.svg",
   "assets/fondos/trama-glosario.svg",
   "assets/fondos/trama-glosario-claro.svg",
   "assets/fondos/trama-actividades.svg",
