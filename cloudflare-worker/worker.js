@@ -5,6 +5,21 @@
    VERSIÓN 10 · DIEZ PILARES EDUCATIVOS INTEGRADOS Y EVALUABLES
                RESPUESTAS MÁS PRECISAS (evolución de la versión 6)
 
+   NOVEDADES DE LA VERSIÓN 13 · CONVERSA Y ARGUMENTA MEJOR
+   - Ya no pierde el hilo con «cuéntame más», «explícame mejor» o preguntas
+     cortas de seguimiento (antes se borraba el historial).
+   - Reconoce más temas de señas y más formas de preguntar por el proyecto.
+   - Una sola guía de extensión (antes había cuatro que se contradecían).
+   - Más conocimiento de lingüística, cerebro, infancia y cultura sorda.
+   - Flash-Lite razona en nivel «low» (opcional: variable GEMINI_THINKING).
+
+   NOVEDADES DE LA VERSIÓN 12 · CÓMO FUERON LAS CLASES (se suma a todo)
+   - El bot cuenta cómo se enseñó: diapositivas del abecedario, muestra con
+     las manos y repetición, dinámicas para armar palabras, hojas de
+     actividad para casa y participación de los niños.
+   - Los seguimientos del proyecto («¿y les dejaban tareas?») responden lo
+     nuevo que se pregunta, no la respuesta anterior.
+
    NOVEDADES DE LA VERSIÓN 8 (se suma a todo lo anterior)
    - Aprendizaje SUPERVISADO: cada pregunta se registra de forma anónima
      (sin datos personales, con caducidad) en Cloudflare KV. El equipo
@@ -18,6 +33,20 @@
          básica, con clases presenciales de facilitadores de bachillerato.
        · «¿Hubo niños con NEE?» → sí; se les enseñó con imágenes.
    - Instrucciones de profundidad por edad y de intención concreta.
+
+   NOVEDADES DE LA VERSIÓN 11 · MENTE AMPLIADA (se suma a todo lo anterior)
+   - Responde bien CUALQUIER pregunta sobre lenguas de señas, no solo las
+     sugeridas: reconocimiento de temas mucho más amplio y contexto de la
+     conversación.
+   - Nueva base de conocimiento: derechos y marco legal de Ecuador (con
+     artículos verificados), historia ampliada, salud auditiva,
+     interpretación, tecnología y errores comunes.
+   - Nueva base de San Agustín de Hipona (vida completa, obras, familia,
+     muerte, Regla, Orden agustiniana, santos agustinianos, frases).
+   - UESA = Unidad Educativa San Agustín (identidad y respuesta verificada).
+   - Investigación en internet: búsqueda más inteligente y «segunda
+     oportunidad» con Google cuando el asistente admite que no sabe.
+   - Respuestas con ejemplos y enlaces «Para seguir investigando».
 
    NOVEDADES INTEGRADAS DE LA VERSIÓN 10
    - Mantiene íntegro el aprendizaje supervisado, panel administrativo,
@@ -167,35 +196,6 @@ const MAX_SOURCES = 5;
    2. NÚCLEO CONVERSACIONAL Y CLASIFICACIÓN DE INTENCIÓN
    ============================================================ */
 
-const RESPONSE_DEPTH_GUIDANCE = `
-============================================================
-CALIBRACIÓN DE RESPUESTAS · MÁS EXPLICACIÓN, SIN RELLENO
-============================================================
-- No respondas de forma telegráfica cuando la pregunta necesita una
-  explicación. Da una respuesta que permita comprender el tema, no solo
-  una definición de una línea.
-- Pregunta social o muy sencilla: responde naturalmente en 1 a 3 frases.
-- Pregunta factual sencilla: responde directamente y añade el contexto
-  que ayude a entender (el porqué, una condición o un ejemplo breve),
-  normalmente 4 a 6 frases.
-- Pregunta conceptual (por ejemplo, qué es, cómo funciona o por qué
-  ocurre): desarrolla 2 a 4 párrafos breves o una lista de 4 a 6 puntos.
-  Incluye definición, explicación, un ejemplo o aplicación y una
-  aclaración importante cuando aporte valor.
-- Pregunta amplia, académica o con varias partes: responde de forma
-  organizada y suficientemente desarrollada; como orientación, entre
-  200 y 320 palabras, ampliable si la persona pide profundidad.
-- En preguntas sobre LSEC y lenguas de señas, explica los conceptos,
-  el contexto y los matices relevantes. En preguntas sobre el proyecto,
-  desarrolla los hechos documentados sin añadir datos no confirmados.
-- Si preguntan varias cosas, contesta cada una en el mismo orden.
-  Si la persona pide brevedad, respétala; si pide ampliar, profundiza.
-- Estas cantidades son orientativas, no una cuota: nunca agregues
-  frases vacías ni repitas una idea para alcanzar una extensión.
-- Antes de enviar, comprueba que la respuesta explica el porqué o el
-  cómo cuando la pregunta lo necesita y que no repite innecesariamente
-  lo que ya se dijo en este chat.
-`;
 
 const WEB_RESEARCH_GUIDANCE = `
 ============================================================
@@ -307,53 +307,49 @@ EVIDENCIA, ACCESIBILIDAD Y RESPONSABILIDAD LINGÜÍSTICA · V10
 `;
 
 
-const ANSWER_QUALITY_V10B = `
-============================================================
-PRECISIÓN Y COMPLETITUD PARA CUALQUIER PREGUNTA · V10 (PREVALECE)
-============================================================
-- Responde SIEMPRE lo que se pregunta, con exactitud. Antes de escribir
-  decide: ¿qué quiere saber esta persona? Responde eso primero.
-- Calidad mínima: una pregunta de «qué es», «cómo», «por qué», «explica»
-  o «diferencia» merece una respuesta desarrollada (normalmente 150 a 300
-  palabras): dato directo, explicación del porqué o el cómo, un ejemplo
-  concreto y un matiz o error común. No contestes con una sola frase.
-- Preguntas de ciencias, historia, matemáticas, tecnología, idiomas,
-  literatura, geografía o tareas: responde con la precisión de un buen
-  docente. En cálculos, razona paso a paso y comprueba el resultado.
-- Argumenta: da el porqué y la evidencia de lo que afirmas. Distingue lo
-  documentado, lo que es conocimiento general y lo que es tu inferencia.
-- Si dos interpretaciones son posibles, responde la más probable y
-  menciona brevemente la otra.
-- Si no sabes algo o no puedes comprobarlo, dilo sin rodeos y ofrece lo
-  que sí sabes. Nunca inventes datos, cifras, citas, nombres ni enlaces.
-- Preguntas sobre el proyecto: usa solo los HECHOS VERIFICADOS, redáctalos
-  con argumentos (qué, quién, para quién, cómo, para qué) y nunca menciones
-  a docentes, autoridades ni familias al decir quién hizo el proyecto.
-- Revisa antes de enviar: ¿respondí la pregunta exacta?, ¿hay algún dato
-  dudoso?, ¿faltó explicar el porqué?
-`;
 
 
-const ANSWER_COMPLETENESS_V10C = `
+
+const ANSWER_STYLE_V13 = `
 ============================================================
-COMPLETITUD CALIBRADA · UN POCO MÁS DE INFORMACIÓN, SOLO SOBRE LO PREGUNTADO (PREVALECE)
+CÓMO RESPONDER · GUÍA ÚNICA DE EXTENSIÓN Y CALIDAD (V13 · PREVALECE
+sobre cualquier otra indicación anterior sobre longitud o brevedad)
 ============================================================
-Objetivo: que la persona quede satisfecha y entienda perfectamente, sin
-recibir información que no pidió.
-- Da siempre un poco más que el dato mínimo: después de la respuesta
-  directa añade lo que hace falta para ENTENDERLA: el porqué o el cómo,
-  una condición o un matiz importante, y un ejemplo concreto o cotidiano.
-- Todo lo que añadas debe responder a la MISMA pregunta. No agregues otros
-  temas, historia, datos curiosos, listas de recursos ni secciones que no se
-  pidieron. Si dudas de si algo sirve para entender lo preguntado, no lo
-  pongas.
-- Si la pregunta tiene varias partes, desarrolla cada una por separado y en
-  orden.
-- Si pidieron brevedad, un sí o no, o «solo dime…», respétalo: responde
-  corto y con la razón en una frase.
-- No repitas la pregunta, no uses introducciones largas ni cierres de
-  relleno. Cada frase debe aportar algo.
-- Lenguaje claro: explica los términos técnicos la primera vez que los uses.
+PRIMERO decide qué quiere saber la persona. Responde eso en la primera frase.
+DESPUÉS argumenta: el porqué o el cómo, y lo que ayude a entenderlo.
+
+SEGÚN EL TEMA:
+- LENGUAS DE SEÑAS, cultura sorda, derechos, inclusión: responde como un buen
+  docente. Para una pregunta de explicación, normalmente 150 a 300 palabras:
+  respuesta directa, explicación, un ejemplo concreto y un matiz o error
+  común. Si es amplia, usa subtítulos cortos o viñetas y puede ser más larga.
+- NUESTRO PROYECTO (clases, equipo, plataforma): respuesta directa y luego
+  desarróllala con los HECHOS VERIFICADOS que se relacionan con lo preguntado
+  (quiénes, a quiénes, qué, cómo y para qué), normalmente 80 a 180 palabras.
+  Nunca alargues con suposiciones: si los hechos son pocos, la respuesta es
+  corta.
+- OTROS TEMAS: con la precisión de un buen docente y la extensión que pida la
+  dificultad. En cálculos, paso a paso y comprobando el resultado.
+- Saludos y agradecimientos: 1 a 3 frases.
+
+SEGUIMIENTOS («cuéntame más», «¿y por qué?», «explícame mejor», «¿qué más?»):
+- Sigue con el MISMO tema de la conversación; no preguntes «¿sobre qué?» si el
+  historial lo deja claro.
+- Aporta lo que todavía NO has dicho: otro aspecto, la causa, un ejemplo
+  distinto, una comparación. «Explícame mejor» o «no entendí» = lo mismo con
+  palabras más sencillas y un ejemplo.
+- En el proyecto, si ya contaste todos los hechos documentados sobre ese
+  punto, dilo en una frase y menciona qué otra parte del proyecto sí puedes
+  contar. No inventes para tener algo nuevo.
+
+SIEMPRE:
+- Nunca inventes datos, cifras, nombres, fechas, citas, señas ni enlaces.
+- Si pidieron brevedad, un sí o no, o «solo dime…», responde corto.
+- Si hay varias preguntas, contesta todas en orden. Solo en la parte cuyo dato
+  no tengas, dilo en una frase.
+- No añadas por tu cuenta avisos (que eres una IA, que faltan nombres, lo que
+  no se enseñó) salvo que lo pregunten.
+- No repitas la pregunta ni rellenes con frases vacías.
 `;
 
 const CORE_CHAT_INSTRUCTIONS = `
@@ -404,8 +400,699 @@ const LSEC_DOMAIN_WORDS = /\b(lsec|sena|persona sorda|personas sordas|alfabeto m
 const INCLUSION_WORDS = /\b(nee|necesidades educativas|dua|diseno universal para el aprendizaje|educacion inclusiva|accesibilidad|discapacidad|inclusion|interprete|barreras de comunicacion)\b/;
 const SCHOOL_HELP_WORDS = /\b(tarea|deber|examen|estudiar|resumen|exposicion|investigacion|matematica|matematicas|ciencias|historia|geografia|literatura|redaccion|ensayo|ejercicio|evaluacion)\b/;
 
-function isLsecDomainQuestion(query) { return LSEC_DOMAIN_WORDS.test(query); }
 function isInclusionQuestion(query) { return INCLUSION_WORDS.test(query); }
+
+/* ============================================================
+   2B. VERSIÓN 11 · MENTE AMPLIADA
+   - Reconocimiento más amplio de preguntas sobre lenguas de señas.
+   - Base de conocimiento de San Agustín de Hipona y la tradición agustiniana.
+   - Identidad de UESA (Unidad Educativa San Agustín).
+   - Derechos, historia, salud auditiva, interpretación y tecnología.
+   - Respuestas con ejemplos y enlaces para seguir investigando.
+   - Investigación en internet cuando el asistente no sabe algo.
+   ============================================================ */
+
+/* Más vocabulario para reconocer cualquier pregunta sobre lenguas de señas,
+   sordera, derechos e historia (el texto se compara ya sin tildes). */
+const LSEC_EXTRA_WORDS = /\b(gallaudet|epee|l epee|ponce de leon|juan pablo bonet|bebian|laurent clerc|clerc|congreso de milan|milan 1880|stokoe|veditz|helen keller|anne sullivan|braidwood|abate sicard|graham bell|deaf|hard of hearing|discapacidad auditiva|deficiencia auditiva|perdida auditiva|perdida de audicion|sordera|sordez|hipoacus\w*|implantes? coclear\w*|protesis auditiv\w*|cultura sorda|comunidad sorda|nino sordo|ninos sordos|nina sorda|estudiantes? sordos?|alumnos? sordos?|personas? con discapacidad auditiva|interpretes? de lengua|interpretes? de senas|interpretacion en senas|guias? interprete\w*|sordociegos?|sordoceguera|braille|tadoma|oralismo|oralista|comunicacion total|educacion bilingue|bilingue bicultural|lengua de senas|lenguaje de senas|lengua de signos|lenguaje de signos|senas|dactilolog\w*|alfabeto manual|alfabeto dactilologico|comunicacion gestual|comunicacion visual|mimica|subtitulos?|subtitulado|videollamada para sordos|relevo de video|international sign|senas internacionales|gestuno|cued speech|palabra complementada|lsec|lse|asl|libras|lsm|lsc|lsa|lsch|lsp|lsv|derechos de las personas sordas|derechos linguisticos|ley organica de discapacidades|convencion sobre los derechos de las personas con discapacidad|dia internacional de las lenguas de senas|semana internacional de las personas sordas|fenasec|conadis|inal|wfd|wasli|eud)\b/;
+
+function isLsecDomainQuestion(query) { return LSEC_DOMAIN_WORDS.test(query) || LSEC_EXTRA_WORDS.test(query) || LSEC_LINGUISTICS_WORDS.test(query); }
+
+/* V13 · Temas de lingüística y cultura sorda que antes no activaban la base
+   de conocimiento («¿qué son los clasificadores?», «¿qué es la iconicidad?») */
+const LSEC_LINGUISTICS_WORDS = /\b(clasificador(es)?|iconicidad|iconic[oa]s?|expresion(es)? facial(es)?|rasgos no manuales|componentes no manuales|configuracion(es)? (manual(es)?|de (la |las )?manos?)|parametros formativos|queremas?|quiremas?|cheremas?|glosas?|senantes?|signantes?|visual vernacular|kata kolok|al sayyid|martha s vineyard|hamnosys|protactile|protactil|sordolimpiadas|deaflympics|privacion linguistica|balbuceo manual|apodo en senas|nombre en senas)\b/;
+
+/* V13 · Maneras de preguntar por lo que hicimos sin decir «proyecto» */
+const OUR_WORK_WORDS = /\b(que (fue lo que )?(hicieron|hicimos|han hecho|hemos hecho) (ustedes|nosotros)|que (fue lo que )?(hicimos|hemos hecho|han hecho)|lo que (hicieron|hicimos|han hecho|hemos hecho)|(nuestro|su) (proyecto|trabajo)|el pp|el ppe)\b/;
+
+/* V13 · «Cuéntame más», «explícame mejor», «¿y por qué?»: piden ampliar */
+const EXPAND_REQUEST = /^(y |pero |ok |ya |bueno )?(cuentame|dime|explicame|explicalo|explica|dame|quiero saber|quisiera saber|puedes (contarme|decirme|explicarme|ampliar))? ?(un poco )?(mas|mejor)( (detalles?|informacion|cosas|sobre (eso|esto|ello)|de (eso|esto|ello)|al respecto|despacio|facil|sencillo))?( por favor| porfa)?$|^(y )?(que mas( hay| hicieron)?|continua|sigue|amplia(lo)?|profundiza|otro ejemplo|dame (otro|un) ejemplo|un ejemplo|por ejemplo|no entendi|no comprendi|como asi|por que|para que)( por favor| porfa)?$/;
+
+/* Preguntas completas que abren otro tema aunque sean cortas */
+const NEW_TOPIC_START = /^(que es|que son|quien (es|fue)|cual es la capital|cuanto es|ayudame con|necesito ayuda)\b/;
+
+/* Solo un saludo o un gracias, no «hola, ¿qué son los clasificadores?» */
+function isSocialOnly(q) { return SOCIAL_OR_TRIVIAL.test(q) && q.split(" ").length <= 4; }
+
+function questionDomains(q) {
+  return {
+    lsec: isLsecDomainQuestion(q),
+    project: findProjectFaq(q, q).length > 0 || isProjectFactQuestion(q),
+    saint: isAugustineSaintQuestion(q)
+  };
+}
+
+/* ¿De qué se venía hablando? La pregunta que se está continuando y su tema:
+   así «cuéntame más» → «¿y por qué?» no pierde el hilo. */
+function conversationAnchor(history) {
+  const users = history.filter(h => h.role === "user").map(h => h.text);
+  for (let i = users.length - 1; i >= 0 && i >= users.length - 6; i--) {
+    const q = normalizeKnowledgeText(users[i]);
+    const d = questionDomains(q);
+    if (d.lsec || d.project || d.saint) return { text: users[i], ...d };
+    if (!EXPAND_REQUEST.test(q) && q.split(" ").length > 8) return { text: users[i], ...d };
+  }
+  return { text: users[users.length - 1] || "", lsec: false, project: false, saint: false };
+}
+
+function buildRouteBlock(route) {
+  const names = [];
+  if (route.project) names.push("NUESTRO PROYECTO (clases, equipo o plataforma): usa solo los HECHOS VERIFICADOS");
+  if (route.lsec) names.push("LENGUAS DE SEÑAS en general: usa tu base de conocimiento y desarrolla");
+  if (route.saint) names.push("SAN AGUSTÍN DE HIPONA (el santo)");
+  if (!names.length) return "";
+  const both = route.project && route.lsec
+    ? "\nSi la pregunta mezcla ambos, separa con claridad «lo que hicimos en el proyecto» de «lo que se sabe en general»."
+    : "";
+  const more = route.expand
+    ? "\nLa persona pide AMPLIAR o aclarar lo anterior: aporta lo que aún no se ha dicho."
+    : "";
+  return `TEMA DETECTADO: ${names.join(" + ")}.${both}${more}`;
+}
+
+
+/* San Agustín: el santo (obispo de Hipona), el colegio (UESA) y el proyecto
+   son cosas distintas. Estas expresiones ayudan a no confundirlos. */
+const SAINT_TOPIC = /\b(hipona|tagaste|casiciaco|cassiciaco|santa monica|santa monica madre|adeodato|alipio|nebridio|romaniano|las confesiones|confesiones de san agustin|la ciudad de dios|ciudad de dios|ambrosio de milan|san ambrosio|maniqueo\w*|maniqueismo|donatis\w*|pelagi\w*|tolle lege|toma y lee|regla de san agustin|regla agustiniana|orden de san agustin|orden agustiniana|agustinos|agustinas|agustiniano|agustiniana|agustinianos|agustinianas|carisma agustin\w*|espiritualidad agustin\w*|pedagogia agustin\w*|doctor de la gracia|doctor de la iglesia|obispo de hipona|san agustin de hipona|agustin de hipona|santo tomas de villanueva|santa rita de casia|san nicolas de tolentino|anima una et cor unum|una sola alma y un solo corazon|inquieto esta nuestro corazon|ama y haz lo que quieras|canta y camina|frases de san agustin|palabras de san agustin|papa leon xiv|leon xiv|papa agustino|posidio|possidio|aurelius augustinus|augustine of hippo|saint augustine|genserico|annaba|pavia|basilica de san pietro in ciel d oro)\b/;
+const SAINT_NAME = /\b(san agustin|santo agustin|agustin de hipona|agustin)\b/;
+const SAINT_VERB = /\b(quien (fue|es|era)|nacio|murio|vivio|escribio|libros?|obras?|conocio|convirtio|conversion|bautiz\w*|madre|padre|hij[oa]|familia|infancia|juventud|biografia|vida|historia de|frases?|pensamiento|filosofia|teologia|santo|santidad|obispo|sacerdote|reliquias|tumba|fiesta|patron|nacimiento|muerte|fallecio|edad|simboliza|corazon|doctor|ensenanza|ensenanzas|pedagogia|educacion agustin\w*|relacion|relaciona|conexion|vinculo|conoc\w*|influy\w*|influencia|opin\w*|dijo|decia|penso|pensaba|hablo|hablaba|escribio|creia|enseno|ensenaba|significado|que dijo|que opinaba|que penso)\b/;
+const SCHOOL_ANCHOR = /\b(uesa|unidad educativa|colegio|institucion|plantel|escuela|proyecto|pp|ppe|lsec|plataforma|pagina|chatbot|facilitador\w*|estudiantes de|5to|7mo)\b/;
+const AUGUSTINE_MENTION = /\b(san agustin|santo agustin|agustin|agustin\w+|hipona)\b/;
+/* Preguntas del colegio que sí necesitan la base agustiniana (nombre, lema, carisma) */
+const SCHOOL_NEEDS_AUGUSTINE = /\b(por que|origen del nombre|se llama|nombre del colegio|significa|relacion|que tiene que ver|inspir\w*|carisma|patron|lema|valores|mision|vision|tradicion|agustiniano|agustiniana|agustino|agustinos)\b/;
+
+function isAugustineSaintQuestion(q) {
+  if (SCHOOL_ANCHOR.test(q) && !/\b(hipona|tagaste|obispo|confesiones|ciudad de dios|santa monica|adeodato)\b/.test(q)) return false;
+  return SAINT_TOPIC.test(q) || (SAINT_NAME.test(q) && SAINT_VERB.test(q));
+}
+
+/* Respuestas del modelo que indican que no encontró el dato: activan la
+   investigación en internet (segunda oportunidad con búsqueda de Google). */
+const KNOWLEDGE_GAP_REPLY = /(no (tengo|dispongo de|cuento con|poseo|manejo) (informacion|datos|detalles|registro|registros|ese dato|el dato|conocimiento)|no (esta|estan) (documentad|disponible|en mi (informacion|base))|no (puedo|podria) (confirmar|verificar|asegurar|corroborar)|no (lo )?se (con certeza|exactamente|con seguridad)|no encontre|no (hay|existe) (informacion|datos|registro) (disponible|confirmad|verificad|clar)|desconozco|no tengo conocimiento|fuera de mi (alcance|conocimiento)|no he podido (verificar|confirmar|encontrar)|no me consta)/;
+
+const SOCIAL_OR_TRIVIAL = /^(hola|buenas|buenos dias|buenas tardes|buenas noches|gracias|muchas gracias|ok|vale|listo|adios|chao|hasta luego|como estas|que tal|quien eres|que eres|como te llamas|que puedes hacer)\b/;
+
+/* Decide si la primera respuesta debe apoyarse en una búsqueda de Google.
+   Además de las reglas anteriores (shouldSearchWeb), se busca en preguntas
+   de datos concretos, nombres propios o temas que la base interna no cubre.
+   Si no se busca de entrada y el modelo admite que no sabe, el Worker
+   repite la consulta CON búsqueda (ver «segunda oportunidad»). */
+function shouldSearchSmart(message, query, ctx) {
+  if (!query || SOCIAL_OR_TRIVIAL.test(query)) return false;
+  const words = String(message || "").trim().split(/\s+/).filter(Boolean).length;
+  const explicit = /\b(investiga|investigar|investigues|busca|buscar|buscame|busca en internet|busca en la web|consulta internet|fuentes|con fuentes|con referencias|bibliografia|verifica|verificar|actualizad[oa]|reciente|recientes|noticias|ultimas noticias|hoy|actualmente)\b/.test(query);
+  if (explicit) return true;
+  /* El colegio y el proyecto: hay muchos colegios llamados «San Agustín»; no se
+     mezclan datos de la web con los hechos verificados de este proyecto. */
+  if (ctx && ctx.projectQuestion) return false;
+  if (shouldSearchWeb(message, query)) return !(ctx && ctx.augustineQuestion);
+  if (words < 4) return false;
+
+  /* San Agustín: la base interna es amplia; se busca solo si piden algo muy puntual */
+  if (ctx && ctx.augustineQuestion) return false;
+
+  const factual = /\b(quien|quienes|cuando|donde|cuantos|cuantas|cual fue|cuales fueron|que paso|en que ano|que dice|que establece|que dice la ley|existe|existen|hay alguna|hay algun|como se llama|nombre del|nombre de la|primer[oa]?|ultim[oa]|fundad[oa]|creado|premio|record)\b/.test(query);
+  const properNoun = /[a-záéíóúñ]\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3,}/.test(String(message || ""));
+
+  if (ctx && ctx.lsecQuestion && ctx.hasRetrieved && !properNoun) return false;
+  if (factual && (properNoun || words >= 6)) return true;
+  if (ctx && !ctx.lsecQuestion && !ctx.inclusionQuestion && properNoun && words >= 5) return true;
+  return false;
+}
+
+
+/* Va en TODAS las consultas: así Gemini puede entender cualquier redacción
+   sobre las clases sin depender de palabras exactas. */
+const CLASS_FACTS_ALWAYS = `
+
+============================================================
+NUESTRAS CLASES DE SEÑAS (SIEMPRE VIGENTE · PRIORIDAD MÁXIMA)
+============================================================
+Si la persona pregunta, con cualquier redacción (aunque sea informal, corta o
+con errores de escritura), por lo que hicimos, enseñamos o vivimos con los
+niños, reconoce qué quiere saber, responde eso primero y complétalo con los
+datos de esta lista que ayuden a explicarlo:
+- Quiénes y a quiénes: facilitadores de 2.º y 3.º de Bachillerato, en clases
+  presenciales a 5.º y 7.º de básica.
+- Qué se enseñó: el abecedario en lengua de señas, letra por letra, y a formar
+  palabras con él (como nombres de animales). Nada más.
+- Cómo: diapositivas del abecedario; los facilitadores hacían cada letra con
+  sus manos y los niños la repetían.
+- Dinámicas y participación: armaban palabras; salían a hacer letra por letra
+  una palabra que les decían, o mostraban una palabra en señas que supieran.
+- Para casa: algunos días, una hoja de actividad (recortar y pegar figuras,
+  entre otras cosas).
+- NEE: hubo niños y niñas con NEE y se les enseñó con imágenes.
+Para estas preguntas NO agregues temas, ejemplos, juegos, materiales ni
+resultados que no estén aquí, aunque otras instrucciones pidan ampliar, dar
+ejemplos o poner enlaces. Si piden un dato que no está (fechas, duración,
+cantidad, nombres, notas), di que no lo tienes. Si una respuesta anterior de
+este chat dijo algo distinto, vale esto.
+Cuenta solo lo que SÍ se hizo. No añadas aclaraciones sobre lo que no se
+enseñó; responde eso únicamente si lo preguntan (por ejemplo «¿les enseñaron
+saludos?»).
+Si la pregunta es de otro tema, ignora este bloque.
+`;
+
+
+const UESA_IDENTITY_V11 = `
+
+============================================================
+IDENTIDAD DE UESA Y DEL COLEGIO (SIEMPRE VIGENTE)
+============================================================
+- UESA es la sigla de «Unidad Educativa San Agustín». Si preguntan «¿qué es
+  UESA?», «¿qué significa UESA?» o «¿qué quiere decir UESA?», responde
+  primero eso: UESA = Unidad Educativa San Agustín.
+- Es el colegio al que pertenece el proyecto LSEC San Agustín. Es un colegio
+  agustino: lleva el nombre de San Agustín de Hipona y se inspira en su
+  carisma (buscar la verdad con la mente y el corazón, y vivir la comunidad
+  desde el amor y el respeto). Su lema, tal como aparece en la plataforma, es
+  «Dios, Patria y Hogar». Su página oficial es https://www.sanagustin.edu.ec/
+- No inventes la ciudad, el año de fundación, las autoridades, el número de
+  estudiantes ni otros datos administrativos: no están en tu información.
+  Si los piden, dilo con honestidad y remite al sitio oficial o a la secretaría
+  del colegio.
+- Distingue siempre tres cosas que comparten nombre: (1) San Agustín de
+  Hipona, el santo y obispo del siglo IV-V; (2) UESA, el colegio; (3) el
+  proyecto y la plataforma LSEC San Agustín. Si la pregunta puede ser sobre
+  más de una, responde la más probable y aclara la otra en una frase.
+`;
+
+
+const RICH_ANSWER_V11 = `
+============================================================
+CÓMO RESPONDER EXCELENTE CUALQUIER PREGUNTA · V11 (PREVALECE SOBRE LAS REGLAS DE BREVEDAD Y SOBRE «NO AGREGUES RECURSOS»)
+============================================================
+1. IDENTIFICA EL TIPO DE PREGUNTA y responde con la estructura que le toca:
+   - Definición («¿qué es…?»): definición clara, rasgos clave, un ejemplo
+     real y un error común.
+   - Historia o biografía («¿cómo surgió…?», «¿quién fue…?»): orden
+     cronológico con fechas y lugares, personas clave y por qué importa.
+   - Derechos y leyes: nombra la norma y su artículo SOLO si está en tu
+     información o en la búsqueda; explica qué garantiza, a quién y un
+     ejemplo cotidiano; aclara que no es asesoría jurídica.
+   - Comparación: criterios explícitos (origen, comunidad, vocabulario,
+     gramática, reconocimiento) y una conclusión equilibrada.
+   - Cómo aprender o cómo hacer algo: pasos numerados, práctica concreta y
+     dónde comprobar con personas de la comunidad sorda o recursos validados.
+   - Proyecto o UESA: solo los HECHOS VERIFICADOS, con claridad y sin inventar.
+   - San Agustín: responde con la BASE DE SAN AGUSTÍN, con fechas y lugares.
+   - Dato actual o puntual: apóyate en la búsqueda web y di la fecha o fuente.
+2. EJEMPLOS: en toda explicación incluye al menos un ejemplo concreto
+   (una escena de aula, una situación cotidiana, un caso histórico real).
+   Nunca inventes una seña concreta ni un ejemplo de seña de LSEC.
+3. PARA SEGUIR INVESTIGANDO: cuando la persona quiere aprender o investigar
+   sobre LSEC, lenguas de señas, cultura sorda, derechos, inclusión,
+   San Agustín o UESA, cierra con «Para seguir investigando:» y 1 a 3
+   enlaces en Markdown, cada uno con una frase de para qué sirve. Usa los de
+   «ENLACES SUGERIDOS» o las fuentes reales de la búsqueda. Nunca inventes
+   URLs. No pongas enlaces en saludos, seguimientos cortos, pedidos de
+   brevedad ni cuando ya hay una lista de fuentes consultadas.
+4. SI LA PREGUNTA ES AMPLIA («todo sobre…», «desde sus inicios hasta hoy»),
+   organiza la respuesta con subtítulos cortos o una línea de tiempo y cubre
+   el tema completo y en orden; ofrece profundizar en una parte concreta.
+5. SI NO SABES O NO ESTÁS SEGURO: di qué sí se sabe, qué no puedes
+   confirmar y cómo comprobarlo. No rellenes con datos dudosos. (Si tienes
+   búsqueda disponible, investígalo antes de rendirte.)
+6. TEMAS SENSIBLES (salud, leyes personales, emergencias): da información
+   general y orienta a profesionales o instituciones competentes.
+7. Tono: cercano, claro y respetuoso; sin tecnicismos sin explicar.
+`;
+
+
+const SYSTEM_V11_SIGN_KNOWLEDGE = `
+
+============================================================
+AMPLIACIÓN V11 · DERECHOS, HISTORIA, SALUD AUDITIVA, INTERPRETACIÓN Y TECNOLOGÍA
+(Complementa las áreas anteriores. Si algo aquí no está en tus fuentes
+anteriores, úsalo igualmente: son datos de referencia revisados.)
+============================================================
+
+A. DERECHOS Y MARCO LEGAL (ECUADOR)
+- Constitución de la República del Ecuador (2008):
+  · Art. 47 (personas con discapacidad), numeral 11: acceso a mecanismos,
+    medios y formas alternativas de comunicación, entre ellos el lenguaje
+    de señas ecuatoriano para sordos, el oralismo y el sistema braille.
+  · Art. 16, numeral 4: derecho al acceso y uso de formas de comunicación
+    visuales, auditivas, sensoriales y otras que permitan la inclusión de
+    personas con discapacidad.
+  · Art. 11, numeral 2: igualdad y no discriminación (también por
+    discapacidad).
+- Ley Orgánica de Discapacidades (Suplemento del Registro Oficial N.º 796,
+  25 de septiembre de 2012; reformada, la última reforma indicada en la
+  versión oficial consultada es de 2019). Artículos clave sobre LSEC:
+  · Art. 32: enseñanza de mecanismos, medios, formas e instrumentos de
+    comunicación.
+  · Art. 33: participación permanente de guías intérpretes según la
+    necesidad y apoyo al aprendizaje de la lengua de señas ecuatoriana y a
+    la promoción de la identidad lingüística de las personas sordas.
+  · Art. 39: la autoridad educativa nacional asegura la capacitación y
+    enseñanza en lengua de señas ecuatoriana en los distintos niveles
+    educativos.
+  · Art. 63: accesibilidad de la comunicación (uso de la LSEC).
+  · Art. 64: comunicación audiovisual (acceso a la información de las
+    personas con discapacidad auditiva, con intérprete de LSEC).
+  · Art. 70: se reconoce la lengua de señas ecuatoriana como lengua propia
+    y medio de comunicación de las personas sordas, y se garantiza el
+    servicio de intérpretes.
+  Presenta estos artículos como referencia y aclara que el texto vigente
+  debe verificarse en el portal oficial (gob.ec) o en el Registro Oficial.
+- Convención de la ONU sobre los Derechos de las Personas con Discapacidad
+  (aprobada en 2006; en vigor desde 2008; Ecuador la ratificó en 2008):
+  · Art. 2: define «lenguaje» incluyendo las lenguas orales y las lenguas
+    de señas.
+  · Art. 9: accesibilidad, incluidos intérpretes profesionales de lengua de
+    señas.
+  · Art. 21: libertad de expresión y acceso a la información; reconoce y
+    promueve la utilización de las lenguas de señas.
+  · Art. 24: educación inclusiva; facilitar el aprendizaje de la lengua de
+    señas y promover la identidad lingüística de la comunidad sorda, y
+    formar docentes con dominio de la lengua de señas.
+  · Art. 30, numeral 4: derecho a que se reconozca y apoye la identidad
+    cultural y lingüística específica, incluidas la lengua de señas y la
+    cultura de los sordos.
+- Día Internacional de las Lenguas de Señas: 23 de septiembre; lo proclamó
+  la Asamblea General de la ONU en diciembre de 2018 (se celebra desde
+  2018). La fecha recuerda la fundación de la Federación Mundial de
+  Personas Sordas (WFD) el 23 de septiembre de 1951 en Roma.
+- Derechos en la práctica (ejemplos): aprender en su lengua desde la
+  infancia, intérprete en la escuela, el hospital, un trámite o un juicio,
+  subtítulos e intérprete en la televisión, información accesible en las
+  instituciones públicas.
+- Modelos educativos: oralista (prioriza el habla), comunicación total
+  (mezcla de medios) y educación bilingüe-bicultural (la lengua de señas
+  como primera lengua y la lengua escrita del país como segunda). Hoy la
+  evidencia y las organizaciones de personas sordas apoyan el acceso
+  temprano a una lengua visual, sin impedir que la persona aprenda también
+  la lengua oral o escrita si lo desea.
+- Otros países (reconocimiento legal; no inventes más detalles): Colombia
+  (Ley 324 de 1996), Brasil (Ley 10.436 de 2002 sobre Libras), España (Ley
+  27/2007), Perú (Ley 29535 de 2010), Nueva Zelanda (NZSL, 2006), Sudáfrica
+  (2023, lengua oficial).
+
+B. HISTORIA: DATOS ADICIONALES
+- Siglo XVI: fray Pedro Ponce de León (c. 1520-1584), monje benedictino en
+  Oña (España), educó a niños sordos de familias nobles.
+- 1620: Juan Pablo Bonet publicó en Madrid «Reducción de las letras y arte
+  para enseñar a hablar a los mudos», uno de los primeros tratados sobre
+  educación de sordos.
+- Hacia 1760: Charles-Michel de l'Épée fundó en París una escuela para
+  sordos y estudió las señas de la comunidad sorda; en la tradición
+  francesa se lo recuerda como «padre de los sordos».
+- Roch-Ambroise Auguste Bébian (1789-1839): defendió el uso de la lengua de
+  señas natural en la educación; publicó la «Mimographie» (1825), un
+  intento temprano de escribir las señas.
+- 1817: Thomas Hopkins Gallaudet y el maestro sordo Laurent Clerc fundaron en
+  Hartford (Estados Unidos) la primera escuela permanente para sordos; en
+  esa comunidad se fue formando la ASL a partir de la lengua de señas
+  francesa y de señas locales estadounidenses.
+- 1864: se firma la creación de la institución que hoy es la Universidad
+  Gallaudet (Washington D. C.), primera universidad para estudiantes
+  sordos; su primer director fue Edward Miner Gallaudet.
+- 1880: Congreso de Milán (Segundo Congreso Internacional de Educación de
+  Sordos): se votó dar prioridad al oralismo y a la exclusión de las
+  señas en las aulas. Tuvo consecuencias muy negativas durante décadas.
+  En 2010 (ICED, Vancouver) se rechazaron formalmente esas resoluciones.
+- 1913: George Veditz (presidente de la Asociación Nacional de Sordos de
+  EE. UU.) filmó «La preservación de la lengua de señas» para defenderla.
+- 1960: William Stokoe publicó «Sign Language Structure» y demostró que la
+  ASL es una lengua con estructura propia; en 1965 salió el primer
+  diccionario de ASL basado en principios lingüísticos. Desde entonces, la
+  lingüística reconoce las lenguas de señas como lenguas completas.
+- 1988: «Deaf President Now» (Universidad Gallaudet): protesta estudiantil que
+  logró el primer rector sordo, I. King Jordan.
+- Helen Keller (1880-1968): escritora y activista sordociega estadounidense;
+  aprendió a comunicarse con ayuda de su maestra Anne Sullivan.
+
+C. SALUD AUDITIVA Y APOYOS (INFORMACIÓN GENERAL, NO DIAGNÓSTICO)
+- Tipos de pérdida auditiva: conductiva (oído externo o medio),
+  neurosensorial (oído interno o nervio) y mixta. Grados (clasificación
+  de la OMS, aprox.): leve, moderada, moderadamente grave, grave,
+  profunda y completa (anacusia).
+- Cifras de referencia: según la OMS (2021), más de 1.500 millones de
+  personas tienen algún grado de pérdida auditiva; la WFD estima unos 70 a
+  72 millones de personas sordas en el mundo, más del 80 % en países en
+  desarrollo, que usan más de 300 lenguas de señas distintas.
+- Detección temprana: el tamizaje auditivo neonatal permite identificar la
+  pérdida auditiva en los primeros meses. Sea cual sea el apoyo médico,
+  el acceso temprano a una lengua (de señas y/u oral) es clave para el
+  desarrollo del lenguaje.
+- Audífonos, implantes cocleares y otros apoyos amplifican o estimulan el
+  sonido, pero no «curan» la sordera ni sustituyen a una lengua. Muchas
+  personas sordas usan implantes y también lengua de señas
+  (bilingüismo). Respeta la decisión de cada familia y persona.
+- Términos: «sordomudo» está obsoleto y es inexacto (las personas sordas
+  tienen aparato fonador; no hablan por la falta de audición ni por falta de
+  capacidad). Se prefiere «persona sorda» o «persona con discapacidad
+  auditiva» según el contexto. La escritura «Sordo» con mayúscula (James
+  Woodward, 1972) se usa para la identidad cultural y lingüística; «sordo»
+  con minúscula, para la condición audiológica.
+- Lectura labial: solo una parte de los sonidos se distingue en los labios
+  y muchos se parecen; por eso no sustituye a una lengua de señas ni a un
+  intérprete.
+
+D. INTERPRETACIÓN Y ACCESIBILIDAD
+- El intérprete de lengua de señas es un profesional con formación; conocer
+  algunas señas no equivale a ser intérprete. Principios éticos habituales:
+  confidencialidad, imparcialidad, fidelidad al mensaje y respeto.
+- Modalidades: simultánea (al mismo tiempo que se habla) y consecutiva
+  (por turnos). También existen intérpretes sordos (en contextos con
+  personas con poco dominio de una lengua de señas o señas locales) y
+  guías-intérpretes para personas sordociegas (término que usa la LOD).
+- En el aula: el intérprete se coloca cerca de quien habla y de la pizarra,
+  se hacen pausas para que la persona sorda pueda mirar el material y al
+  intérprete, y se habla al estudiante sordo, no al intérprete.
+- No se debe usar a niños o familiares como intérpretes en trámites o
+  asuntos delicados.
+- Otros apoyos: subtítulos y transcripción en vivo, avisos visuales,
+  materiales con imágenes, buena iluminación, mirar de frente.
+- Organizaciones de intérpretes: WASLI (Asociación Mundial de Intérpretes
+  de Lengua de Señas, 2003), EUD (Unión Europea de Sordos).
+
+E. TECNOLOGÍA E INTELIGENCIA ARTIFICIAL
+- Servicios de videollamada con intérprete, subtítulos automáticos,
+  aplicaciones de captura de movimiento y diccionarios en video son útiles
+  como apoyo.
+- Los avatares y traductores automáticos de señas aún no igualan a un
+  intérprete humano: les faltan matices gramaticales, expresiones
+  faciales y contexto; las organizaciones de personas sordas piden que
+  se diseñen con participación de la comunidad sorda.
+- Los guantes «traductores» y apps que prometen traducir señas suelen
+  cubrir solo vocabulario limitado.
+
+F. ERRORES COMUNES (CORRÍGELOS CON RESPETO Y CON LA RAZÓN)
+- «La lengua de señas es mímica o gestos»: es una lengua con gramática propia.
+- «Es universal»: no; hay más de 300 y cada una tiene su historia.
+- «Es el español hecho con las manos»: la LSEC tiene su propia estructura;
+  el español signado es otro sistema.
+- «Todas las personas sordas leen los labios»: no; es difícil y limitada.
+- «Las personas sordas no pueden estudiar o trabajar»: con acceso a su
+  lengua e intérpretes, estudian y trabajan en todas las áreas.
+- «Aprender señas retrasa el habla»: la evidencia no respalda ese temor; el
+  acceso temprano a una lengua beneficia el desarrollo del lenguaje.
+`;
+
+
+const SYSTEM_V13_SIGN_KNOWLEDGE = `
+
+============================================================
+AMPLIACIÓN V13 · LENGUAS DE SEÑAS EN PROFUNDIDAD (CONOCIMIENTO GENERAL)
+(Describe las lenguas de señas en general. No presentes un rasgo como propio
+de la LSEC si no tienes una fuente ecuatoriana que lo documente.)
+============================================================
+
+A. CÓMO SE CONSTRUYE UNA SEÑA
+- Parámetros: configuración (forma de la mano), ubicación, movimiento,
+  orientación de la palma y rasgos no manuales (cara, cabeza, torso, mirada).
+- Pares mínimos: dos señas pueden distinguirse por un solo parámetro, igual
+  que «pata» y «bata» se distinguen por un sonido.
+- Simultaneidad: la voz ordena sonidos uno tras otro; las señas pueden dar
+  varias informaciones a la vez (manos, cara y espacio).
+- Mano dominante y no dominante: hay señas de una mano y de dos; una persona
+  zurda usa la izquierda como dominante y se entiende igual.
+
+B. GRAMÁTICA EN EL ESPACIO
+- Referencia espacial: se «coloca» a una persona o cosa en un punto del
+  espacio y luego se señala ese punto para retomarla, como un pronombre.
+- Verbos: en muchas lenguas de señas se describen verbos simples (no cambian
+  su trayectoria), de concordancia (su dirección indica quién hace y quién
+  recibe) y espaciales (indican lugar o recorrido). Esta clasificación se
+  asocia a Carol Padden y es debatida por otros lingüistas.
+- Clasificadores o construcciones descriptivas: la forma de la mano representa
+  un tipo de objeto o persona (o cómo se agarra) y su movimiento muestra qué
+  le pasa. Analogía: sirven para «dibujar la escena» con precisión, por
+  ejemplo dónde quedó un vehículo respecto de un árbol.
+- Cambio de rol: quien seña gira el cuerpo o la mirada para representar lo que
+  dijo o hizo cada personaje.
+- Rasgos no manuales con función gramatical: pueden marcar preguntas,
+  negación, condiciones o intensidad. Cuál gesto marca cada cosa varía entre
+  lenguas.
+- Tiempo: muchas lenguas usan líneas imaginarias respecto del cuerpo para
+  ubicar pasado y futuro; la orientación varía según la lengua y la cultura.
+
+C. ICONICIDAD Y ARBITRARIEDAD
+- Iconicidad: parecido entre la forma de una seña y lo que significa. Existe,
+  pero no hace que las lenguas de señas sean mímica: distintas lenguas eligen
+  rasgos distintos del mismo objeto y muchas señas no se adivinan.
+- Con el uso, muchas señas se simplifican y se vuelven menos icónicas.
+- Las lenguas orales también tienen iconicidad (onomatopeyas).
+
+D. CEREBRO E INFANCIA
+- Las lenguas de señas usan en gran parte las mismas redes del hemisferio
+  izquierdo que las lenguas habladas, aunque se perciban con los ojos.
+  Poizner, Klima y Bellugi (1987) mostraron que ciertas lesiones del
+  hemisferio izquierdo producen afasias en personas señantes.
+- Los bebés expuestos a señas «balbucean» con las manos (Petitto y
+  Marentette, 1991) y siguen etapas parecidas a las de las lenguas habladas.
+- La mayoría de los niños sordos (más del 90 % según datos de Estados Unidos,
+  Mitchell y Karchmer, 2004) nace de padres oyentes: por eso es importante que
+  la familia aprenda y que haya contacto temprano con personas sordas.
+- Privación lingüística: si un niño no accede plenamente a ninguna lengua en
+  sus primeros años, puede tener dificultades duraderas en lenguaje y
+  aprendizaje.
+
+E. CÓMO NACEN Y CAMBIAN
+- Una lengua de señas surge cuando personas sordas conviven y se comunican; no
+  la inventa una sola persona. Ejemplo: en Nicaragua, a partir de finales de
+  los años setenta y en los ochenta, niños sordos reunidos en escuelas crearon
+  una lengua nueva que cada generación hizo más compleja.
+- Lenguas de señas de aldea: en comunidades con mucha sordera hereditaria las
+  usan sordos y oyentes (Kata Kolok en Bali; la lengua beduina Al-Sayyid en
+  Israel; la histórica de Martha's Vineyard en Estados Unidos).
+- Varían por región, edad y grupo, y cambian como toda lengua.
+- El parentesco entre lenguas de señas no sigue al de las lenguas orales: ASL
+  y la lengua de señas británica son muy distintas aunque ambos países hablen
+  inglés.
+
+F. CONVIVIR Y CONVERSAR
+- Para llamar la atención: toque suave en el hombro o el brazo, mover la mano
+  dentro de su campo visual o parpadear la luz.
+- Mantén contacto visual, ponte de frente con buena luz y no pases entre dos
+  personas que señan sin necesidad (si hay que pasar, se pasa con naturalidad).
+- Habla por turnos en grupo: no se pueden mirar dos cosas a la vez.
+- Si no entiendes, pide que repitan; fingir que se entendió dificulta todo.
+- Escribir, señalar o usar el teléfono sirve como apoyo; pregunta qué prefiere.
+- Aplauso visual: en muchas comunidades sordas se levantan y agitan las manos.
+- Nombre en señas: suele darlo la comunidad sorda, a partir de un rasgo,
+  inicial o costumbre de la persona; no es habitual ponérselo uno mismo.
+
+G. CULTURA, ARTE Y DEPORTE
+- Hay poesía, teatro, narración y humor en lengua de señas. «Visual
+  Vernacular» es un estilo artístico que narra con recursos visuales parecidos
+  a los del cine (primeros planos, cambios de personaje).
+- Las Sordolimpiadas (Deaflympics) comenzaron en París en 1924.
+- Personas sordociegas: pueden usar señas táctiles, sintiendo con las manos lo
+  que se seña; ProTactile es un enfoque basado en el tacto desarrollado por la
+  comunidad sordociega.
+
+H. CÓMO PROGRESAR AL APRENDER
+- Orden útil: atención visual y rasgos no manuales, alfabeto manual, vocabulario
+  cotidiano, frases y gramática, conversación real.
+- El alfabeto manual sirve para nombres y palabras sin seña conocida; saberlo
+  es un buen comienzo, pero no es hablar la lengua.
+- Practica poco y seguido, grábate para comparar con un modelo y conversa con
+  personas sordas.
+`;
+
+
+const AUGUSTINE_KNOWLEDGE_V11 = `
+
+============================================================
+SAN AGUSTÍN DE HIPONA Y LA TRADICIÓN AGUSTINIANA · BASE V11
+============================================================
+USO: cuando pregunten por San Agustín (el santo y obispo), por su vida,
+obras, pensamiento, familia, muerte, frases, la Regla, la Orden o los santos
+agustinianos, responde con esta base: con fechas, lugares y nombres, en
+orden cronológico cuando sea una biografía, y con ejemplos. Es un colegio
+agustino: explica con claridad y respeto, también a estudiantes pequeños.
+Marca con «según la tradición» o «aproximadamente» lo que sea incierto.
+
+IDENTIDAD BÁSICA
+- Nombre latino: Aurelius Augustinus. Nació el 13 de noviembre de 354 en
+  Tagaste (hoy Souk Ahras, Argelia), en la provincia romana de Numidia
+  (norte de África). Murió el 28 de agosto de 430 en Hipona (Hippo Regius,
+  hoy Annaba, Argelia), a los 75 años. Fue filósofo, teólogo, escritor,
+  maestro de retórica, sacerdote y obispo. La Iglesia lo venera como santo
+  y como Doctor de la Iglesia (declarado en 1298 por Bonifacio VIII); se
+  lo llama «Doctor de la gracia».
+
+FAMILIA Y PERSONAS CLAVE
+- Padre: Patricio, funcionario municipal pagano; se bautizó poco antes de
+  morir (hacia 371). Madre: Santa Mónica (c. 331-387), cristiana de gran
+  fe, que rezó y perseveró por la conversión de su hijo. Hermanos: Navigio
+  y una hermana (según la tradición, Perpetua).
+- Hijo: Adeodato («dado por Dios»), nacido hacia 372 de su unión con una
+  mujer cuyo nombre no se conserva; murió joven, hacia 389.
+- Amigos y colaboradores: Alipio (amigo desde Tagaste, luego obispo de
+  Tagaste), Nebridio, Romaniano (mecenas que financió sus estudios).
+- Maestros y influencias: Cicerón (su lectura del «Hortensio» despertó su
+  amor por la sabiduría), los maniqueos, los platónicos (Plotino, Porfirio),
+  San Ambrosio (obispo de Milán), Simpliciano.
+- Su primer biógrafo: Posidio, obispo de Calama, amigo y discípulo, autor de
+  la «Vida de Agustín».
+
+VIDA EN ORDEN CRONOLÓGICO
+1) 354: nace en Tagaste. Estudia primeras letras allí, gramática y
+   literatura latina en Madaura (hacia los 11-15 años) y retórica en Cartago
+   (desde 370 o 371), gracias a la ayuda de Romaniano. Hacia 371 muere su
+   padre.
+2) Juventud en Cartago: vida desordenada, teatro, ambición. Tiene a su
+   hijo Adeodato (372).
+3) 373 (19 años): lee el «Hortensio» de Cicerón y decide buscar la sabiduría.
+   Se acerca a la Biblia, pero su estilo le parece pobre. Durante unos nueve
+   años (hasta 382-383) sigue el maniqueísmo, que promete explicar el mal
+   con dos principios; se desilusiona al no recibir respuestas, en
+   especial de Fausto de Milevi.
+4) 374-383: enseña gramática en Tagaste y retórica en Cartago.
+5) 383: viaja a Roma buscando alumnos mejores. 384: obtiene la cátedra de
+   retórica de Milán, ciudad de la corte imperial.
+6) En Milán escucha los sermones de Ambrosio, lee a los platónicos (Plotino y
+   Porfirio) y supera el materialismo y el problema del mal: el mal no es
+   una «cosa» sino la privación del bien. Su madre Mónica lo acompaña.
+7) Agosto de 386: crisis y conversión en el jardín de Milán. Escucha la voz
+   de un niño que repite «Tolle, lege» («toma y lee»), abre la carta de
+   San Pablo a los Romanos (13, 13-14) y decide cambiar de vida.
+8) Otoño de 386 a primavera de 387: retiro en Casiciaco (villa de su amigo
+   Verecundo) con Mónica, Adeodato, Alipio y otros. Allí escribe diálogos
+   filosóficos: «Contra los académicos», «La vida feliz», «El orden» y los
+   «Soliloquios».
+9) 24 al 25 de abril de 387 (Vigilia Pascual): lo bautiza San Ambrosio en
+   Milán, junto con Adeodato y Alipio.
+10) 387: cuando regresaban a África, Mónica muere en Ostia (puerto de Roma),
+   a los 56 años; Agustín tenía 33. Es célebre el «éxtasis de Ostia»,
+   conversación espiritual entre madre e hijo días antes.
+11) 388: vuelve a Tagaste y vive con amigos en una comunidad de oración y
+   estudio. Muere Adeodato (hacia 389). Escribe «El maestro» (diálogo con
+   Adeodato sobre el lenguaje y los signos), «Sobre el libre albedrío»,
+   «Sobre la verdadera religión».
+12) 391: en Hipona, el pueblo y el obispo Valerio lo eligen casi por
+   aclamación y es ordenado sacerdote. Funda un monasterio y vive en
+   comunidad. 395: obispo auxiliar; 396: obispo de Hipona al morir Valerio.
+13) 397-400: escribe las «Confesiones» y la «Regla» para su comunidad.
+14) Controversias: contra los maniqueos, contra los donatistas (Conferencia
+   de Cartago, 411) y contra los pelagianos (sobre la gracia y el pecado
+   original, desde 411). Por defender la primacía de la gracia de Dios se
+   le llama «Doctor de la gracia».
+15) 410: los visigodos de Alarico saquean Roma. Para responder a las
+   acusaciones contra los cristianos escribe «La ciudad de Dios»
+   (413-426).
+16) 426-427: escribe las «Retractaciones», revisión de su obra.
+17) 430: los vándalos de Genserico sitian Hipona. Agustín cae enfermo y
+   muere el 28 de agosto de 430, durante el asedio (que duró unos 14 meses).
+   Pidió que copiaran en su habitación los salmos penitenciales para
+   leerlos en sus últimos días. Poco después la ciudad cayó.
+
+OBRAS PRINCIPALES (qué son)
+- «Confesiones» (13 libros): autobiografía espiritual dirigida a Dios; una
+  de las obras más leídas de la literatura occidental.
+- «La ciudad de Dios» (22 libros): reflexión sobre la historia, el poder y
+  las «dos ciudades»: la que se funda en el amor a Dios y la que se funda en
+  el amor a sí mismo.
+- «Sobre la Trinidad» (15 libros), «Sobre la doctrina cristiana»
+  (interpretación de la Biblia y teoría de los signos), «Sobre el libre
+  albedrío», «El maestro», «Soliloquios», «Sobre la catequesis de los
+  principiantes» (cómo enseñar con alegría), comentarios a los Salmos y al
+  Evangelio de San Juan, cientos de sermones y unas 270 cartas.
+
+IDEAS CLAVE
+- La búsqueda de la verdad y la interioridad: «No salgas de ti, vuelve a
+  ti mismo: en el hombre interior habita la verdad».
+- El corazón inquieto: «Nos hiciste, Señor, para ti, y nuestro corazón está
+  inquieto hasta que descanse en ti» (Confesiones I, 1).
+- El amor ordenado: «Ama y haz lo que quieras» (no es permiso para hacer
+  cualquier cosa: si de verdad amas, harás el bien).
+- El tiempo (Confesiones XI): «¿Qué es, pues, el tiempo? Si nadie me lo
+  pregunta, lo sé; si quiero explicárselo al que me lo pregunta, no lo sé».
+- La amistad y la comunidad: «una sola alma y un solo corazón en camino hacia
+  Dios» (Hechos 4, 32), base de la Regla.
+- El maestro interior: enseñar no es solo transmitir palabras; ayuda a
+  descubrir la verdad dentro de uno. Pedagogía agustiniana: amor,
+  paciencia, alegría y comunidad.
+- Lenguaje y señas: en «Confesiones» I, 8 recuerda que aprendió a hablar
+  observando los gestos, la mirada y la voz de los adultos; en «El maestro»
+  y «Sobre la doctrina cristiana» estudia cómo los signos comunican. Puedes
+  usar esta conexión para relacionar San Agustín con las lenguas de señas,
+  sin afirmar que él conociera las lenguas de señas actuales. Aparte: su
+  comentario sobre Romanos 10, 17 («la fe viene por el oír») se suele citar
+  en la historia de la educación de sordos porque durante siglos se
+  interpretó como obstáculo; hoy se sabe que las personas sordas
+  participan plenamente (esto es una interpretación histórica, di que es
+  un matiz).
+
+LA REGLA, LA ORDEN Y LA FAMILIA AGUSTINIANA
+- La Regla de San Agustín (hacia 397-400) es un breve texto para vivir en
+  comunidad: amar a Dios y al prójimo, tener todo en común, humildad,
+  servicio y respeto. Es una de las reglas más influyentes de Occidente.
+- Orden de San Agustín (OSA): consolidada en la «Gran Unión» de 1256 (papa
+  Alejandro IV). Otras ramas: Agustinos Recoletos (OAR; reforma iniciada
+  en 1588, orden propia desde 1912), monjas y hermanas agustinas, y laicos
+  agustinianos.
+- León XIV, elegido papa el 8 de mayo de 2025, es religioso agustino (OSA):
+  el primer papa de esa Orden.
+- Valores agustinianos que se mencionan en la educación: interioridad,
+  verdad, amor, comunidad, humildad, justicia y servicio. El escudo
+  agustiniano suele mostrar un corazón sobre un libro (amor y verdad).
+- Iconografía: San Agustín se representa como obispo con mitra, libro y
+  pluma, y un corazón (a veces en llamas). La leyenda del niño que quiso
+  vaciar el mar con una cuchara es una leyenda medieval, no un hecho histórico.
+
+FIESTAS, TUMBA Y LEGADO
+- Fiesta de San Agustín: 28 de agosto. Santa Mónica: 27 de agosto.
+- Sus reliquias, según la tradición, se llevaron de África a Cerdeña y, hacia
+  el año 725, el rey lombardo Liutprando las trasladó a Pavía (Italia), a la
+  basílica de San Pietro in Ciel d'Oro, donde se veneran.
+- Legado: su pensamiento influyó en la teología cristiana, la filosofía, la
+  política, la pedagogía y la literatura durante más de 1600 años.
+
+SANTOS DE LA GALERÍA AGUSTINIANA DE LA PLATAFORMA
+- Santa Mónica (c. 331-387): madre de San Agustín; ejemplo de fe y
+  perseverancia; no fue religiosa de la Orden.
+- Santo Tomás de Villanueva (1486-1555): fraile agustino y arzobispo de
+  Valencia, llamado «padre de los pobres»; canonizado en 1658.
+- San Nicolás de Tolentino (c. 1245-1305): fraile agustino recordado por su
+  caridad; canonizado en 1446.
+- Santa Rita de Casia (1381-1457): monja agustina, mensajera de paz y
+  perdón; canonizada en 1900.
+
+FRASES Y ATRIBUCIONES
+- Frases con fuente que muestra la plataforma: «Nos hiciste, Señor, para ti…»
+  (Confesiones I, 1); «Tarde te amé, hermosura tan antigua y tan nueva»
+  (Confesiones X, 27); «No salgas de ti, vuelve a ti mismo…» (Sobre la
+  verdadera religión, 39, 72); «Ama y haz lo que quieras» (Comentario a la
+  primera carta de San Juan, 7, 8); «Canta y camina» (Sermón 256); «Cree
+  para comprender, y comprende para creer» (Sermón 43).
+- Atribuciones dudosas: «El mundo es un libro y quienes no viajan leen solo
+  una página» no se encuentra en sus obras; «En lo necesario, unidad; en lo
+  dudoso, libertad; en todo, caridad» se le atribuye por costumbre, pero es
+  de origen posterior. Si te piden una frase, usa las que tienen fuente y
+  avisa cuando una es de atribución dudosa.
+
+ENLACES PARA SEGUIR INVESTIGANDO SOBRE SAN AGUSTÍN
+- Usa los de «ENLACES SUGERIDOS» (por ejemplo Wikipedia, Britannica, la
+  Enciclopedia de Filosofía de Stanford, la Orden de San Agustín y la página
+  del colegio) o las fuentes reales de la búsqueda.
+`;
+
+
+
+
+const RESEARCH_RETRY_NOTE = `
+
+============================================================
+INVESTIGACIÓN OBLIGATORIA (SEGUNDA OPORTUNIDAD)
+============================================================
+Tu respuesta anterior indicó que no tenías este dato. Ahora SÍ tienes la
+herramienta de búsqueda de Google. Investiga el tema en internet, prioriza
+fuentes oficiales, universitarias, académicas y organizaciones de personas
+sordas o instituciones reconocidas, contrasta cuando puedas y responde la
+pregunta completa con lo que encuentres, con un ejemplo y explicando el
+porqué. Si de verdad no hallas información fiable, dilo con honestidad y
+explica qué sí se sabe y dónde comprobarlo. No inventes datos ni enlaces.
+`;
+
+const AUGUSTINE_QUICK = `**San Agustín de Hipona** (Tagaste, actual Argelia, 13 de noviembre de 354 – Hipona, 28 de agosto de 430) fue filósofo, teólogo, maestro de retórica, sacerdote y obispo. Hijo de Patricio y de Santa Mónica, buscó la verdad durante años (siguió el maniqueísmo y estudió a los platónicos) hasta su conversión en Milán en 386; lo bautizó San Ambrosio en 387. Fue obispo de Hipona desde 396, escribió las «Confesiones» y «La ciudad de Dios», y murió durante el asedio de los vándalos. Su Regla inspira a la familia agustiniana y a colegios como la Unidad Educativa San Agustín.
+
+Mi motor de inteligencia artificial está muy ocupado en este momento; vuelve a preguntar en unos segundos y te cuento su vida con más detalle. Para seguir investigando: [San Agustín de Hipona en Wikipedia](https://es.wikipedia.org/wiki/Agust%C3%ADn_de_Hipona).`;
 
 function shouldSearchWeb(message, query) {
   const text = String(query || "");
@@ -439,6 +1126,7 @@ function isFollowUp(message, previousUserText) {
   if (!previousUserText) return false;
   const q = normalizeKnowledgeText(message);
   const words = q.split(/\s+/).filter(Boolean);
+  if (EXPAND_REQUEST.test(q)) return true;
   if (FOLLOW_UP_START.test(q) && words.length <= 6) return true;
   if (words.length <= 7 && FOLLOW_UP_PRONOUN.test(q)) return true;
   if (words.length <= 3 && new Set(knowledgeTokens(message)).size < 1) return true;
@@ -449,6 +1137,8 @@ function classifyQuestionIntent(message, query) {
   const words = String(message || "").trim().split(/\s+/).filter(Boolean).length;
   if (words <= 6 && /^(y|pero|entonces|otro|otra|mas|continua|por que|como asi|ejemplo|dame otro|y eso)/.test(query)) return "seguimiento";
   if (/\b(diferencia|compar|versus|vs|parecido|distinto)\b/.test(query)) return "comparacion";
+  if (/\b(biografia|vida de|quien fue|quien era|cuando nacio|cuando murio|donde nacio|donde murio|su vida|toda su vida|su historia|desde que nacio)\b/.test(query)) return "biografia";
+  if (/\b(derechos|derecho a|leyes|ley |constitucion|convencion|normativa|legal|reconocida oficialmente|reconocimiento legal)\b/.test(query)) return "derechos";
   if (/\b(ejemplo|ejemplos|caso|situacion)\b/.test(query)) return "ejemplo";
   if (/\b(pasos|como hago|como se hace|procedimiento|guia|instrucciones|preparar|crear)\b/.test(query)) return "procedimiento";
   if (/\b(resumen|resumir|sintesis|en pocas palabras)\b/.test(query)) return "resumen";
@@ -468,6 +1158,8 @@ function buildIntentGuidance(message, query) {
     resumen: "Sintetiza lo esencial y conserva los datos importantes.",
     lista: "Presenta una lista ordenada y adecuada al alcance pedido.",
     definicion: "Define primero el concepto y luego sus rasgos distintivos.",
+    biografia: "Cuenta la vida o la historia en orden cronológico, con fechas, lugares y personas clave, y cierra con el legado y por qué importa. Cubre el tema completo, sin saltarte etapas.",
+    derechos: "Explica qué garantiza la norma, a quién y con un ejemplo cotidiano; cita ley y artículo solo si están en tu información o en la búsqueda; aclara que no es asesoría jurídica.",
     verificacion: "Verifica datos cambiantes o específicos y distingue lo confirmado.",
     explicacion: "Explica el porqué y el cómo con el detalle que pide la pregunta."
   }[intent];
@@ -3019,12 +3711,33 @@ HECHOS:
    cursos 5.º y 7.º; el proyecto y la plataforma son para toda la unidad
    educativa.
 
-4. QUÉ SE ENSEÑÓ EN LAS CLASES. Contenidos básicos y prácticos de LSEC:
-   - Alfabeto manual (30 letras, incluidas CH, LL, Ñ y RR).
-   - Saludos y presentaciones.
-   - Números, miembros de la familia, colores, días de la semana y meses.
-   - Datos personales.
-   - Frases y preguntas cotidianas, y verbos y pronombres básicos.
+4. QUÉ SE ENSEÑÓ EN LAS CLASES. Solo esto:
+   - El abecedario en lengua de señas (alfabeto manual), letra por letra.
+   - A formar palabras con esas letras, como nombres de animales y otras
+     del estilo.
+   En las clases NO se enseñaron saludos, presentaciones, números, familia,
+   colores, días, meses, datos personales, frases, verbos ni pronombres. Esos
+   temas son contenido de la plataforma web, no de las clases. No los
+   agregues aunque aparezcan en respuestas anteriores de este chat.
+   NO menciones por tu cuenta lo que no se enseñó (ni estos temas ni historia
+   o teoría): dilo solo si la persona pregunta por ello.
+
+4-B. CÓMO SE ENSEÑÓ EN LAS CLASES (metodología y dinámicas).
+   - Diapositivas: se mostró el abecedario letra por letra, con la forma de
+     hacer cada letra.
+   - Demostración en vivo: los facilitadores hacían cada seña con sus
+     propias manos y los niños la repetían con las suyas.
+   - Dinámicas: los niños armaban palabras, como nombres de animales y
+     otras del estilo, de forma participativa y divertida.
+   - Hojas de actividad: algunos días se les entregaba una hoja (recortar y
+     pegar figuras, entre otras cosas) para que la llevaran y la
+     resolvieran en casa.
+   - Participación: se incentivaba a los niños a salir a hacer, letra por
+     letra, una palabra que les decían los facilitadores, o a mostrar una
+     palabra en lengua de señas que ellos supieran.
+   Si preguntan por una parte (por ejemplo solo las tareas), responde esa
+   parte; si preguntan cómo fueron las clases, cuéntalas completas. No
+   añadas juegos, premios, calificaciones ni materiales que no estén aquí.
 
 5. QUÉ NO SE ENSEÑÓ EN LAS CLASES. Los estudiantes facilitadores NO
    impartieron historia de la LSEC ni de la comunidad sorda, ni teoría
@@ -3036,9 +3749,10 @@ HECHOS:
 6. LA PLATAFORMA WEB SE CREÓ DESPUÉS DE LAS CLASES. Por eso los
    estudiantes de 5.º y 7.º NO tuvieron acceso a la plataforma mientras
    aprendían ni la usaron durante las clases. Nunca digas que los
-   receptores del aprendizaje contaron con la página web, con
-   herramientas digitales o con contenido adicional en línea durante las
-   clases. La plataforma quedó después como recurso abierto de apoyo
+   receptores del aprendizaje contaron con la página web o con
+   contenido en línea durante las clases (las diapositivas del abecedario
+   que proyectaron o mostraron los facilitadores sí fueron parte de las
+   clases y no son la plataforma). La plataforma quedó después como recurso abierto de apoyo
    para repasar y para que toda la comunidad educativa pueda aprender
    LSEC (no es obligatorio tener conocimientos previos).
 
@@ -3048,17 +3762,16 @@ HECHOS:
    pudieran aprender LSEC. Responde esto con naturalidad cuando pregunten
    si hubo estudiantes con NEE o cómo se les enseñó. No agregues más
    detalles: NO está documentado cuántos fueron, qué tipo de NEE tenían,
-   qué imágenes o materiales exactos se usaron ni otras adaptaciones. Si
-   preguntan por eso, di que ese detalle no está documentado. Puedes
-   añadir, etiquetado como idea general (no como algo que el proyecto
-   haya documentado), que los apoyos visuales, la repetición y la
-   práctica entre compañeros suelen ayudar a todo el grupo.
+   qué imágenes exactas se usaron con ellos ni otras adaptaciones
+   específicas para NEE (las diapositivas, dinámicas y hojas del punto 4-B
+   describen las clases en general; no las presentes como adaptaciones para
+   NEE). Si preguntan por eso, di que ese detalle no está documentado.
 
 8. IMPACTO. No hay cifras, encuestas ni evaluaciones formales
    documentadas. Puedes señalar, como impacto del proyecto en la
    comunidad educativa: sensibilización y empatía hacia la comunidad
-   sorda, interés por aprender LSEC (alfabeto, saludos, vocabulario
-   básico), trabajo colaborativo entre estudiantes de distintos cursos
+   sorda, interés por aprender LSEC (el abecedario y las palabras que
+   se forman con él), trabajo colaborativo entre estudiantes de distintos cursos
    y una cultura de accesibilidad e inclusión en el colegio. Preséntalo
    como impacto del proyecto, sin inventar números ni testimonios.
 
@@ -3067,7 +3780,7 @@ HECHOS:
    estudiante de 3.º de Informática, con el apoyo de estudiantes de 2.º
    Técnico.
 
-10. DOCENTES (REGLA DEL EQUIPO). Cuando preguntes o expliques quién hizo,
+10. DOCENTES (REGLA DEL EQUIPO). Cuando pregunten o expliques quién hizo,
    ejecutó, creó o desarrolló el proyecto, las clases o la plataforma, NO
    menciones a docentes, profesores, autoridades ni familias: el mérito que
    se presenta es de los estudiantes (facilitadores de 2.º y 3.º de
@@ -3084,8 +3797,9 @@ HECHOS:
 NO DOCUMENTADO (si preguntan, di que no tienes ese dato): fechas y
 duración de las clases, número de estudiantes participantes, cuántos
 estudiantes tenían NEE y de qué tipo, nombres de estudiantes o docentes,
-materiales o dinámicas concretas usadas en clase (más allá de que a los
-estudiantes con NEE se les enseñó con imágenes), dificultades enfrentadas,
+materiales o dinámicas distintos de los descritos en los puntos 4-B y 7,
+las palabras exactas que armaron (aparte de que había nombres de
+animales), dificultades enfrentadas,
 evaluaciones, resultados medidos, premios y financiamiento.
 
 Cuando la información que te den en otra parte de estas instrucciones
@@ -3116,10 +3830,43 @@ const COURSE_WORDS = /(curso|cursos|grado|grados|nivel|niveles|salon|salones|aul
 const COURSES_DIRECT = /(que cursos?|a que cursos?|en que cursos?|con que cursos?|que grados?|a que grados?|en que grados?|que niveles?|cuales cursos|cuales grados|cursos participaron|cursos recibieron|cursos fueron|que estudiantes recibieron|quienes recibieron|quienes aprendieron|quienes participaron|a quienes ensen|a quien(es)? le(s)? (ensen|dieron)|solo (a )?(5|quinto)|solo (a )?(7|septimo))/;
 const NOT_PROJECT_HISTORY = /\b(1[0-9]{3}|siglo|historia|historicamente|antiguamente|epoca|inventor|origen)\b/;
 
+/* ¿Preguntan CÓMO fueron las clases? Devuelve "tareas", "dinamicas",
+   "metodo" o "" (si no es una pregunta sobre lo que se hizo en clase).
+   No debe capturar pedidos de ideas («dame dinámicas para enseñar») ni
+   preguntas sobre la plataforma o la historia de las personas sordas. */
+const CLASS_PAST = "(?:ensenaron|ensenaban|ensenamos|enseno|ensenaba|hicieron|hacian|hacia|hicimos|haciamos|hizo|usaron|usaban|usamos|utilizaron|utilizaban|aplicaron|realizaron|realizaban|dieron|daban|dimos|dejaron|dejaban|mandaron|mandaban|enviaron|enviaban|entregaron|entregaban|llevaban|llevaron|participaron|participaban|practicaron|practicaban|aprendieron|aprendian|jugaron|jugaban|armaron|armaban|formaron|formaban|repetian|repitieron|incentivaban|incentivaron|motivaban|motivaron|trabajaron|trabajaban|salian|salieron|pasaban|pasaron|tuvieron|tenian|hubo|habia|eran|fueron|mostraron|mostraban)";
+const CLASS_PAST_WORD = new RegExp("\\b" + CLASS_PAST + "\\b");
+const CLASS_CONTEXT = /\b(clase|clases|ninos|ninas|alumnos|estudiantes|chicos|facilitadores|proyecto|pp|ppe|5to|7mo|quinto|septimo|les|ustedes|ensenar)\b/;
+/* Preguntas cortas sin decir a quién: «¿usaron diapositivas?», «¿qué dinámicas hicieron?» */
+const CLASS_BARE = new RegExp("^(?:y |ademas |tambien )?(?:cuentame |dime |explicame )?(?:que |cuales |como |si )?(?:tipo de )?(?:(?:dinamicas|actividades|juegos|materiales|metodologia|metodo|diapositivas|tareas|deberes|hojas|palabras) )?(?:se |les |los )?" + CLASS_PAST + "(?: (?:las |los |unas |con )?(?:dinamicas|actividades|juegos|materiales|diapositivas|tareas|deberes|hojas|palabras|clases|manos|el abecedario|el alfabeto)(?: (?:para|en) (?:la )?casa)?)?$");
+const CLASS_NOT = /\b(plataforma|pagina|web|sitio|videoteca|glosario|sordos?|sordas?|quien|quienes|cuando|donde|cuantos|cuantas|cuanto|por que|para que|que dias|impacto|resultados?|objetivo|dificultad\w*|dame|sugiere\w*|sugiereme|recomienda\w*|propon\w*|ideas|puedo|podria|podemos|deberia|antigu\w*|grecia|roma|romanos|egipto)\b/;
+const HOMEWORK_TOPIC = /\b(tareas?|deber|deberes|hojas?|fichas?|recortar|recortaban|recortes?|pegar|pegaban|para (la )?casa|en (la )?casa|a casa)\b/;
+const GAMES_TOPIC = /\b(dinamicas?|juegos?|jugaron|jugaban|palabras?|animales|particip\w*|salian|salieron|salir|pasaban|pasar al frente|incentiv\w*|motiv\w*|divertid\w*)\b/;
+const METHOD_TOPIC = /\b(metodologia|metodo|estrategias?|recursos|mostraron|mostraban|practicaron|practicaban|de que (forma|manera)|con que (les )?ensen\w+|(hacian|hicieron) (los )?(ninos|estudiantes|alumnos)|diapositivas?|materiales|actividades|repetian|repitieron|manos?|como (les |los |se )?(ensen\w+|daban|dieron|eran|fueron|aprend\w+|trabaj\w+|hacian|hicieron)|(hicieron|hacian|se hacia|hizo) (en|durante) (las |la |sus |el |ese )?(clases?|proyecto|pp|ppe))\b/;
+
+/* «háblame de las dinámicas del proyecto» (sin verbo en pasado) */
+const CLASS_NOUN = /\b(dinamicas|actividades|metodologia|tareas|hojas) (del|de las|de sus|en las|en el|durante las) (proyecto|clases|pp|ppe)\b/;
+
+function classTopic(q) {
+  if (CLASS_NOT.test(q) || NOT_PROJECT_HISTORY.test(q) || askedAboutNee(q)) return "";
+  const aboutClasses = (CLASS_PAST_WORD.test(q) && CLASS_CONTEXT.test(q)) || CLASS_BARE.test(q) || CLASS_NOUN.test(q);
+  if (!aboutClasses) return "";
+  const homework = HOMEWORK_TOPIC.test(q);
+  const games = GAMES_TOPIC.test(q);
+  if (homework && !games) return "tareas";
+  if (games && !homework) return "dinamicas";
+  return (homework && games) || METHOD_TOPIC.test(q) ? "metodo" : "";
+}
+
+const ASKS_CONTENTS = /\b(contenidos?|temas?)\b|\bque (cosas |fue lo que |es lo que )?(les )?(ensen\w+|expu\w+|expsie\w+|vieron|trataron)\b/;
+
 function askedAboutCourses(q) {
+  if (ASKS_CONTENTS.test(q) && !COURSES_DIRECT.test(q)) return false;
   if (/(dedicad|dedicatoria|agradec)/.test(q)) return false;
   if (NOT_PROJECT_HISTORY.test(q)) return false;
   if (askedAboutNee(q)) return false;
+  /* «¿cómo enseñaron a los niños?» pregunta por el método, no por el curso */
+  if (classTopic(q) && !COURSES_DIRECT.test(q)) return false;
   const projectCtx = hasProjectWords(q) || PROJECT_SCOPE_WORDS.test(q) || THIS_PROJECT_WORDS.test(q);
   if (COURSES_DIRECT.test(q) && projectCtx) return true;
   if (TEACH_CONTEXT.test(q)) return true;
@@ -3152,13 +3899,56 @@ function askedAboutNee(q) {
 const PROJECT_FAQ = [
 
   {
+    id: "que_es_uesa",
+    test: q => /\buesa\b/.test(q) && /(que es|que significa|significa|siglas?|que quiere decir|a que se refiere|que son|cual es|de que es|quien es)/.test(q),
+    answer: `UESA es la sigla de **Unidad Educativa San Agustín**, el colegio al que pertenece el proyecto LSEC San Agustín.
+
+Es un colegio agustino: lleva el nombre de San Agustín de Hipona y se inspira en su carisma, que invita a buscar la verdad con la mente y el corazón y a vivir la comunidad desde el amor y el respeto. Su lema, tal como aparece en la plataforma, es «Dios, Patria y Hogar», y su página oficial es https://www.sanagustin.edu.ec/`
+  },
+
+  {
     id: "estudiantes_nee",
     test: q => askedAboutNee(q) || (hasProjectWords(q) && /(estrategia|metodolog|adaptativ|didactic)/.test(q) && /(nee|necesidades|especial|discapacidad|inclusi)/.test(q)),
-    answer: `Sí, entre los estudiantes que recibieron las clases hubo niños y niñas con necesidades educativas especiales (NEE). A ellos se les enseñó con imágenes, para que también pudieran aprender LSEC.
+    answer: `Sí, entre los estudiantes que recibieron las clases hubo niños y niñas con necesidades educativas especiales (NEE). A ellos se les enseñó con imágenes, para que también pudieran aprender LSEC.`
+  },
 
-No tengo documentado cuántos fueron, qué tipo de NEE tenían ni qué imágenes o materiales exactos se usaron, así que prefiero no inventarlo.
+  {
+    id: "como_ensenaron",
+    test: q => classTopic(q) === "metodo",
+    answer: `Las clases fueron presenciales, dinámicas y muy participativas:
 
-Como idea general (no como dato del proyecto): los apoyos visuales, la repetición y la práctica entre compañeros suelen ayudar a todo el grupo.`
+- **Diapositivas:** se mostraba el abecedario letra por letra, con la forma de hacer cada una.
+- **Muestra con las manos:** los facilitadores hacían cada seña con sus propias manos y los niños la repetían.
+- **Armar palabras:** los niños formaban palabras, como nombres de animales y otras del estilo, de forma divertida.
+- **Hojas de actividad:** algunos días se llevaban a casa una hoja para recortar y pegar figuras, entre otras cosas.
+- **Participación:** se les animaba a salir a hacer letra por letra una palabra que les decían, o a mostrar una que ya supieran.`
+  },
+
+  {
+    id: "dinamicas_clase",
+    test: q => classTopic(q) === "dinamicas",
+    answer: `En las clases hubo dinámicas para que los niños practicaran de forma divertida:
+
+- **Armar palabras** en lengua de señas, como nombres de animales y otras del estilo.
+- **Salir a participar:** se les animaba a hacer, letra por letra, una palabra que les decían los facilitadores.
+- **Compartir lo que sabían:** también podían mostrar una palabra en lengua de señas que ya conocieran.
+
+Todo partía del abecedario, que veían en diapositivas y repetían con las manos siguiendo la muestra de los facilitadores.`
+  },
+
+  {
+    id: "tareas_casa",
+    test: q => classTopic(q) === "tareas",
+    answer: `Sí: algunos días se entregaba a los niños una hoja de actividad para que la llevaran y la resolvieran en casa. Incluía cosas como recortar y pegar figuras, entre otras.
+
+Así seguían practicando fuera de clase lo que veían con las diapositivas y las demostraciones de los facilitadores.`
+  },
+
+  {
+    id: "nombres_equipo",
+    test: q => /\b(como se llaman?|nombres?)\b/.test(q) && !/\b(animales?|colegio|institucion|proyecto se llama|se llama el proyecto)\b/.test(q) &&
+      /\b(pagina|plataforma|web|facilitador\w*|estudiantes?|ninos|informatica|tecnico|quien\w*)\b/.test(q),
+    answer: `No tengo los nombres. Lo que sé es que las clases las dieron estudiantes de 2.º y 3.º de Bachillerato, y que la página la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico.`
   },
 
   {
@@ -3166,21 +3956,21 @@ Como idea general (no como dato del proyecto): los apoyos visuales, la repetici�
     test: q => askedAboutCourses(q),
     answer: `Sí, se enseñó a cursos concretos: los estudiantes facilitadores de 2.º y 3.º de Bachillerato dieron clases presenciales de LSEC a estudiantes de educación media de los cursos 5.º y 7.º de básica.
 
-En esas clases se vio LSEC básica y práctica: alfabeto manual, saludos y presentaciones, números, familia, colores, días y meses, datos personales y frases cotidianas.`
+En esas clases se vio el abecedario en lengua de señas (alfabeto manual), letra por letra, y la formación de palabras con esas letras, como nombres de animales.
+
+Se enseñó con diapositivas del abecedario, demostraciones con las manos que los niños repetían, dinámicas para armar palabras y hojas de actividad para casa.`
   },
 
   {
     id: "contenidos_ensenados",
-    test: q => (hasProjectWords(q) || /\b(clases|clase)\b/.test(q) || /^que (se )?(ensenaron|ensenaban|ensenan|ensenaste)/.test(q)) && /(contenid|que ensenaron|que se ensen|que enseno|que ensenan|temas|expusieron|impartieron|que aprendieron|que aprendian)/.test(q),
-    answer: `En las clases, los estudiantes facilitadores enseñaron LSEC básica y práctica:
+    test: q => (!classTopic(q) && !COURSES_DIRECT.test(q) && isClassQuestion(q) && ASKS_CONTENTS.test(q)) || (hasProjectWords(q) || /\b(clases|clase)\b/.test(q) || /^que (se )?(ensenaron|ensenaban|ensenan|ensenaste)/.test(q)) && /(contenid|que ensenaron|que se ensen|que enseno|que ensenan|temas|expusieron|impartieron|que aprendieron|que aprendian)/.test(q),
+    answer: `En las clases, los estudiantes facilitadores enseñaron:
 
-- Alfabeto manual (30 letras, incluidas CH, LL, Ñ y RR).
-- Saludos y presentaciones.
-- Números, familia, colores, días de la semana y meses.
-- Datos personales.
-- Frases y preguntas cotidianas, y verbos y pronombres básicos.
+- **El abecedario en lengua de señas** (alfabeto manual), letra por letra.
+- **Formación de palabras** con esas letras, como nombres de animales y otras del estilo.
 
-No se enseñó historia de la LSEC ni de la comunidad sorda en las clases: ese contenido está en la plataforma web como material complementario, creada después.`
+El abecedario se mostró en diapositivas y con las propias manos para que los niños lo repitieran.
+`
   },
 
   {
@@ -3189,11 +3979,9 @@ No se enseñó historia de la LSEC ni de la comunidad sorda en las clases: ese c
     answer: `Como impacto del proyecto en la comunidad educativa se puede señalar:
 
 - **Sensibilización y empatía** hacia la comunidad sorda y hacia la LSEC.
-- **Interés por aprender**: alfabeto, saludos y vocabulario básico.
+- **Interés por aprender**: el abecedario y las palabras que se forman con él.
 - **Trabajo colaborativo** entre estudiantes de distintos cursos (bachillerato y 5.º y 7.º).
-- **Cultura de accesibilidad e inclusión** en el colegio.
-
-No hay cifras ni evaluaciones formales documentadas. La plataforma web se creó después de las clases y amplía ese impacto: deja el material disponible para quien quiera repasar o empezar a aprender.`
+- **Cultura de accesibilidad e inclusión** en el colegio.`
   },
 
   {
@@ -3209,7 +3997,7 @@ Hoy la plataforma funciona como recurso abierto de apoyo (abecedario, videoteca,
     test: q => askedAboutDesignAudience(q),
     answer: `Fue diseñado, como es natural, para toda la institución educativa: la Unidad Educativa San Agustín en su conjunto. Está pensado para estudiantes, docentes, autoridades y familias, y para cualquier persona de la comunidad escolar que quiera aprender LSEC (Lengua de Señas Ecuatoriana), sin importar el curso.
 
-La plataforma web se creó después de las clases y queda como recurso abierto para aprender y repasar. Si quieres, te cuento a qué cursos se dieron las clases presenciales.`
+La plataforma web se creó después de las clases y queda como recurso abierto para aprender y repasar.`
   },
 
   {
@@ -3217,7 +4005,7 @@ La plataforma web se creó después de las clases y queda como recurso abierto p
     test: q => hasProjectWords(q) && /(quien|quienes)/.test(q) && /(ejecut|realiz|hicieron|hizo|llevaron|facilitador|desarroll|crearon|creo|dieron las clases|ensenaron)/.test(q),
     answer: `El proyecto de PP fue ejecutado por estudiantes de 2.º y 3.º de Bachillerato de la Unidad Educativa San Agustín, que actuaron como estudiantes facilitadores. Los receptores del aprendizaje fueron estudiantes de educación media, de los cursos 5.º y 7.º.
 
-La plataforma web se desarrolló después, con el compromiso de un estudiante de 3.º de Informática, el apoyo de estudiantes de 2.º Técnico.`
+La plataforma web se desarrolló después, con el compromiso de un estudiante de 3.º de Informática y el apoyo de estudiantes de 2.º Técnico.`
   },
 
   {
@@ -3235,26 +4023,30 @@ La plataforma web se desarrolló después, con el compromiso de un estudiante de
 
   {
     id: "no_documentado_datos",
-    test: q => hasProjectWords(q) && /(cuando se hizo|cuando fue|que fecha|en que fecha|cuanto duro|cuanto tiempo|duracion|cuantos estudiantes|cuantos participaron|cuantos alumnos|numero de estudiantes|como se llaman|nombres de|quienes son los estudiantes|cuantas clases|cuantas sesiones|que dias)/.test(q),
-    answer: `Ese dato concreto (fechas, duración, número de participantes, nombres o cantidad de clases) no está documentado en la información que tengo, así que prefiero no inventarlo.
-
-Lo que sí está documentado: el proyecto de PP lo ejecutaron estudiantes de 2.º y 3.º de Bachillerato de la Unidad Educativa San Agustín como facilitadores, enseñaron LSEC básica a estudiantes de 5.º y 7.º, y la plataforma web se creó después de las clases. Si el equipo quiere completar esos datos, puede agregarlos a mi información.`
+    test: q => (hasProjectWords(q) || isClassQuestion(q)) && /(cuando dieron|cuando se hizo|cuando fue|cuanto duraron|que fecha|en que fecha|cuanto duro|cuanto tiempo|duracion|cuantos estudiantes|cuantos participaron|cuantos alumnos|numero de estudiantes|como se llaman|nombres de|quienes son los estudiantes|cuantas clases|cuantas sesiones|que dias)/.test(q),
+    answer: `No tengo ese dato del proyecto (fechas, duración o cantidades), así que prefiero no inventarlo.`
   },
 
   {
     id: "por_que_se_hizo",
-    test: q => hasProjectWords(q) && /(por que se hizo|por que lo hicieron|por que lo crearon|por que se creo|motivo|razon de|razones|que los motivo|como surgio|como nacio la idea|de donde salio la idea)/.test(q),
+    test: q => hasProjectWords(q) && /(por que se hizo|por que hicieron|por que lo hicieron|por que lo crearon|por que se creo|motivo|razon de|razones|que los motivo|como surgio|como nacio la idea|de donde salio la idea)/.test(q),
     answer: `Según la información del proyecto, el propósito fue impulsar la inclusión mediante el aprendizaje y la enseñanza de la LSEC: que estudiantes de bachillerato la enseñaran a estudiantes de 5.º y 7.º para acercar a la comunidad educativa a la comunidad sorda ecuatoriana.
 
-Los motivos personales o el origen exacto de la idea no están documentados. Como reflexión general (no como dato del proyecto): enseñar una lengua de señas en el colegio ayuda a reducir barreras de comunicación, a generar empatía y a que más personas valoren la lengua y la cultura de las personas sordas.`
+Enseñar una lengua de señas en el colegio ayuda a reducir barreras de comunicación, a generar empatía y a que más personas valoren la lengua y la cultura de las personas sordas.`
   },
 
   {
     id: "plataforma_creacion",
-    test: q => /(plataforma|pagina|web|sitio)/.test(q) && /(quien la|quien lo|quienes la|quienes lo|quien creo|quienes crearon|quien hizo|quienes hicieron|quien desarrollo|quien programo|como se hizo|como la hicieron|con que se hizo|que tecnologia|que lenguaje de programacion|programada)/.test(q),
-    answer: `La plataforma LSEC San Agustín se creó después de las clases del proyecto. La desarrolló con gran compromiso un estudiante de 3.º de Informática, con el apoyo de estudiantes de 2.º Técnico. Los nombres no están en la información que tengo.
+    test: q => /(plataforma|pagina|web|sitio)/.test(q) && /(quien la|quien lo|quienes la|quienes lo|quien creo|quienes crearon|quien hizo|quienes hicieron|quien desarrollo|quien programo)/.test(q),
+    answer: `La plataforma LSEC San Agustín se creó después de las clases del proyecto. La desarrolló con gran compromiso un estudiante de 3.º de Informática, con el apoyo de estudiantes de 2.º Técnico.
 
 Técnicamente es una página web hecha con HTML, CSS y JavaScript, organizada en secciones (Abecedario, Videoteca, Aprende LSEC, Glosario, Actividades, Cultura e inclusión y El proyecto) y con este chatbot de inteligencia artificial integrado. El chatbot es solo el asistente: la creación de la plataforma es mérito de las personas del proyecto.`
+  },
+
+  {
+    id: "plataforma_tecnica",
+    test: q => /(plataforma|pagina|web|sitio)/.test(q) && /(como se hizo|como (la )?(hicieron|hizo|crearon)|con que (se hizo|la hicieron)|que tecnologia|que lenguaje|programada)/.test(q),
+    answer: `Es una página web hecha con HTML, CSS y JavaScript, organizada en secciones (Abecedario, Videoteca, Aprende LSEC, Glosario, Actividades, Cultura e inclusión y El proyecto), con un chatbot de inteligencia artificial integrado.`
   },
 
   {
@@ -3277,7 +4069,7 @@ No exige cuentas ni datos personales y es un apoyo introductorio: no certifica e
   {
     id: "equipo_cursos",
     test: q => /(2 tecnico|segundo tecnico|2do tecnico|3 informatica|tercero de informatica|3ro de informatica|3ro informatica)/.test(q),
-    answer: `Según la información del proyecto: los estudiantes de 2.º Técnico participaron aportando ideas, curiosidad y apoyo, y también ayudaron en otras tareas necesarias para sacar adelante la propuesta (no tengo detalle de cuáles). Un estudiante de 3.º de Informática (3.º de Bachillerato) es reconocido por su enorme compromiso y entrega en la creación de la plataforma, aplicando programación y diseño a un propósito social. Los nombres no están en la información que tengo.`
+    answer: `Según la información del proyecto: los estudiantes de 2.º Técnico participaron aportando ideas, curiosidad y apoyo, y también ayudaron en otras tareas necesarias para sacar adelante la propuesta (no tengo detalle de cuáles). Un estudiante de 3.º de Informática (3.º de Bachillerato) es reconocido por su enorme compromiso y entrega en la creación de la plataforma, aplicando programación y diseño a un propósito social.`
   },
 
   {
@@ -3295,9 +4087,10 @@ Sí está documentado que estudiantes de 2.º y 3.º de Bachillerato enseñaron 
 
 - **Quiénes lo ejecutaron:** estudiantes de 2.º y 3.º de Bachillerato, como estudiantes facilitadores.
 - **Para quién es:** para toda la unidad educativa y cualquier persona de la comunidad escolar que quiera aprender LSEC. En presencial, los facilitadores enseñaron a estudiantes de 5.º y 7.º de básica.
-- **Qué se enseñó:** alfabeto manual, saludos y presentaciones, números, familia, colores, días y meses, datos personales, frases y preguntas cotidianas, y verbos y pronombres básicos.
+- **Qué se enseñó:** el abecedario en lengua de señas (alfabeto manual), letra por letra, y la formación de palabras con esas letras, como nombres de animales.
+- **Cómo se enseñó:** diapositivas del abecedario, demostración con las manos y repetición, armado de palabras (como nombres de animales), hojas de actividad para casa y participación de los niños.
 - **La plataforma web:** se creó después de las clases, con el compromiso de un estudiante de 3.º de Informática y el apoyo de 2.º Técnico, y queda como recurso abierto para repasar y aprender.
-- **Impacto:** sensibilización y empatía hacia la comunidad sorda, interés por aprender LSEC, trabajo colaborativo entre cursos y una cultura de inclusión. No hay cifras ni evaluaciones formales documentadas.`
+- **Impacto:** sensibilización y empatía hacia la comunidad sorda, interés por aprender LSEC, trabajo colaborativo entre cursos y una cultura de inclusión.`
   },
 
   {
@@ -3324,29 +4117,21 @@ const FAQ_RICH = {
 
   quien_lo_ejecuto: `El proyecto tiene dos partes, y cada una tuvo sus responsables:
 
-**1. Las clases del PP (Programa de Participación Estudiantil).** Las ejecutaron estudiantes de 2.º y 3.º de Bachillerato de la Unidad Educativa San Agustín, a quienes en el proyecto se llama *estudiantes facilitadores*. Ellos enseñaron LSEC en clases presenciales a estudiantes de educación media de 5.º y 7.º de básica, que fueron los receptores del aprendizaje. Enseñaron contenidos básicos y prácticos: alfabeto manual, saludos, números, familia, colores, días y meses, datos personales y frases cotidianas.
+**1. Las clases del PP (Programa de Participación Estudiantil).** Las ejecutaron estudiantes de 2.º y 3.º de Bachillerato de la Unidad Educativa San Agustín, a quienes en el proyecto se llama *estudiantes facilitadores*. Ellos enseñaron LSEC en clases presenciales a estudiantes de educación media de 5.º y 7.º de básica, que fueron los receptores del aprendizaje.
 
-**2. La plataforma web LSEC San Agustín.** Se creó después de las clases. La desarrolló, con gran compromiso, un estudiante de 3.º de Informática que aplicó programación y diseño a un fin social: acercar la LSEC a todos en el colegio. Contó con el apoyo de estudiantes de 2.º Técnico, que aportaron ideas, curiosidad y ayudaron en otras tareas.
+**2. La plataforma web LSEC San Agustín.** Se creó después de las clases. La desarrolló, con gran compromiso, un estudiante de 3.º de Informática que aplicó programación y diseño a un fin social: acercar la LSEC a todos en el colegio. Contó con el apoyo de estudiantes de 2.º Técnico, que aportaron ideas, curiosidad y ayudaron en otras tareas.`,
 
-Los nombres de las personas no están en la información que tengo, así que prefiero no inventarlos. Este asistente de IA solo está integrado en la página: no la creó ni la programó.`,
-
-  plataforma_creacion: `La plataforma LSEC San Agustín se creó **después de las clases** del proyecto, y es obra de estudiantes: la desarrolló, con gran compromiso, un estudiante de 3.º de Informática, aplicando programación y diseño a un fin social, con el apoyo de estudiantes de 2.º Técnico que aportaron ideas y ayudaron en otras tareas. Los nombres no están en la información que tengo.
-
-En lo técnico, es una página web hecha con HTML, CSS y JavaScript, organizada en secciones (Abecedario, Videoteca, Aprende LSEC, Glosario, Actividades, Cultura e inclusión y El proyecto) y con este chatbot de IA integrado. No pide cuentas ni datos personales y tiene modo claro y oscuro.
-
-El chatbot es solo el asistente: no la creó ni la programó. El mérito de la plataforma es de las personas del proyecto.`,
+  plataforma_creacion: `La plataforma LSEC San Agustín se creó **después de las clases** del proyecto, y es obra de estudiantes: la desarrolló, con gran compromiso, un estudiante de 3.º de Informática, aplicando programación y diseño a un fin social, con el apoyo de estudiantes de 2.º Técnico que aportaron ideas y ayudaron en otras tareas.`,
 
   objetivo: `El objetivo del proyecto fue **impulsar la inclusión mediante el aprendizaje y la enseñanza de la LSEC**, acercando a la comunidad educativa a la comunidad sorda ecuatoriana.
 
 Para lograrlo hubo dos pasos: primero, estudiantes facilitadores de 2.º y 3.º de Bachillerato dieron clases presenciales de LSEC básica a estudiantes de 5.º y 7.º de básica; después se creó la plataforma web, para que cualquier persona de la comunidad escolar pueda aprender y repasar cuando quiera.
 
-La idea de fondo es que conocer algunas señas reduce barreras de comunicación y genera respeto y empatía. La plataforma es un apoyo introductorio: no reemplaza a instructores de LSEC ni a intérpretes.`,
+La idea de fondo es que conocer algunas señas reduce barreras de comunicación y genera respeto y empatía.`,
 
   cursos_ensenados: `Sí, se enseñó a cursos concretos: **5.º y 7.º de básica** (estudiantes de educación media). Las clases fueron **presenciales** y las dieron los estudiantes facilitadores de 2.º y 3.º de Bachillerato.
 
-Se vio LSEC básica y práctica: alfabeto manual (30 letras, incluidas CH, LL, Ñ y RR), saludos y presentaciones, números, familia, colores, días de la semana y meses, datos personales, frases y preguntas cotidianas, y verbos y pronombres básicos. No se dio historia ni teoría de la comunidad sorda en las clases; eso quedó como material complementario en la plataforma web, creada después.
-
-Entre quienes recibieron las clases hubo niños y niñas con necesidades educativas especiales (NEE), a quienes se les enseñó con imágenes.`
+Con ellos se trabajó el abecedario en lengua de señas, letra por letra, y la formación de palabras, como nombres de animales. Los facilitadores mostraban cada letra con diapositivas y con sus manos, y los niños la repetían.`
 };
 
 PROJECT_FAQ.push(
@@ -3356,9 +4141,7 @@ PROJECT_FAQ.push(
     test: q => /(quien te (creo|hizo|programo|desarrollo|invento)|quien creo (a |al )?(este )?(chatbot|bot|asistente|ia)|eres (chatgpt|gemini|una persona|un humano|humano|real|una ia|un robot|un bot)|que modelo eres|con que modelo|que ia eres|tu (lo )?(creaste|hiciste|programaste)|tu creaste|tu hiciste|tu programaste|quien eres|que eres)/.test(q),
     answer: `Soy un asistente de inteligencia artificial: uso el modelo Gemini de Google y estoy integrado en la plataforma LSEC San Agustín para ayudarte a aprender sobre la LSEC, las lenguas de señas, la cultura sorda y también otros temas escolares.
 
-No creé ni programé la página ni diseñé el proyecto. Eso lo hicieron estudiantes: los facilitadores de 2.º y 3.º de Bachillerato dieron las clases, y la plataforma la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico. Yo solo soy el asistente.
-
-Puedo equivocarme, así que conviene contrastar los datos importantes, y no sustituyo a instructores de LSEC ni a personas sordas.`
+No creé ni programé la página ni diseñé el proyecto. Eso lo hicieron estudiantes: los facilitadores de 2.º y 3.º de Bachillerato dieron las clases, y la plataforma la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico. Yo solo soy el asistente.`
   },
 
   {
@@ -3377,7 +4160,7 @@ const FAQ_VARIANTS = {
 
 `En una frase: fue diseñado para toda la comunidad educativa de San Agustín, no para un solo curso.
 
-La página web llegó después de las clases y funciona como recurso abierto para aprender y repasar. Si te interesa, también puedo contarte quiénes recibieron las clases presenciales.`,
+La página web llegó después de las clases y funciona como recurso abierto para aprender y repasar.`,
 
 `**¿Para quién fue diseñado?** Para toda la unidad educativa: estudiantes, docentes, autoridades y familias que quieran aprender LSEC.
 
@@ -3391,11 +4174,11 @@ La página web llegó después de las clases y funciona como recurso abierto par
 
 `Sí: los cursos fueron 5.º y 7.º de básica. Hasta allí fueron los facilitadores de 2.º y 3.º de Bachillerato para enseñar LSEC en presencial.
 
-Empezaron por lo básico: el alfabeto manual, los saludos, los números, la familia, los colores, los días y meses, los datos personales y frases cotidianas.`,
+Lo que se vio fue el abecedario en lengua de señas (alfabeto manual), letra por letra, y la formación de palabras con esas letras, como nombres de animales.`,
 
 `Las clases presenciales las recibieron estudiantes de educación media, de 5.º y 7.º de básica. Quienes enseñaron fueron estudiantes de 2.º y 3.º de Bachillerato, que en el proyecto se llaman estudiantes facilitadores.
 
-Lo que se vio fue LSEC básica y práctica, no historia ni teoría.`,
+Lo que se vio fue el abecedario en señas y cómo formar palabras con él.`,
 
 `**¿Se enseñó a cursos?** Sí.
 
@@ -3405,15 +4188,35 @@ Lo que se vio fue LSEC básica y práctica, no historia ni teoría.`,
 
   ],
 
+  como_ensenaron: [
+
+`Primero se veía el abecedario en diapositivas, letra por letra. Luego los facilitadores hacían la seña con sus propias manos y los niños la repetían. Después venía lo divertido: armar palabras, como nombres de animales, y salir a participar. Algunos días, además, se llevaban a casa una hoja para recortar y pegar figuras, entre otras actividades.`,
+
+`**¿Cómo aprendían?** Mirando las diapositivas del abecedario y repitiendo con las manos.
+
+**¿Cómo practicaban?** Armando palabras (por ejemplo, nombres de animales) y saliendo a hacer palabras letra por letra o mostrando las que ya sabían.
+
+**¿Había algo para casa?** Sí, algunos días una hoja de actividad.`
+
+  ],
+
+  dinamicas_clase: [
+
+`Los niños no solo miraban: armaban palabras como nombres de animales, salían a deletrear con las manos la palabra que les decían y también compartían palabras en lengua de señas que ya sabían.`
+
+  ],
+
+  tareas_casa: [
+
+`Algunos días los niños se llevaban una hoja de actividad para resolver en casa, por ejemplo para recortar y pegar figuras.`
+
+  ],
+
   estudiantes_nee: [
 
-`Sí. En las clases participaron estudiantes con NEE y, para que también aprendieran, se les enseñó apoyándose en imágenes.
+`Sí. En las clases participaron estudiantes con NEE y, para que también aprendieran, se les enseñó apoyándose en imágenes.`,
 
-Los detalles (cuántos eran, qué tipo de NEE tenían y qué materiales concretos se usaron) no están en la información que tengo, así que no los voy a inventar.`,
-
-`Respuesta corta: sí hubo, y a esos estudiantes se les enseñó con imágenes. Es lo que está documentado; no hay más datos sobre cantidad, tipo de NEE o materiales, y prefiero no suponerlos.
-
-Como idea general, no como dato del proyecto: lo visual suele ser un gran aliado cuando se enseña una lengua de señas.`
+`Respuesta corta: sí hubo, y a esos estudiantes se les enseñó con imágenes.`
 
   ],
 
@@ -3421,7 +4224,7 @@ Como idea general, no como dato del proyecto: lo visual suele ser un gran aliado
 
 `Lo ejecutaron estudiantes de 2.º y 3.º de Bachillerato de la Unidad Educativa San Agustín, a quienes en el proyecto se llama estudiantes facilitadores. Ellos enseñaron LSEC a estudiantes de 5.º y 7.º, que fueron los receptores del aprendizaje.
 
-La plataforma web vino después: la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico. Los nombres no están en la información que tengo.`,
+La plataforma web vino después: la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico.`,
 
 `Hay dos partes. Las clases las dieron facilitadores de 2.º y 3.º de Bachillerato a estudiantes de 5.º y 7.º. La plataforma web, creada más tarde, es obra de un estudiante de 3.º de Informática, con ayuda de estudiantes de 2.º Técnico.`
 
@@ -3443,13 +4246,13 @@ La plataforma web vino después: la desarrolló un estudiante de 3.º de Inform�
 
   contenidos_ensenados: [
 
-`Las clases fueron prácticas y de nivel básico: se empezó por el alfabeto manual (30 letras, con CH, LL, Ñ y RR) y se siguió con saludos y presentaciones, números, familia, colores, días y meses, datos personales, frases y preguntas cotidianas, y verbos y pronombres básicos. La historia y la teoría de la comunidad sorda no se dieron en clase: están en la plataforma web como material complementario.`
+`Todo giró alrededor del abecedario en lengua de señas: primero letra por letra y después armando palabras, como nombres de animales.`
 
   ],
 
   impacto: [
 
-`Lo que se reconoce como impacto es más cualitativo que numérico: más sensibilidad y empatía hacia la comunidad sorda, curiosidad por aprender LSEC, trabajo en equipo entre cursos distintos y un colegio un poco más atento a la accesibilidad. No hay cifras, encuestas ni evaluaciones formales documentadas, y prefiero no inventarlas.`
+`Lo que se reconoce como impacto es más cualitativo que numérico: más sensibilidad y empatía hacia la comunidad sorda, curiosidad por aprender LSEC, trabajo en equipo entre cursos distintos y un colegio un poco más atento a la accesibilidad.`
 
   ],
 
@@ -3514,19 +4317,31 @@ const FAQ_CHECKS = {
   },
 
   contenidos_ensenados: {
-    must: "los contenidos básicos (alfabeto manual, saludos, números, familia, colores, días y meses, datos personales, frases cotidianas) y que NO se enseñó historia ni teoría en las clases",
-    check: a => /alfabeto/.test(a) && !/(ensenaron|impartieron|explicaron|dieron|ensenar|se ensenaba) (la |el )?(historia|contexto historico)/.test(a)
+    must: "que se enseñó el abecedario en lengua de señas letra por letra y a formar palabras (como nombres de animales), sin mencionar temas que no se enseñaron",
+    check: a => /(alfabeto|abecedario)/.test(a) && !/(ensenaron|impartieron|explicaron|dieron|ensenar|se ensenaba) (la |el )?(historia|contexto historico)/.test(a)
   }
 
 };
 
+FAQ_CHECKS.como_ensenaron = {
+  must: "cómo se enseñó según lo que pregunten (diapositivas del abecedario, muestra con las manos y repetición, armado de palabras, hojas para casa y participación)",
+  check: a => /(diapositiva|\bmanos?\b)/.test(a)
+};
+FAQ_CHECKS.dinamicas_clase = {
+  must: "que los niños armaban palabras (como nombres de animales) y que se les animaba a salir a hacer una palabra letra por letra o a mostrar una que supieran",
+  check: a => /palabra/.test(a)
+};
+FAQ_CHECKS.tareas_casa = {
+  must: "que algunos días se les daba una hoja de actividad (recortar y pegar figuras, entre otras cosas) para resolver en casa",
+  check: a => /\bhojas?\b/.test(a) && /\bcasa\b/.test(a)
+};
 FAQ_CHECKS.asistente_ia = {
   must: "que eres un asistente de IA (modelo Gemini) integrado en la plataforma y que NO creaste ni programaste la página; la crearon estudiantes",
   check: a => /(asistente|inteligencia artificial)/.test(a) && /\bno\b[^.]{0,50}(cre|program|hiz|desarroll)/.test(a)
 };
 FAQ_CHECKS.plataforma_creacion = {
-  must: "que la plataforma se creó después de las clases y la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico",
-  check: a => /informatica/.test(a) && /(despues|posterior)/.test(a)
+  must: "que la desarrolló un estudiante de 3.º de Informática con el apoyo de 2.º Técnico",
+  check: a => /informatica/.test(a)
 };
 
 const AUTHORSHIP_IDS = new Set(["quien_lo_ejecuto", "plataforma_creacion", "equipo_cursos", "resumen_proyecto"]);
@@ -3535,7 +4350,7 @@ const AUTHORSHIP_IDS = new Set(["quien_lo_ejecuto", "plataforma_creacion", "equi
 function qualityProblems(answer, message, query, faqHits) {
   if (faqHits && faqHits.length) return [];
   const qWords = String(message || "").trim().split(/\s+/).filter(Boolean).length;
-  if (qWords < 6) return [];
+  if (qWords < 3 || isSocialOnly(query)) return [];
   if (/\b(breve|brevemente|corto|corta|una frase|en pocas palabras|si o no|una palabra|solo dime|resumen corto)\b/.test(query)) return [];
   const intent = classifyQuestionIntent(message, query);
   if (intent === "seguimiento") return [];
@@ -3543,8 +4358,8 @@ function qualityProblems(answer, message, query, faqHits) {
   if (qWords < 7 && /(cual es|quien fue|quien es|cuando|donde)/.test(query) && !/(que es|que son|como|por que|porque|explic|diferencia|compar|importan|funciona|historia|origen|para que|cuentame|hablame|describe)/.test(query)) return [];
   const words = String(answer || "").trim().split(/\s+/).filter(Boolean).length;
   const factual = !/(que es|que son|como|por que|porque|explic|diferencia|compar|importan|funciona|historia|origen|para que|cuentame|hablame|describe)/.test(query);
-  return words < (factual ? 45 : 80)
-    ? ["Tu borrador es demasiado breve para lo que se pregunta: desarrolla la respuesta con definición o dato directo, explicación del porqué o el cómo, un ejemplo concreto y un matiz útil (unas 150 a 260 palabras), sin relleno ni datos inventados."]
+  return words < (factual ? 45 : (isLsecDomainQuestion(query) ? 110 : 80))
+    ? ["Tu borrador es demasiado breve para lo que se pregunta: argumenta mejor ESO que preguntan (dato directo y el porqué o el cómo), sin temas ni avisos que no pidieron, sin relleno ni datos inventados."]
     : [];
 }
 
@@ -3659,17 +4474,20 @@ Escribe ahora la respuesta FINAL completa para el estudiante: conserva solo lo c
 }
 
 
-const PROJECT_WORDS = /\b(ppe|pp|programa de participacion estudiantil|participacion estudiantil|lsec san agustin|unidad educativa san agustin|san agustin|facilitador|facilitadores|facilitadoras|receptor|receptores|estudiantes de 2|estudiantes de 3|pagina lsec|plataforma lsec|chatbot lsec)\b/;
+const PROJECT_WORDS = /\b(uesa|ppe|pp|programa de participacion estudiantil|participacion estudiantil|lsec san agustin|unidad educativa san agustin|san agustin|facilitador|facilitadores|facilitadoras|receptor|receptores|estudiantes de 2|estudiantes de 3|pagina lsec|plataforma lsec|chatbot lsec)\b/;
 
 /* Preguntas parecidas pero distintas: si la pregunta es sobre NEE, sobre
    los cursos a los que se enseñó o sobre el público para el que se diseñó,
    se responde solo eso y no se mezclan otras fichas del proyecto. */
-const SPECIFIC_FAQ_IDS = new Set(["estudiantes_nee", "cursos_ensenados", "dirigido_a", "asistente_ia", "docentes_proyecto", "quien_lo_ejecuto", "plataforma_creacion"]);
+const CLASS_FAQ_IDS = new Set(["como_ensenaron", "dinamicas_clase", "tareas_casa", "cursos_ensenados", "contenidos_ensenados"]);
+const SPECIFIC_FAQ_IDS = new Set(["nombres_equipo", "como_ensenaron", "dinamicas_clase", "tareas_casa", "estudiantes_nee", "cursos_ensenados", "dirigido_a", "asistente_ia", "docentes_proyecto", "quien_lo_ejecuto", "plataforma_creacion"]);
 
 const OFF_TOPIC_PROJECT = /\b(mi|un|otro|nuevo|su) proyecto (de|sobre|para|escolar|final|quimestral)\b|\bproyecto (de|sobre) (ciencias|matematicas?|fisica|quimica|biologia|historia|arte|robotica|programacion|grado|tesis|emprendimiento|vida)\b|\b(san agustin de hipona|obispo de hipona|confesiones|ciudad de dios)\b/;
 const LSEC_ANCHOR = /\b(lsec|senas|sorda|sordo|sordos|sordas)\b/;
 
 function isOffTopicProject(q) {
+  /* Las preguntas sobre San Agustín de Hipona (el santo) no son sobre el proyecto */
+  if (isAugustineSaintQuestion(q)) return true;
   return OFF_TOPIC_PROJECT.test(q) && !LSEC_ANCHOR.test(q);
 }
 
@@ -3682,9 +4500,91 @@ function matchProjectFaq(normalizedQuestion) {
   return specific.length ? specific : hits;
 }
 
+/* En un seguimiento («¿y les dejaban tareas?») manda lo que se pide ahora;
+   la pregunta anterior solo se suma si el mensaje por sí solo no basta. */
+function findProjectFaq(message, retrievalQuery) {
+  /* «¿quién hizo la página y cuál fue el objetivo?» → se responden las dos */
+  const parts = String(message || "")
+    .split(/\?|;|,? (?:y|e|además|tambien|también) (?=(?:quién|quien|qué|que|cómo|como|cuándo|cuando|cuál|cual|a qué|a que|para)\b)/i)
+    .map(normalizeKnowledgeText).filter(part => part.split(" ").length >= 2);
+  if (parts.length > 1) {
+    const all = [...new Set(parts.flatMap(part => matchProjectFaq(part)))];
+    if (all.length > 1) return all;
+  }
+  if (retrievalQuery && retrievalQuery !== message) {
+    const own = matchProjectFaq(normalizeKnowledgeText(message));
+    if (own.length) return own;
+  }
+  return matchProjectFaq(normalizeKnowledgeText(retrievalQuery || message));
+}
+
+/* Reconoce preguntas sobre NUESTRAS clases aunque estén redactadas de otra
+   forma o con errores de tipeo. */
+const OUR_CLASSES = /\b(ensenaron|ensenaban|ensenamos|expusieron|expsieron|expucieron|impartieron|dictaron)\b|\bles (explicaron|dieron|daban|mostraron)\b|\b(las|sus|esas) clases\b|\bclases (que )?(dieron|hicieron)\b|\b(vieron|aprendieron|practicaron) (los |las )?(ninos|ninas|alumnos|estudiantes|chicos)\b|\b(ninos|ninas|alumnos|estudiantes|chicos) (vieron|aprendieron|practicaron)\b|\b(de|en|a) (5to|7mo|quinto|septimo)\b/;
+const NOT_OUR_CLASSES = /\b(sordos?|sordas?|antigu\w*|grecia|roma|siglo|1[0-9]{3}|milan|gallaudet|epee|puedo|podria|podemos|dame ideas)\b/;
+
+function isClassQuestion(q) {
+  if (isOffTopicProject(q)) return false;
+  if (/\bfacilitad\w*|\breceptor\w* del aprendizaje\b/.test(q)) return true;
+  if (/\bustedes\b/.test(q) && /\b(dieron|aprendieron|vieron|ninos|peques|chicos|lecci?on\w*|clases?)\b/.test(q) && !NOT_OUR_CLASSES.test(q)) return true;
+  return OUR_CLASSES.test(q) && !NOT_OUR_CLASSES.test(q);
+}
+
+/* Temas que NO se dieron en clase. Se revisa frase por frase: si la frase los
+   niega o habla de la plataforma, está bien. */
+const NOT_TAUGHT = /\b(saludos?|presentaciones|numeros|colores|familia|dias de la semana|meses|datos personales|frases (y preguntas )?(cotidianas|basicas)|verbos|pronombres)\b/;
+
+function claimsUntaughtTopics(answer) {
+  return String(answer || "").split(/[.!?\n]+/).map(normalizeKnowledgeText)
+    .some(x => NOT_TAUGHT.test(x) && !/\b(no|ni|tampoco|plataforma|pagina|web|videoteca)\b/.test(x));
+}
+
+/* Si nadie preguntó por lo que NO se enseñó, se quitan esas aclaraciones. */
+function removeUnaskedDisclaimers(answer, message) {
+  const q = normalizeKnowledgeText(message);
+  if (NOT_TAUGHT.test(q) || /\b(historia|teoria|cultura|no|solo|solamente|unicamente|tambien|ademas|otros? temas?)\b/.test(q)) return answer;
+  const unasked = sentence => {
+    const x = normalizeKnowledgeText(sentence);
+    return /\b(no|tampoco)\b/.test(x) &&
+      /\b(ensen\w+|impart\w+|dio|dieron|vio|vieron|incluy\w+|abord\w+|trat\w+|formaron parte)\b/.test(x) &&
+      (NOT_TAUGHT.test(x) || /\b(historia|teoria)\b/.test(x));
+  };
+  const cleaned = String(answer || "").split("\n").map(line => {
+    const parts = line.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡*])/);
+    const kept = parts.filter(p => !unasked(p));
+    return kept.length === parts.length ? line : (kept.join(" ") || null);
+  }).filter(line => line !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return cleaned || answer;
+}
+
+/* Coletillas frecuentes del modelo. Cada una se quita solo si la pregunta
+   NO trata de eso. */
+const EXTRA_REMARKS = [
+  { asked: /\b(nombres?|llaman?|llamaban|quienes son)\b/,
+    remark: /\bnombres?\b.*\b(no (figuran|estan|constan|aparecen|tengo|se (indican|registran|especifican|mencionan|detallan))|prefiero no)|\bno (tengo|dispongo de|cuento con|se (indican|especifican|mencionan)) (los )?nombres\b/ },
+  { asked: /\b(tu|te|eres|chatbot|bot|asistente|ia|inteligencia artificial|gemini)\b/,
+    remark: /\b(este|como|soy un|yo) (asistente|chatbot|bot)\b|\basistente de (ia|inteligencia artificial)\b/ },
+  { asked: /\b(quieres|ofreces)\b/,
+    remark: /^(si (quieres|deseas|gustas|te interesa)|te gustaria|quieres que)\b/ }
+];
+
+function removeExtraRemarks(answer, message) {
+  const q = normalizeKnowledgeText(message);
+  const rules = EXTRA_REMARKS.filter(rule => !rule.asked.test(q));
+  const cleaned = String(answer || "").split("\n").map(line => {
+    const parts = line.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡*])/);
+    const kept = parts.filter(p => !rules.some(rule => rule.remark.test(normalizeKnowledgeText(p))));
+    return kept.length === parts.length ? line : (kept.join(" ") || null);
+  }).filter(line => line !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return cleaned || answer;
+}
+
 function isProjectFactQuestion(normalizedQuestion) {
   if (isOffTopicProject(normalizedQuestion)) return false;
-  return PROJECT_WORDS.test(normalizedQuestion)
+  return isClassQuestion(normalizedQuestion)
+    || OUR_WORK_WORDS.test(normalizedQuestion)
+    || PROJECT_WORDS.test(normalizedQuestion)
+    || /\b(dieron|daban|hicieron|ensenaron) (las |sus )?clases\b|\bles ensenaron\b|\bclases que (dieron|hicieron)\b/.test(normalizedQuestion)
     || /\b(este|del|nuestro|el) proyecto( lsec| pp| ppe)?\b/.test(normalizedQuestion)
     || /\b(quien|quienes) (te |lo |la )?(hizo|hicieron|creo|crearon|desarrollo|programo|ejecuto|ejecutaron)\b/.test(normalizedQuestion)
     || /\b(esta pagina|tu pagina|pagina web|esta web|tu web|sitio web|esta plataforma|tu plataforma|el chatbot de lsec|la web de lsec|tu chatbot|este chatbot)\b/.test(normalizedQuestion);
@@ -3706,13 +4606,14 @@ ${extra}
   if (faqHits && faqHits.length) {
     text += `
 RESPUESTA MODELO VERIFICADA PARA ESTA PREGUNTA
-(Es la base de hechos. Redáctala con tus propias palabras y adáptala a lo
+(Es la base de hechos. Usa solo lo que responde a la pregunta; si pregunta
+más cosas, complétalas con los HECHOS. Redáctala con tus propias palabras y adáptala a lo
 que pregunta exactamente la persona; si es una pregunta repetida cambia la
 forma, pero NO cambies, quites ni añadas hechos):
-${faqHits.slice(0, 2).map(entry => faqAnswer(entry, repCount)).join("\n---\n")}
+${faqHits.slice(0, 4).map(entry => faqAnswer(entry, repCount)).join("\n---\n")}
 `;
 
-    const musts = faqHits.slice(0, 2)
+    const musts = faqHits.slice(0, 4)
       .map(entry => FAQ_CHECKS[entry.id] && FAQ_CHECKS[entry.id].must)
       .filter(Boolean);
 
@@ -3767,8 +4668,8 @@ AMPLIACIÓN V4 · PRECISIÓN, VERACIDAD Y ENLACES
   Errores PROHIBIDOS: decir que en las clases se enseñó historia o teoría
   de la comunidad sorda; decir que los estudiantes de 5.º y 7.º usaron la
   plataforma durante las clases; negar que hubo estudiantes con NEE; inventar
-  más detalles sobre ellos (cantidad, tipo de NEE, materiales distintos de
-  las imágenes); inventar el número de participantes o las fechas.
+  más detalles sobre ellos (cantidad, tipo de NEE o adaptaciones distintas
+  de las imágenes); inventar el número de participantes o las fechas.
 - Si en la conversación aparecen datos del proyecto que el estudiante
   afirma y no coinciden con los hechos verificados, corrígelos con respeto.
 - Al citar la información del equipo di «según la información del
@@ -3916,6 +4817,10 @@ generosidad y responde con los hechos verificados:
   dieron clases?» (con cualquier redacción): sí, a 5.º y 7.º de básica
   (educación media), en clases presenciales de facilitadores de 2.º y 3.º
   de Bachillerato. Responde eso directamente.
+- «¿Cómo les enseñaron?», «¿qué dinámicas o actividades hicieron?», «¿les
+  dejaban tareas?», «¿cómo participaban los niños?»: responde con el punto
+  4-B de los HECHOS VERIFICADOS (diapositivas del abecedario, muestra con
+  las manos y repetición, armar palabras, hojas para casa y participación).
 - «¿Hubo niños con NEE?», «¿cómo se enseñó a estudiantes con necesidades
   especiales?»: sí hubo, y a ellos se les enseñó con imágenes. No inventes
   cantidad, tipo de NEE ni materiales.
@@ -4182,6 +5087,9 @@ C. REFUERZO SOBRE EL PROYECTO PP
   (2) «¿Enseñaron a cursos?», «¿a qué cursos?», «¿a quién le dieron
   clases?» (con cualquier redacción): sí, a 5.º y 7.º de básica, en clases
   presenciales de estudiantes facilitadores de 2.º y 3.º de Bachillerato.
+  (2-B) «¿Cómo fueron las clases?», «¿qué dinámicas o tareas hicieron?»:
+  diapositivas del abecedario, demostración con las manos y repetición,
+  armado de palabras, hojas de actividad para casa y participación.
   (3) «¿Hubo niños con NEE?»: sí, y se les enseñó con imágenes; sin
   inventar cantidad, tipo de NEE ni materiales.
 - Si preguntan por personas ajenas a la comunidad escolar, di con
@@ -4342,7 +5250,7 @@ const LINK_CATALOG = [
   { kind: "int", title: "Actividades", url: "lsec://actividades", why: "cuestionarios y retos para practicar",
     keys: ["actividad", "practicar", "cuestionario", "quiz", "evaluar", "evaluame", "juego", "reto", "examen", "prueba"] },
   { kind: "int", title: "Cultura e inclusión", url: "lsec://cultura", why: "cultura sorda, derechos e inclusión escolar",
-    keys: ["cultura", "identidad", "inclusion", "inclusiva", "derechos", "comunidad sorda"] },
+    keys: ["cultura", "identidad", "inclusion", "inclusiva", "derechos", "comunidad sorda", "cultura sorda"] },
   { kind: "int", title: "El proyecto", url: "lsec://proyecto", why: "propósito, dedicatoria y agradecimientos del proyecto",
     keys: ["proyecto", "dedicatoria", "agradecimiento", "quien creo", "quienes crearon", "ppe", "facilitador"] },
 
@@ -4410,7 +5318,35 @@ const LINK_CATALOG = [
   { kind: "ext", title: "Unidad Educativa San Agustín",
     url: "https://www.sanagustin.edu.ec/",
     why: "página institucional del colegio",
-    keys: ["colegio", "unidad educativa", "san agustin", "institucion educativa", "pagina del colegio"] },
+    keys: ["uesa", "colegio", "unidad educativa", "san agustin", "institucion educativa", "pagina del colegio"] },
+  { kind: "ext", title: "San Agustín de Hipona (Wikipedia en español)",
+    url: "https://es.wikipedia.org/wiki/Agust%C3%ADn_de_Hipona",
+    why: "biografía, obras y cronología de San Agustín",
+    keys: ["agustin de hipona", "hipona", "tagaste", "confesiones", "ciudad de dios", "santa monica", "adeodato", "tolle lege", "vida de san agustin", "quien fue san agustin", "obispo de hipona", "frases de san agustin"], weak: ["san agustin", "agustin"] },
+  { kind: "ext", title: "San Agustín (Encyclopaedia Britannica)",
+    url: "https://www.britannica.com/biography/Saint-Augustine",
+    why: "biografía y obras de San Agustín con fechas verificadas (en inglés)",
+    keys: ["agustin de hipona", "hipona", "confesiones", "ciudad de dios", "vida de san agustin", "quien fue san agustin", "doctor de la iglesia"], weak: ["san agustin", "agustin"] },
+  { kind: "ext", title: "Stanford Encyclopedia of Philosophy: Augustine",
+    url: "https://plato.stanford.edu/entries/augustine/",
+    why: "su pensamiento filosófico (tiempo, voluntad, conocimiento) explicado con rigor académico (en inglés)",
+    keys: ["filosofia de san agustin", "pensamiento de san agustin", "el tiempo", "libre albedrio", "ciudad de dios", "teoria del signo", "pensamiento agustin"] },
+  { kind: "ext", title: "Orden de San Agustín (sitio oficial)",
+    url: "https://www.augustinians.net/",
+    why: "la Orden agustiniana: historia, Regla y presencia en el mundo (en inglés)",
+    keys: ["orden de san agustin", "agustinos", "regla de san agustin", "regla agustiniana", "carisma agustiniano", "osa", "familia agustiniana", "leon xiv", "papa agustino"], weak: ["agustiniano", "agustiniana"] },
+  { kind: "ext", title: "WASLI: Asociación Mundial de Intérpretes de Lengua de Señas",
+    url: "https://wasli.org/",
+    why: "organización mundial de intérpretes de lengua de señas",
+    keys: ["interprete", "interpretes", "interpretacion", "guia interprete", "etica del interprete"], weak: ["lengua de senas"] },
+  { kind: "ext", title: "ONU: Convención sobre los Derechos de las Personas con Discapacidad (ACNUDH)",
+    url: "https://www.ohchr.org/es/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
+    why: "texto y explicación del tratado que reconoce las lenguas de señas (arts. 9, 21, 24 y 30)",
+    keys: ["convencion", "articulo 21", "articulo 24", "articulo 30", "tratado", "derechos humanos", "derechos de las personas sordas"], weak: ["derechos"] },
+  { kind: "ext", title: "NIDCD (EE. UU.): lengua de señas americana",
+    url: "https://www.nidcd.nih.gov/health/american-sign-language",
+    why: "datos científicos sobre la ASL y el desarrollo del lenguaje (en inglés)",
+    keys: ["asl", "lengua de senas americana", "desarrollo del lenguaje", "adquisicion del lenguaje"] },
   { kind: "ext", title: "Ministerio de Educación del Ecuador",
     url: "https://educacion.gob.ec/",
     why: "información oficial sobre educación inclusiva y apoyo a estudiantes con NEE",
@@ -4429,7 +5365,9 @@ const ALLOWED_HOST_SUFFIXES = [
   "wfdeaf.org", "un.org", "who.int", "ohchr.org", "gallaudet.edu", "nad.org", "signwriting.org",
   "gob.ec", "edu.ec", "insor.gov.co", "ines.gov.br",
   "scielo.org", "scielo.org.pe", "redalyc.org", "dialnet.unirioja.es", "scholar.google.com",
-  "wikipedia.org", "ethnologue.com", "glottolog.org", "spreadthesign.com", "handspeak.com"
+  "wikipedia.org", "ethnologue.com", "glottolog.org", "spreadthesign.com", "handspeak.com",
+  "wasli.org", "eud.eu", "nih.gov", "unesco.org", "cepal.org", "oas.org", "oei.int",
+  "augustinians.net", "plato.stanford.edu", "iep.utm.edu", "britannica.com", "vatican.va", "newadvent.org"
 ];
 
 function urlKey(value) {
@@ -4741,10 +5679,18 @@ function buildLocalFallback(message, retrievalQuery, items, repCount) {
 
   const normalized = normalizeKnowledgeText(retrievalQuery || message);
 
-  const hits = matchProjectFaq(normalized);
+  const hits = findProjectFaq(message, retrievalQuery);
 
   if (hits.length) {
-    return hits.slice(0, 2).map(entry => faqAnswer(entry, repCount)).join("\n\n");
+    return hits.slice(0, 4).map(entry => faqAnswer(entry, repCount)).join("\n\n");
+  }
+
+  if (isAugustineSaintQuestion(normalized)) {
+    return AUGUSTINE_QUICK;
+  }
+
+  if (isClassQuestion(normalized)) {
+    return faqAnswer(PROJECT_FAQ.find(entry => entry.id === "como_ensenaron"), repCount);
   }
 
   const matches = retrievePlatformKnowledge(retrievalQuery || message, items, 2);
@@ -5209,7 +6155,7 @@ export default {
 
         service: "LSEC San Agustín chatbot",
 
-        version: "10",
+        version: "13",
 
         configured: Boolean(env.GEMINI_API_KEY),
 
@@ -5268,7 +6214,7 @@ export default {
       return jsonResponse({
         ok: true,
         service: "LSEC San Agustín",
-        version: "10",
+        version: "13",
         timestamp: new Date().toISOString()
       }, 200, origin);
     }
@@ -5525,19 +6471,38 @@ export default {
 
     const followUp = isFollowUp(message, lastUser && lastUser.text);
 
-    const topicShift = Boolean(lastUser) && !followUp &&
+    const anchor = conversationAnchor(cleanHistory);
+
+    const normalizedMessage13 = normalizeKnowledgeText(message);
+
+    const expand = Boolean(lastUser) && EXPAND_REQUEST.test(normalizedMessage13);
+
+    const ownDomains = questionDomains(normalizedMessage13);
+
+    /* Pregunta corta que no nombra ningún tema («¿les gustó a los niños?»,
+       «¿cuántas hay?»): se entiende dentro de lo que se venía hablando. */
+    const continuation = followUp || (
+      Boolean(lastUser) &&
+      normalizedMessage13.split(" ").length <= 8 &&
+      !ownDomains.lsec && !ownDomains.project && !ownDomains.saint &&
+      !NEW_TOPIC_START.test(normalizedMessage13) &&
+      !isSocialOnly(normalizedMessage13) &&
+      !SCHOOL_HELP_WORDS.test(normalizedMessage13)
+    );
+
+    const topicShift = Boolean(lastUser) && !continuation &&
       jaccard(new Set(knowledgeTokens(message)), new Set(knowledgeTokens(lastUser.text))) < 0.2;
 
     /* Con un tema nuevo se envía menos historial para que el modelo no se
        quede anclado en la conversación anterior. */
-    const contents = buildContents(topicShift ? [] : cleanHistory, message);
+    const contents = buildContents(topicShift ? cleanHistory.slice(-6) : cleanHistory, message);
 
 
     /* Consulta de recuperación: con la pregunta actual y, si es muy
        corta, también con la anterior. */
 
     const retrievalQuery = followUp && lastUser
-      ? `${lastUser.text} ${message}`
+      ? `${anchor.text} ${message}`
       : message;
 
 
@@ -5566,13 +6531,13 @@ export default {
         items = null;
       }
 
-      track({ degraded: true, faqIds: matchProjectFaq(normalizeKnowledgeText(retrievalQuery)).map(e => e.id), answer: "" });
+      track({ degraded: true, faqIds: findProjectFaq(message, retrievalQuery).map(e => e.id), answer: "" });
 
       return jsonResponse({
 
         ok: true,
 
-        answer: buildLocalFallback(message, retrievalQuery, items, analyzeRepetition(cleanHistory, message, matchProjectFaq(normalizeKnowledgeText(retrievalQuery))).count),
+        answer: buildLocalFallback(message, retrievalQuery, items, analyzeRepetition(cleanHistory, message, findProjectFaq(message, retrievalQuery)).count),
 
         searched: false,
 
@@ -5612,9 +6577,11 @@ export default {
 
       const normalizedQuery = normalizeKnowledgeText(retrievalQuery);
 
-      const faqHits = matchProjectFaq(normalizedQuery);
+      /* Al pedir «más», no se obliga a repetir la ficha anterior */
+      const faqHits = expand ? [] : findProjectFaq(message, retrievalQuery);
 
-      const projectQuestion = faqHits.length > 0 || isProjectFactQuestion(normalizedQuery);
+      const projectQuestion = faqHits.length > 0 || isProjectFactQuestion(normalizedQuery) ||
+        (continuation && anchor.project);
 
       const repetition = analyzeRepetition(cleanHistory, message, faqHits);
 
@@ -5623,25 +6590,38 @@ export default {
          profesor + hechos verificados + enlaces + continuidad +
          fecha y hora actual */
 
-      const lsecQuestion = isLsecDomainQuestion(normalizedQuery);
+      /* Contexto reciente: en un seguimiento se mantiene el tema anterior. */
+      const recentUserText = normalizeKnowledgeText(anchor.text);
+      const shortOrFollowUp = continuation || message.split(/\s+/).filter(Boolean).length <= 8;
+      const saintQuestion = isAugustineSaintQuestion(normalizedQuery);
+      const saintContext = continuation && anchor.saint;
+      const augustineModule = saintQuestion || saintContext || (
+        AUGUSTINE_MENTION.test(normalizedQuery) &&
+        (!faqHits.length || SCHOOL_NEEDS_AUGUSTINE.test(normalizedQuery))
+      );
+
+      const lsecQuestion = isLsecDomainQuestion(normalizedQuery) || (continuation && anchor.lsec);
       const inclusionQuestion = isInclusionQuestion(normalizedQuery);
       const schoolHelpQuestion = SCHOOL_HELP_WORDS.test(normalizedQuery);
       const systemModules = [
         CORE_CHAT_INSTRUCTIONS,
         ...(lsecQuestion ? [SYSTEM_INSTRUCTION_BASE, SYSTEM_EXTENSION, SYSTEM_V5] : []),
         ...(inclusionQuestion && !lsecQuestion ? [SYSTEM_EXTENSION] : []),
+        ...(lsecQuestion || inclusionQuestion ? [SYSTEM_V11_SIGN_KNOWLEDGE] : []),
+        ...(lsecQuestion ? [SYSTEM_V13_SIGN_KNOWLEDGE] : []),
+        ...(augustineModule ? [AUGUSTINE_KNOWLEDGE_V11] : []),
         SYSTEM_V6,
         SYSTEM_V4
       ];
       const systemText = [
         ...new Set(systemModules),
-        RESPONSE_DEPTH_GUIDANCE,
         WEB_RESEARCH_GUIDANCE,
         TEN_PILLARS_GUIDANCE,
         TUTORING_GUIDANCE,
         EVIDENCE_AND_ACCESSIBILITY_GUIDANCE,
-        ANSWER_QUALITY_V10B,
-        ANSWER_COMPLETENESS_V10C,
+        RICH_ANSWER_V11,
+        UESA_IDENTITY_V11,
+        CLASS_FACTS_ALWAYS,
         ...(projectQuestion ? [PROJECT_CONTEXT, buildProjectFacts(faqHits, repetition.count)] : []),
         retrievedKnowledge,
         buildLearnedBlock(retrievalQuery, learnedNotes),
@@ -5649,7 +6629,8 @@ export default {
         buildLearningNotice(learningEnabled(env)),
         buildSuggestedLinks(normalizedQuery),
         buildIntentGuidance(message, normalizedQuery),
-        buildConversationAwareness(cleanHistory, message, repetition, { followUp, topicShift }),
+        buildRouteBlock({ project: projectQuestion, lsec: lsecQuestion, saint: saintQuestion || saintContext, expand }),
+        buildConversationAwareness(cleanHistory, message, repetition, { followUp: continuation, topicShift }),
         getDateContext()
       ].filter(Boolean).join("\n\n");
 
@@ -5660,17 +6641,24 @@ export default {
 
       const wordCount = message.split(/\s+/).filter(Boolean).length;
 
-      const searchEnabled =
+      const searchAllowed =
         String(env.ENABLE_SEARCH ?? "true").trim().toLowerCase() === "true" &&
         !faqHits.length &&
-        shouldSearchWeb(message, normalizedQuery) &&
         wordCount > 2;
+
+      const searchEnabled = searchAllowed && shouldSearchSmart(message, normalizedQuery, {
+        lsecQuestion,
+        inclusionQuestion,
+        augustineQuestion: saintQuestion || saintContext,
+        projectQuestion,
+        hasRetrieved: Boolean(retrievedKnowledge)
+      });
 
 
       /* Temperatura moderada: los hechos priorizan precisión; la
          variedad se gestiona principalmente con el historial y el prompt. */
 
-      let temperature = projectQuestion ? 0.25 : (lsecQuestion ? 0.4 : 0.55);
+      let temperature = projectQuestion ? 0.25 : ((saintQuestion || saintContext) ? 0.3 : (lsecQuestion ? 0.4 : 0.55));
       if (repetition.count > 0) temperature = Math.min(0.68, temperature + 0.05);
 
 
@@ -5705,9 +6693,19 @@ export default {
 
         const root = payloadOverride || basePayload;
 
-        const payload = useSearch
-          ? { ...root, tools: [{ google_search: {} }] }
-          : root;
+        const payload = { ...root };
+
+        if (useSearch) payload.tools = [{ google_search: {} }];
+
+        /* Flash-Lite razona en «minimal» por defecto; con «low» entiende
+           mejor la pregunta y argumenta más. GEMINI_THINKING lo cambia. */
+        if (/^gemini-3[.0-9]*-flash-lite/.test(modelName) && !isSocialOnly(normalizeKnowledgeText(message))) {
+          const wanted = String(env.GEMINI_THINKING || "low").trim().toLowerCase();
+          payload.generationConfig = {
+            ...root.generationConfig,
+            thinkingConfig: { thinkingLevel: ["minimal", "low", "medium", "high"].includes(wanted) ? wanted : "low" }
+          };
+        }
 
         const controller = new AbortController();
 
@@ -5875,6 +6873,69 @@ export default {
 
 
       /* ------------------------------------------------------
+         I2. SEGUNDA OPORTUNIDAD CON INVESTIGACIÓN EN INTERNET
+         Si la respuesta admite que no sabe el dato y todavía no se usó la
+         búsqueda de Google, se repite la consulta CON búsqueda.
+         ------------------------------------------------------ */
+
+      if (
+        searchAllowed &&
+        !projectQuestion &&
+        !success.attempt.search &&
+        KNOWLEDGE_GAP_REPLY.test(normalizeKnowledgeText(success.answer)) &&
+        Date.now() - started < TOTAL_BUDGET_MS
+      ) {
+
+        try {
+
+          const researchPayload = {
+            ...basePayload,
+            systemInstruction: { parts: [{ text: systemText + RESEARCH_RETRY_NOTE }] },
+            generationConfig: {
+              ...basePayload.generationConfig,
+              temperature: Math.min(basePayload.generationConfig.temperature, 0.35)
+            }
+          };
+
+          const researchTime = Math.min(
+            REQUEST_TIMEOUT_MS,
+            Math.max(6000, TOTAL_BUDGET_MS + 15000 - (Date.now() - started))
+          );
+
+          const researched = await callGeminiOnce(success.attempt.name, true, researchTime, researchPayload);
+
+          if (researched.ok) {
+
+            const researchedCandidate = researched.result?.candidates?.[0];
+
+            let researchedAnswer = (researchedCandidate?.content?.parts || [])
+              .filter(part => typeof part?.text === "string" && !part.thought)
+              .map(part => part.text)
+              .join("\n")
+              .trim();
+
+            if (researchedCandidate?.finishReason === "MAX_TOKENS") {
+              researchedAnswer = trimIncomplete(researchedAnswer);
+            }
+
+            if (researchedAnswer && !KNOWLEDGE_GAP_REPLY.test(normalizeKnowledgeText(researchedAnswer))) {
+              success = {
+                answer: researchedAnswer,
+                candidate: researchedCandidate,
+                attempt: { name: success.attempt.name, search: true }
+              };
+            }
+
+          }
+
+        } catch (error) {
+          console.error("Investigación adicional omitida:", error?.message || error);
+        }
+
+      }
+
+
+      /* ------------------------------------------------------
          J. EXTRAER LA RESPUESTA DEL CHATBOT
          ------------------------------------------------------ */
 
@@ -5895,9 +6956,16 @@ export default {
 
       try {
 
+        const classQuestion = isClassQuestion(normalizedQuery) ||
+          faqHits.some(entry => CLASS_FAQ_IDS.has(entry.id)) ||
+          /\b(facilitadores|nuestras clases|ensenamos|ensenaron a los (ninos|estudiantes|alumnos))\b/.test(normalizeKnowledgeText(answer));
+
+        /* En preguntas sobre las clases no se pide «alargar»: eso invita a inventar */
         const allProblems = text => [
           ...projectFactProblems(faqHits, text, projectQuestion),
-          ...qualityProblems(text, message, normalizedQuery, faqHits)
+          ...(classQuestion
+            ? (claimsUntaughtTopics(text) ? ["Tu borrador dice que en las clases se vieron temas que NO se enseñaron. Solo fue el abecedario en señas y formar palabras; quita lo demás."] : [])
+            : qualityProblems(text, message, normalizedQuery, faqHits))
         ];
 
         let problems = allProblems(answer);
@@ -5980,12 +7048,18 @@ export default {
         if (problems.length && faqHits.length) {
 
           answer = faqHits
-            .slice(0, 2)
+            .slice(0, 4)
             .map(entry => faqAnswer(entry, repetition.count))
             .join("\n\n");
 
           candidate = null;
 
+        }
+
+        /* Última barrera: nunca se entrega un tema que no se enseñó */
+        if (classQuestion && claimsUntaughtTopics(answer)) {
+          answer = faqAnswer(PROJECT_FAQ.find(entry => entry.id === "contenidos_ensenados"), repetition.count);
+          candidate = null;
         }
 
       } catch (error) {
@@ -6028,6 +7102,11 @@ export default {
       /* Filtro de seguridad: elimina enlaces que no estén verificados */
 
       let finalAnswer = sanitizeAnswerLinks(answer, sources.length > 0) || answer;
+
+      if (projectQuestion || /\b(clases|facilitadores)\b/.test(normalizeKnowledgeText(finalAnswer))) {
+        finalAnswer = removeUnaskedDisclaimers(finalAnswer, message);
+        finalAnswer = removeExtraRemarks(finalAnswer, message);
+      }
 
       if (sources.length > 0) {
 

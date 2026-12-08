@@ -1,15 +1,12 @@
 
-SUPER IMPORTANTE ANTES DE HACER CUALQUIER CAMBIO
+SUPER IMPORTANTE ANTES DE HACER CUALQUIR CAMBIO
 -------------------------------------------------------------------------------------
-1. La página publicada usa los archivos COMPRIMIDOS `css/lsec.min.css`, `js/lsec.min.js` y `js/tema.min.js`.
-   Si cambias un archivo de `css/` o `js/`, tienes que volver a generarlos (ver «Cómo generar la versión para publicar», más abajo). Si no, tu cambio NO se verá.
-2. Si cambias el código, sube el número VERSION en las primeras líneas de `sw.js` (el comando de generar lo hace solo).
-3. Si cambias o reemplazas una IMAGEN, sube también `IMG_VERSION` en `sw.js` (por ejemplo de "i1" a "i2"). Si no, los teléfonos que ya visitaron la página pueden seguir viendo la imagen vieja.
+Algo importante para ti: si cambias cualquier archivo del proyecto, sube el número de VERSION en la primera líneas de sw.js (por ejemplo, de lsec-v4 a lsec-v5). Si no, los teléfonos que ya visitaron la página pueden seguir viendo imágenes viejas. Con los textos, el CSS y el JS no hay problema, porque se actualizan solos cuando hay internet. Está explicado en el README.
 -------------------------------------------------------------------------------------
 
 # LSEC San Agustín
 
-Plataforma educativa de la Unidad Educativa San Agustín para acercarse a la Lengua de Señas Ecuatoriana (LSEC). Está hecha con HTML, CSS y JavaScript puro: no requiere React, npm, cuentas ni base de datos. Node.js solo se usa (una vez, al terminar de editar) para generar los archivos comprimidos que se publican.
+Plataforma educativa de la Unidad Educativa San Agustín para acercarse a la Lengua de Señas Ecuatoriana (LSEC). Está hecha con HTML, CSS y JavaScript puro: no requiere React, Node.js, npm, cuentas ni base de datos.
 
 ## Abrir la web
 1. Extrae la carpeta del proyecto.
@@ -20,90 +17,58 @@ Plataforma educativa de la Unidad Educativa San Agustín para acercarse a la Len
 ## Estructura del proyecto
 
 ```
-LSEC-main/
-├─ index.html               Estructura de la página (única página; el contenido se dibuja con JavaScript)
-├─ sw.js                    Modo sin conexión (service worker). Debe quedar en la raíz
-├─ build.js                 Script que genera la versión comprimida para publicar (ver más abajo)
-├─ manifest.webmanifest     Datos para «Instalar / Añadir a la pantalla de inicio»
-├─ README.md                Esta guía
-│
-├─ css/                     Estilos
-│  ├─ styles.css            Generales: colores, tipografía, estructura, componentes y secciones
-│  ├─ iconos.css            Íconos (máscaras SVG) de menú, tarjetas y temas
-│  ├─ visores.css           Glosario con zoom/pantalla completa y visor ampliado del abecedario
-│  ├─ movil.css             Teléfono y tablet (se carga al final)
-│  └─ lsec.min.css          GENERADO: los 4 de arriba unidos y comprimidos. Es el que usa la página
-│
-├─ js/                      Código, agrupado por función
-│  ├─ nucleo/               tema.js (modo claro/oscuro) · app.js (navegación y páginas) · identidad.js (frases y lema)
-│  ├─ datos/                datos.js (TODO el contenido) · preguntas-actividades.js (banco de preguntas)
-│  ├─ chatbot/              chatbot.js (interfaz) · chatbot-config.js (URL pública del Worker)
-│  ├─ visores/              visor-letras.js (abecedario ampliado) · visor-glosario.js (lector del glosario)
-│  ├─ lsec.min.js           GENERADO: todos los scripts unidos y comprimidos (menos tema.js). Es el que usa la página
-│  └─ tema.min.js           GENERADO: tema.js comprimido (se carga aparte para evitar un destello al abrir en modo oscuro)
-│
-├─ assets/                  Imágenes y recursos
-│  ├─ images/
-│  │  ├─ logos/             Escudo del colegio e íconos de la app
-│  │  ├─ ilustraciones/     Ilustraciones sueltas
-│  │  ├─ san-agustin/       Retratos, vitrales y pinturas de San Agustín (con CREDITOS.md). La portada de Inicio tiene 5 tamaños (portada-vitral-800/1400/1940 en AVIF y WebP)
-│  │  └─ alfabeto/          Una imagen por letra en .webp (los .png son los originales; mini/ tiene las versiones livianas)
-│  ├─ fondos/
-│  │  ├─ arcos/             Trama de arcos (Inicio)
-│  │  ├─ tramas/            Una trama de fondo por sección (incluye la de robots del Chatbot)
-│  │  ├─ ilustraciones/     Ilustración SVG de cada sección
-│  │  └─ adornos/           Rayos, adorno de sección y trama del menú
-│  └─ documentos/paginas/   Las páginas del glosario como imágenes (pNN grande, m/pNN para teléfono, tNN miniatura)
-│
-├─ cloudflare-worker/       Servidor del chatbot (worker.js) e INSTRUCCIONES.md
-└─ docs/                    Notas internas del proyecto (estado del chatbot, progreso del rediseño)
+index.html              Estructura de la página (única página; el contenido se dibuja con JavaScript)
+css/
+  styles.css            Estilos generales: colores, tipografía, estructura, componentes y secciones (índice al inicio del archivo)
+  iconos.css            Íconos (máscaras SVG) de menú, tarjetas y temas
+  visores.css           Glosario con zoom/pantalla completa y visor ampliado del abecedario
+  movil.css             Teléfono y tablet, vertical y horizontal (se carga al final)
+js/
+  tema.js               Modo claro/oscuro (se carga primero para evitar el parpadeo blanco)
+  datos.js              TODO el contenido: videos, alfabeto, módulos de teoría, preguntas
+  app.js                Lógica principal: navegación, páginas, cuestionario, buscador, modo clase
+  visor-letras.js       Visor ampliado del abecedario (teclado, deslizar, pantalla completa)
+  visor-glosario.js     Lector por secciones del Glosario LSEC (zoom, pantalla completa)
+  identidad.js          Elementos institucionales: frases de San Agustín y lema del colegio
+sw.js                   Modo sin conexión (service worker): guarda la plataforma en el teléfono
+manifest.webmanifest    Datos para «Instalar / Añadir a la pantalla de inicio» (nombre, colores, íconos)
+assets/
+  images/               Escudo, ilustraciones y recortes del abecedario (alfabeto/ y alfabeto/mini/)
+  fondos/               Trama de arcos, rayos y las ilustraciones SVG de cada sección
+  documentos/paginas/   Las 50 páginas del glosario como imágenes (pNN grande, tNN miniatura)
+    m/                  Versión liviana (1800 px) de cada página: la usan teléfono y tablet; con zoom se carga la grande
 ```
 
-Para editar, los scripts fuente deben unirse en este orden (así lo hace `build.js`): `datos/datos.js` → `datos/preguntas-actividades.js` → `chatbot/chatbot-config.js` → `chatbot/chatbot.js` → `nucleo/app.js` → `visores/visor-letras.js` → `visores/visor-glosario.js` → `nucleo/identidad.js`. `nucleo/tema.js` va aparte (`tema.min.js`), primero y sin `defer`.
+Los scripts usan `defer` y deben cargarse en este orden: `datos.js` → `app.js` → `visor-letras.js` → `visor-glosario.js` → `identidad.js`.
 
 ## Cómo editar el contenido
-- **Textos, videos, módulos de «Aprende LSEC» y preguntas:** edita solo `js/datos/datos.js`.
-- **Secciones del glosario:** lista `SECTIONS` al inicio de `js/visores/visor-glosario.js`.
-- **Colores y estilos:** `css/styles.css` (las fichas de color están en la sección 0, arriba del archivo). Orden en que se unen: `styles.css` → `iconos.css` → `visores.css` → `movil.css`. Después de editar, genera de nuevo la versión para publicar.
-- **Imágenes de San Agustín:** `assets/images/san-agustin/` (`retrato.webp`, `vitral.webp`, `escritorio.webp`, `medallon.webp`, `portada-vitral*.avif/.webp` = pintura de la portada, fundida con el fondo mediante máscaras CSS; si la cambias, hay que generar de nuevo sus 5 tamaños). Para cambiar una, reemplaza el archivo conservando el nombre; las ventanas en arco recortan la imagen sin deformarla.
-- **Imagen de una letra:** la página usa los `.webp` (`a.webp`, `ch.webp`, `ñ.webp`…) y, en `mini/`, sus miniaturas. Para cambiar una, conviértela a WebP **sin pérdida** (por ejemplo en squoosh.app) y reemplaza el archivo conservando el nombre exacto, tanto en `alfabeto/` como (reducida a ~200 px de ancho) en `alfabeto/mini/`. Luego sube `IMG_VERSION` en `sw.js`. Si existe `assets/images/alfabeto/hd/<letra>.png`, el visor la usa automáticamente. Los `.png` antiguos se conservan como originales pero la página ya no los pide.
-- **Escudo:** `assets/images/logos/logo-san-agustin.png` es el original en alta resolución (980 × 1090, fondo transparente). La página usa `logo-san-agustin-144.webp` (≈ 5 KB, para el menú y las frases) y `logo-san-agustin-256.png` (ícono de pestaña). Si cambias el escudo, genera de nuevo esas dos copias.
+- **Textos, videos, módulos de «Aprende LSEC» y preguntas:** edita solo `js/datos.js`.
+- **Secciones del glosario:** lista `SECTIONS` al inicio de `js/visor-glosario.js`.
+- **Colores y estilos:** `css/styles.css` (las fichas de color están en la sección 0, arriba del archivo). Orden de carga en `index.html`: `styles.css` → `iconos.css` → `visores.css` → `movil.css`.
+- **Imágenes de San Agustín:** `assets/images/san-agustin/` (`retrato.webp`, `vitral.webp`, `escritorio.webp`, `medallon.webp`, `pintura-hero.webp` = pintura de la portada, fundida con el fondo mediante máscaras CSS). Para cambiar una, reemplaza el archivo conservando el nombre; las ventanas en arco recortan la imagen sin deformarla.
+- **Imagen de una letra:** reemplaza el archivo en `assets/images/alfabeto/` conservando el nombre exacto (`a.png`, `ch.png`, `ñ.png`, `ll.png`, `rr.png`…). Si existe `assets/images/alfabeto/hd/<letra>.png`, el visor la usa automáticamente.
+- **Escudo:** `logo-san-agustin.png` es el original en alta resolución (980 × 1090, fondo transparente). La página usa `logo-san-agustin-256.png`, una copia liviana para los tamaños reales en pantalla. Si cambias el escudo, genera de nuevo la copia de 256 px de ancho.
 
 ## Funciones
 - Navegación entre secciones desde el menú lateral y las tarjetas de inicio.
 - Abecedario con 30 fichas (incluye CH, LL y RR), selección, vista ampliada y botones anterior/siguiente.
 - Videoteca con miniaturas, reproductores bajo demanda, buscador por tema y enlace alternativo a YouTube.
-- 30 módulos en «Aprende LSEC» que se abren en ventanas de lectura, con «Para conversar en clase» (3 preguntas propias por lectura, en `theoryPrompts` de `js/datos/datos.js`) y actividad breve.
-- Actividades: tres juegos con ícono propio (Verdadero o falso, Opción múltiple y Adivina la seña). Cada partida sortea 10 al azar de un banco de 100 en Verdadero o falso y en Opción múltiple (en Adivina la seña, 10 de las 30 letras; las preguntas adicionales están en `js/datos/preguntas-actividades.js`), mezcla las respuestas y evita repetir las de la partida anterior. Para cambiar el tamaño de la partida, edita `ACTIVITY_ROUND_SIZE` en `js/nucleo/app.js`.
+- 30 módulos en «Aprende LSEC» que se abren en ventanas de lectura, con «Para conversar en clase» (3 preguntas propias por lectura, en `theoryPrompts` de `js/datos.js`) y actividad breve.
+- Actividades: tres juegos con ícono propio (Verdadero o falso, Opción múltiple y Adivina la seña). Cada partida sortea 10 al azar de un banco de 100 en Verdadero o falso y en Opción múltiple (en Adivina la seña, 10 de las 30 letras; las preguntas adicionales están en `js/preguntas-actividades.js`), mezcla las respuestas y evita repetir las de la partida anterior. Para cambiar el tamaño de la partida, edita `ACTIVITY_ROUND_SIZE` en `js/app.js`.
 - Cultura e inclusión (seis temas) y «El proyecto» (propósito, objetivos, dedicatoria y agradecimientos).
 - Glosario LSEC: las 50 páginas del PDF por secciones, con zoom y pantalla completa.
 - Buscador general, modo oscuro, modo clase, menú adaptable a celular e impresión.
 
-## Cómo generar la versión para publicar
-Tus archivos de `css/` y `js/` son el **código fuente** (los que tú editas). La página publicada usa una copia unida y comprimida de ellos, que se genera con un solo comando.
-
-1. Instala Node.js una sola vez (https://nodejs.org, versión «LTS»). Hace falta internet la primera vez.
-2. Abre una terminal dentro de la carpeta del proyecto (en Visual Studio Code: menú Terminal → Nueva terminal).
-3. Escribe: `node build.js` y pulsa Enter.
-4. Verás la lista de archivos generados (`css/lsec.min.css`, `js/lsec.min.js`, `js/tema.min.js`) y el nuevo número de VERSION de `sw.js`. Sube la carpeta completa a tu hosting.
-
-Notas:
-- No modifica tus archivos fuente. Puedes ejecutarlo todas las veces que quieras.
-- Si no quieres que suba el número de VERSION: `node build.js --sin-version`.
-- Si cambias una imagen, sube a mano `IMG_VERSION` en `sw.js`.
-- Si no puedes usar Node.js, pídele a alguien que lo ejecute, o vuelve a pedírmelo con tus cambios.
-
 ## Rendimiento
-- Carga inicial: 4 hojas de estilo + 8 scripts se reemplazaron por 1 CSS + 2 JS comprimidos (el JS pequeño de `tema.min.js` se carga aparte para evitar un destello). La portada de Inicio se pide desde el principio (`preload`) y se entrega en AVIF/WebP del tamaño que necesita cada pantalla.
-- La portada pasó de 392 KB a ~35–90 KB en teléfono (hasta ~160 KB en pantallas grandes). Las letras del abecedario siguen idénticas (WebP sin pérdida, −38 %) y sus miniaturas pesan ~70 KB en total en lugar de ~260 KB. Las páginas del glosario para teléfono (`m/`) pesan ~40 % menos.
-- Precarga inteligente: solo cuando el navegador está libre (`requestIdleCallback`) y de 3 en 3, primero las miniaturas del abecedario, luego las láminas, y las primeras miniaturas y la primera página del glosario. No se precarga nada si la persona activó «ahorro de datos» o tiene conexión muy lenta.
-- El modo sin conexión (`sw.js`) ahora guarda solo lo esencial al instalarse (8 archivos, ~340 KB, antes ~170 archivos y ~3 MB). El resto se guarda la primera vez que se usa. Subir `VERSION` ya no vuelve a descargar las imágenes: solo subir `IMG_VERSION` lo hace.
-- Teléfono y tablet (no cambia nada en computador): la entrada de cada sección es un fundido corto en lugar de animar cada tarjeta, sombras grandes más cortas, sin desenfoque de fondo en el lector del glosario, sin parpadeo decorativo del robot en reposo, toque inmediato (`touch-action: manipulation`) y botones de mínimo 44 px.
-- Los estilos propios de cada sección se activan con `html[data-seccion=…]` en lugar de `:has()` (mismo aspecto, menos trabajo del navegador al cambiar de sección).
-- El marcador de carga ocupa toda la altura para que el pie de página no «salte» al dibujar la página.
-- Se mantiene lo anterior: sin mensaje de «Cargando» visible (aparece solo si tarda más de ~1,2 s), altura dinámica del navegador móvil (`dvh`), zonas seguras (notch) y tipografías de Google sin bloquear (`font-display: swap`).
+- No hay mensaje de «Cargando» visible: el marcador solo aparece si la carga tarda más de ~1,2 s.
+- Se eliminaron ~570 declaraciones de CSS que otras reglas posteriores ya sobrescribían (el CSS pasó de 152 KB a 123 KB sin cambiar el aspecto).
+- Se eliminó CSS y JavaScript que ya no se usaban (reglas de clases inexistentes y el cuestionario anterior).
+- Se usa la altura dinámica del navegador móvil (`dvh`), zonas seguras (notch) y se evita el zoom automático de texto al girar el dispositivo.
+- Solo dos hojas de estilo y scripts diferidos (menos peticiones y nada bloquea la primera pintura).
+- Las tipografías de Google se cargan sin bloquear la página.
+- El escudo se sirve en una copia de 256 px (≈ 18 KB en lugar de ≈ 240 KB).
+- Las imágenes grandes del abecedario están recomprimidas sin pérdida (mismos píxeles, la mitad de peso).
 - En el glosario, las páginas vecinas se precargan después de que la actual termine de cargar.
-- Archivos que ya no usa la página (se dejaron por si los quieres): `assets/images/san-agustin/pintura-hero-vitral.webp` y `pintura-hero.webp`, `alfabeto/*.png`. Puedes borrarlos cuando quieras sin que la página cambie.
 
 ## Precisión de LSEC
 Los recortes representan la lámina aportada por el equipo; no se presentan como validación oficial. Las palabras del diccionario son etiquetas de vocabulario en español y no incluyen señas inventadas. Para confirmar formas, movimientos, variantes y equivalencias, consulta el Diccionario de Lengua de Señas Ecuatoriano «Gabriel Román» y valida el material con docentes de LSEC o personas sordas de Ecuador.
@@ -142,10 +107,10 @@ El contenido se genera con JavaScript. Si ves el menú pero el centro vacío:
 
 ## Chatbot LSEC (integración añadida)
 La sección Chatbot LSEC se integró en la versión actual sin reemplazar el diseño ni los módulos más recientes.
-- Entrada en el menú lateral, justo debajo de «Actividades», y tarjeta de acceso desde Inicio.
-- Interfaz en `js/chatbot/chatbot.js`; la URL pública del Worker se configura en `js/chatbot/chatbot-config.js`.
+- Entrada en el menú lateral, antes de «El proyecto», y tarjeta de acceso desde Inicio.
+- Interfaz en `js/chatbot.js`; la URL pública del Worker se configura en `js/chatbot-config.js`.
 - La clave de Gemini debe permanecer como secreto `GEMINI_API_KEY` en Cloudflare.
 - Código del servidor e instrucciones: `cloudflare-worker/`.
 - Tras integrar el chatbot, `sw.js` utiliza la versión `lsec-v23`.
 
-La conexión con el Worker y las respuestas de Gemini fueron comprobadas en la prueba realizada durante la integración. Esta copia contiene la URL del Worker en `js/chatbot/chatbot-config.js`. Antes de publicar esta versión, confirma que el Worker desplegado tenga `SITE_ORIGIN` configurado con el dominio exacto de la web. Consulta `CHATBOT_LSEC_ESTADO.md` y `cloudflare-worker/INSTRUCCIONES.md`.
+La interfaz queda preparada, pero no responderá con Gemini hasta desplegar el Worker, configurar `SITE_ORIGIN` y añadir la URL HTTPS del Worker en `js/chatbot-config.js`. Consulta `CHATBOT_LSEC_ESTADO.md` y `cloudflare-worker/INSTRUCCIONES.md`.

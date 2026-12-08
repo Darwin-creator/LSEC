@@ -101,9 +101,9 @@
   .page-intro { flex-direction: column; align-items: flex-start; gap: 14px; min-height: 0; padding-bottom: 20px; margin-bottom: 22px; }
   .page-intro::before { top: -8px; width: 46%; opacity: .5; }
   .page-intro h1 { max-width: none; }
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro::before { position: static; order: -1; width: 92px; max-height: none; border-width: 4px; margin-bottom: -2px; }
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro { min-height: 0; }
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro .pill { position: static; order: -1; }
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro::before { position: static; order: -1; width: 92px; max-height: none; border-width: 4px; margin-bottom: -2px; }
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro { min-height: 0; }
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro .pill { position: static; order: -1; }
   .section-head { flex-direction: column; align-items: flex-start; margin-top: 38px; }
   #app > .section-head::before { display: none; }
 
@@ -243,7 +243,7 @@
 
 /* El proyecto en tablet: el texto no queda debajo del retrato */
 @media (min-width: 761px) and (max-width: 1100px) {
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro > div { padding-right: 200px; }
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro > div { padding-right: 200px; }
 }
 
 /* ---------- Portada en laptops pequeñas (1025–1279 px): misma composición que la tableta ---------- */
@@ -261,7 +261,7 @@
   .sa-quotes {
     background:
       linear-gradient(180deg, rgba(4, 38, 20, 0) 38%, rgba(4, 38, 20, .56) 72%, rgba(4, 38, 20, .5) 100%),
-      url(../assets/fondos/arcos/arcos-claro.svg) 0 0 / 132px 152px repeat,
+      url(../assets/fondos/arcos-claro.svg) 0 0 / 132px 152px repeat,
       url(../assets/images/san-agustin/fondo-inspiracion.webp) right 2% bottom 3% / min(94%, 540px) auto no-repeat,
       radial-gradient(ellipse 60% 40% at 100% 0%, rgba(224, 163, 26, .2), rgba(224, 163, 26, 0) 70%),
       linear-gradient(150deg, var(--verde-noche) 0%, var(--verde-hondo) 55%, var(--verde) 100%);
@@ -271,7 +271,7 @@
 
 /* ---------- «El proyecto»: introducción más compacta y equilibrada (texto a la izquierda, retrato a la derecha) ---------- */
 @media (min-width: 761px) {
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro {
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: clamp(28px, 5vw, 72px);
@@ -280,108 +280,12 @@
     min-height: 0;
     padding-bottom: 24px;
   }
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro > div { grid-column: 1; grid-row: 1; align-self: end; padding-right: 0; }
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro .lead { max-width: 72ch; }
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro::before {
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro > div { grid-column: 1; grid-row: 1; align-self: end; padding-right: 0; }
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro .lead { max-width: 72ch; }
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro::before {
     position: relative; top: auto; right: auto; opacity: 1;
     grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end;
     width: 156px; max-height: none; margin: 6px 6px 6px 0;
   }
-  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro .pill { position: static; grid-column: 1; grid-row: 2; justify-self: start; align-self: start; }
-}
-
-/* Modo clase: solo en pantallas grandes; en el teléfono el botón no se muestra */
-@media (max-width: 760px) {
-  .teacher-btn { display: none; }
-}
-
-/* ==========================================================================
-   FLUIDEZ EN TELÉFONO Y TABLET (solo dispositivos táctiles o pantallas ≤ 760 px)
-   --------------------------------------------------------------------------
-   En computadora no se toca nada: todos los efectos y animaciones siguen igual.
-   Aquí se quita solo lo decorativo que cuesta trabajo al procesador del teléfono.
-   ========================================================================== */
-@media (hover: none), (pointer: coarse), (max-width: 760px) {
-  /* Entrada de página: solo un fundido corto (sin escalar ni escalonar cada tarjeta) */
-  .fx-enter { animation: aparecer .18s ease backwards; }
-  .fx-enter .hero,
-  .fx-enter .feature-card,
-  .fx-enter .theory-card,
-  .fx-enter .activity-hub-card,
-  .fx-enter .stat-card,
-  .fx-enter .culture-topic,
-  .fx-enter .video-card { animation: none; }
-  .culture-topic details[open] > :not(summary) { animation: none; }
-
-  /* Sombras grandes → más cortas (menos píxeles que pintar al desplazarse) */
-  :root { --sombra-2: 0 2px 4px rgba(5, 43, 23, .07), 0 8px 18px rgba(5, 43, 23, .12); }
-  html[data-theme=dark] { --sombra-2: 0 2px 4px rgba(0, 0, 0, .45), 0 8px 18px rgba(0, 0, 0, .36); }
-
-  /* Sin desenfoque de fondo (backdrop-filter) en el visor del glosario */
-  .glo-reader, .glo-reader * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-
-  /* Robot del chatbot: parpadeo decorativo en reposo desactivado (al "pensar" sigue animándose) */
-  .robot-face .rb-eye, .robot-face .rb-tip { animation: none; }
-
-  /* Toque inmediato (sin esperar un posible doble toque) y blancos táctiles de al menos 44 px */
-  a, button, summary, label, input, select, textarea, [role=button], [data-letter], [data-go], [data-page] { touch-action: manipulation; }
-  .chatbot-suggestions button, .chatbot-clear { min-height: 44px; }
-}
-
-/* ---------- Botones táctiles de al menos 44 × 44 px (tablet y teléfono) ---------- */
-@media (pointer: coarse), (max-width: 1024px) {
-  .mobile-menu { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
-  .theme-toggle, .teacher-btn { min-height: 44px; }
-  .btn { min-height: 44px; }
-  .culture-topic summary { min-height: 44px; }
-}
-@media (max-width: 1024px) {
-  .theme-toggle, .teacher-btn { width: 44px; min-width: 44px; }
-}
-
-/* ---------- Chatbot en teléfono: el texto de ayuda del cuadro cabe completo y el teclado no lo tapa ---------- */
-@media (max-width: 760px) {
-  /* Sugerencias: se acomodan en 2 columnas (las 4 visibles, sin barra ni texto cortado) */
-  .chatbot-suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow: visible; padding: 0 14px 14px; }
-  .chatbot-suggestions button { flex: none; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 18px; line-height: 1.2; text-align: center; white-space: normal; display: flex; align-items: center; justify-content: center; }
-  /* Cuadro de escribir: el texto de ayuda cabe completo y sin barras de desplazamiento visibles */
-  .chatbot-form { align-items: stretch; }
-  .chatbot-form textarea { min-height: 66px; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; }
-  .chatbot-form textarea::-webkit-scrollbar { display: none; }
-  .chatbot-send { align-self: center; min-height: 48px; }
-}
-@media (max-width: 400px) {
-  .chatbot-form textarea::placeholder { font-size: 14px; }
-  .chatbot-suggestions button { font-size: .76rem; padding: 8px 8px; }
-}
-.chatbot-form { scroll-margin-bottom: 16px; }
-
-/* "Modo clase" oculto también con el teléfono girado (horizontal): sigue visible en tablet y computador */
-@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
-  .teacher-btn { display: none; }
-}
-
-/* ---------- Portada en teléfono y tableta: la pintura se ve COMPLETA y centrada, sin recortes ---------- */
-/* (solo hasta 1024 px y con la portada apilada; el computador y el teléfono girado no cambian) */
-@media (max-width: 1024px) and (not ((max-height: 520px) and (orientation: landscape))) {
-  .hero-art { height: auto; aspect-ratio: 1940 / 810; margin-bottom: 0; }
-  .hero-art img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 50%; }
-}
-
-/* Teléfono girado (horizontal): la portada también se apila arriba, completa y sin quedar detrás del texto */
-@media (max-height: 520px) and (orientation: landscape) and (max-width: 1024px) {
-  .hero { padding-top: 0; }
-  .hero-copy { max-width: none; }
-  .hero-art { position: relative; z-index: 0; inset: auto; order: -1; width: calc(100% + 2 * var(--hero-pad)); height: auto; aspect-ratio: 1940 / 810; margin: 0 calc(-1 * var(--hero-pad)) 0; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
-  .hero-art img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 50%; }
-  .hero-art::after { background: linear-gradient(0deg, rgba(5, 43, 23, .7) 0%, rgba(5, 43, 23, 0) 45%); }
-}
-
-/* ---------- Cambio de tema en teléfono y tablet: todo cambia a la vez, sin desvanecidos parciales ---------- */
-html.theme-instant, html.theme-instant *, html.theme-instant *::before, html.theme-instant *::after { transition: none !important; }
-
-/* ---------- Teléfono: el botón de tema muestra su texto ("Modo oscuro" / "Modo claro") ---------- */
-@media (max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
-  .theme-toggle { width: auto; min-width: 44px; padding: 0 16px; gap: 8px; }
-  .theme-toggle-label { display: inline; white-space: nowrap; }
+  html:has(.nav-link.active[data-page=proyecto]) .page-intro .pill { position: static; grid-column: 1; grid-row: 2; justify-self: start; align-self: start; }
 }
