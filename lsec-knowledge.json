@@ -1,0 +1,1521 @@
+{
+  "schemaVersion": 2,
+  "project": "LSEC San Agustín",
+  "generatedAt": "2026-12-05",
+  "description": "Base RAG construida a partir de los módulos, preguntas, actividades, abecedario y recursos que existen en la versión de la plataforma incluida en este paquete, más referencias institucionales públicas verificadas. No es un diccionario completo de LSEC.",
+  "items": [
+    {
+      "id": "theory-01",
+      "section": "Aprende LSEC",
+      "title": "¿Qué es la LSEC?",
+      "text": "La Lengua de Señas Ecuatoriana (LSEC) es una lengua natural de modalidad visual-gestual utilizada por parte de la comunidad sorda del Ecuador. Tiene recursos lingüísticos propios; no es simplemente español representado con las manos.\n\nLa modalidad visual-gestual significa que la información se recibe principalmente por la vista y se produce mediante las manos, el rostro y el cuerpo. Como toda lengua natural, permite narrar experiencias, formular preguntas, expresar opiniones, explicar ideas abstractas y crear vínculos. No debe entenderse como una colección de gestos improvisados: posee convenciones compartidas por sus usuarios y se transmite dentro de comunidades. En Ecuador, su aprendizaje debe situarse en la realidad lingüística y cultural de las personas sordas ecuatorianas. La mejor manera de acercarse a ella es aprender con materiales locales y con personas competentes en LSEC.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-02",
+      "section": "Aprende LSEC",
+      "title": "Una lengua, no un código universal",
+      "text": "Las lenguas de señas varían entre países y comunidades. Por eso, una seña utilizada en otro país no debe asumirse como equivalente en Ecuador. También pueden existir variantes regionales y comunitarias.\n\nUna lengua de señas no es una versión traducida palabra por palabra de la lengua oral mayoritaria. Cada lengua tiene vocabulario, gramática, expresiones y convenciones que se desarrollan históricamente en sus comunidades. Por eso, una seña conocida en otro país puede tener otra forma o significado en Ecuador, y una misma idea puede expresarse de maneras distintas según la región o la situación. Tampoco existe una correspondencia automática entre cada palabra escrita en español y una seña. Al estudiar LSEC, identifica siempre la procedencia del recurso y evita mezclar repertorios de países distintos.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-03",
+      "section": "Aprende LSEC",
+      "title": "¿Para qué se utiliza?",
+      "text": "Permite la comunicación, la participación social, la educación, el acceso a información y la expresión cultural. Aprenderla ayuda a reducir barreras comunicativas y a construir espacios más accesibles.\n\nEn la vida diaria, la LSEC puede utilizarse para compartir información, conversar con familiares y amistades, participar en actividades escolares, acceder a servicios y expresar pensamientos, emociones y conocimientos. En el ámbito educativo, la comunicación accesible favorece que los estudiantes participen, pregunten y demuestren lo que saben. Aprender vocabulario básico por parte de la comunidad oyente puede facilitar el acercamiento, aunque no sustituye la interpretación profesional ni las medidas de accesibilidad que cada situación requiera. Su valor también es cultural: permite reconocer a las personas sordas como miembros de una comunidad lingüística con experiencias y aportes propios.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-04",
+      "section": "Aprende LSEC",
+      "title": "Elementos de una seña",
+      "text": "En la articulación pueden intervenir la configuración y orientación de las manos, el lugar donde se realiza la seña, el movimiento y componentes no manuales como la expresión facial y corporal.\n\nAl observar una seña, conviene analizar varios componentes en conjunto. La configuración describe la forma que adoptan los dedos y la mano; la orientación indica hacia dónde se dirige la palma o la mano; la ubicación señala el espacio o zona del cuerpo donde se articula; y el movimiento describe la trayectoria, dirección o repetición. También pueden intervenir rasgos no manuales, como la expresión facial, la mirada y la postura. Estos componentes funcionan coordinadamente y pueden distinguir significados. Por eso, una fotografía aislada ofrece información limitada: un video de buena calidad permite apreciar mejor el desarrollo temporal de la seña.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-05",
+      "section": "Aprende LSEC",
+      "title": "Expresión facial y corporal",
+      "text": "La cara, la mirada, la postura y el movimiento corporal pueden aportar información lingüística. No son adornos: forman parte de la comunicación visual y deben observarse al aprender una seña.\n\nLa expresión facial y corporal puede comunicar información gramatical, emocional y discursiva. La mirada ayuda a organizar la atención y el espacio compartido; la postura y la orientación del torso pueden contribuir a señalar participantes o relaciones; y ciertos movimientos del rostro pueden modificar el sentido de una expresión. No se trata de exagerar gestos ni de copiar expresiones sin contexto. Al aprender, observa cómo las personas usuarias incorporan estos elementos de forma natural y pregunta a docentes de LSEC cuando no comprendas su función. Mantener visibles rostro y manos facilita la comunicación visual.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-06",
+      "section": "Aprende LSEC",
+      "title": "Respeto y comunicación",
+      "text": "Mira a la persona cuando se comunica, mantén una iluminación adecuada, evita tapar tus manos o rostro, respeta el ritmo de cada interlocutor y pregunta cómo prefiere comunicarse.\n\nLa comunicación respetuosa empieza por reconocer que cada persona puede tener preferencias diferentes. Algunas personas sordas utilizan LSEC, otras combinan varios recursos y otras prefieren formas distintas de comunicación. No presupongas que todas leen los labios, usan audífonos o desean recibir ayuda. Busca una forma apropiada de llamar su atención, colócate en un lugar bien iluminado, evita hablar de espaldas y no interrumpas la comunicación visual. Si no comprendes algo, pide aclaración con naturalidad. La paciencia, la disposición a aprender y el respeto por la autonomía de la persona son más importantes que intentar aparentar fluidez.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-07",
+      "section": "Aprende LSEC",
+      "title": "Historia y comunidad",
+      "text": "La historia de la LSEC está vinculada a la organización y participación de las personas sordas en Ecuador. FENASEC y otras organizaciones de la comunidad han impulsado su reconocimiento, difusión y enseñanza.\n\nLa historia de la LSEC no puede separarse de las experiencias de las personas sordas, sus familias, las escuelas y las asociaciones. Las lenguas de señas se forman y transforman mediante el contacto entre personas que las utilizan, no por decreto ni por la decisión aislada de una institución. Las iniciativas educativas y las publicaciones ayudaron a documentar y difundir vocabulario, mientras que las organizaciones de personas sordas impulsaron espacios de encuentro, representación y defensa de derechos. Las fuentes históricas disponibles registran hitos relevantes, pero no siempre coinciden en todas las fechas; por ello es importante leerlas críticamente y reconocer la participación colectiva.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-08",
+      "section": "Aprende LSEC",
+      "title": "Alfabeto dactilológico",
+      "text": "El alfabeto manual permite representar letras, por ejemplo al deletrear nombres propios. No sustituye a la lengua de señas ni significa que todas las palabras se expresen letra por letra.\n\nLa dactilología consiste en representar letras mediante configuraciones manuales convencionales. Puede ser útil para deletrear nombres propios, apellidos, siglas, nombres de lugares o términos que necesitan identificarse con precisión. Su función es complementaria: no reemplaza el vocabulario, las estructuras ni la gramática de la LSEC. Deletrear una oración completa letra por letra suele ser poco práctico y no equivale a comunicarse en la lengua. Al practicar, cuida la claridad, el ritmo y la orientación de la mano, y utiliza el alfabeto manual ecuatoriano validado, no láminas de otros países.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-09",
+      "section": "Aprende LSEC",
+      "title": "¿La LSEC tiene un único fundador?",
+      "text": "No es correcto atribuir la creación de una lengua natural a una sola persona. La LSEC se desarrolla en la interacción de las personas sordas y sus comunidades. Las personas y organizaciones que documentaron, enseñaron y defendieron la lengua tuvieron papeles históricos importantes, pero no “inventaron” por sí solas la lengua.\n\nLas lenguas naturales se desarrollan a lo largo del tiempo mediante el uso compartido de sus comunidades. En el caso de la LSEC, no existe evidencia histórica que permita señalar a una persona como su fundador individual. Las personas sordas que se comunicaron entre sí, formaron comunidades, transmitieron la lengua y defendieron su reconocimiento son protagonistas de ese proceso. Investigadores, docentes, asociaciones y organizaciones han contribuido a registrar, enseñar y difundir aspectos de la lengua, pero documentar una lengua no equivale a crearla. Esta distinción evita simplificar la historia y reconoce que la lengua pertenece a sus usuarios y comunidades.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-10",
+      "section": "Aprende LSEC",
+      "title": "Primeras iniciativas educativas en Ecuador",
+      "text": "El Atlas Sordo de Ecuador registra actividades docentes con niños sordos en Quito desde 1940, impulsadas por Enriqueta Santillán. En 1952 se fundó el Instituto Mariana de Jesús, que atendía a niños con discapacidad visual y auditiva. En 1962 se organizó en Quito el Instituto Nacional de Audición y Lenguaje (INAL), a partir de aulas vinculadas al Colegio Espejo. La historia educativa tuvo distintos enfoques y no debe confundirse con el nacimiento de la LSEC.\n\nLas primeras iniciativas educativas documentadas ayudan a comprender el contexto en que se desarrollaron espacios de enseñanza para niños sordos en Ecuador, pero no deben confundirse con una fecha exacta de nacimiento de la LSEC. Los modelos educativos han cambiado con el tiempo y han incluido distintas concepciones sobre la sordera, la comunicación y la escolarización. Al estudiar esta historia, es importante preguntar quiénes tomaban las decisiones, qué métodos se utilizaban y qué lugar tenían las propias personas sordas. Las fechas y nombres incluidos en este módulo se presentan como hitos recogidos por fuentes históricas; conviene consultar esas fuentes para conocer sus matices y limitaciones.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-11",
+      "section": "Aprende LSEC",
+      "title": "Comunidad sorda y organización",
+      "text": "La historia de la lengua está unida a la organización de las personas sordas. FENASEC relata antecedentes de un club de personas sordas en Quito en 1958; otras cronologías académicas registran agrupaciones desde mediados de los años sesenta. En 1978 se consolidó la Sociedad de Sordos Adultos Fray Luis Ponce de León, antecedente de la actual Asociación de Personas Sordas de Pichincha.\n\nLas asociaciones de personas sordas han ofrecido espacios para reunirse, compartir experiencias, organizar actividades y reclamar derechos. Su importancia no se limita a la representación institucional: también ayudan a fortalecer redes comunitarias, promover la lengua y transmitir conocimientos entre generaciones. La organización colectiva ha permitido impulsar iniciativas culturales, educativas y de accesibilidad. Al estudiar sus antecedentes, es útil distinguir entre clubes, asociaciones locales y federaciones nacionales, ya que cumplen funciones diferentes y pueden tener fechas de fundación distintas. La historia de estas organizaciones debe contarse reconociendo el liderazgo y la participación de las personas sordas.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-12",
+      "section": "Aprende LSEC",
+      "title": "Gabriel Román y FENASEC",
+      "text": "Gabriel Román fue una figura destacada de la organización del movimiento asociativo sordo y de FENASEC. La propia federación registra a Román entre los dirigentes que impulsaron la organización nacional. El diccionario ecuatoriano lleva su nombre como homenaje; eso no significa que él haya creado individualmente la LSEC.\n\nGabriel Román es recordado por su participación en procesos de organización del movimiento asociativo sordo ecuatoriano y por su vínculo con iniciativas de representación nacional. El uso de su nombre en un recurso lexicográfico constituye un reconocimiento a esa trayectoria y al trabajo de quienes han impulsado la documentación y difusión de la LSEC. Sin embargo, una figura importante no debe confundirse con el origen individual de una lengua. La LSEC es resultado de una historia comunitaria más amplia. Para conocer el papel de las organizaciones y sus dirigentes, es preferible acudir a las reseñas institucionales y a testimonios de la comunidad sorda.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-13",
+      "section": "Aprende LSEC",
+      "title": "Proyecto Mano a Mano y primeras publicaciones",
+      "text": "El proyecto Mano a Mano, iniciado por la Asociación Ponce de León en Quito a comienzos de los años ochenta, buscó registrar señas utilizadas localmente. En 1988 se publicó Lenguaje de Señas: Guía Básica sobre una Comunicación Especial, Tomo I, con fotografías y dibujos acompañados de glosas en español, incluyendo vocabulario de Quito y Guayaquil.\n\nEl proyecto Mano a Mano es relevante porque muestra uno de los esfuerzos tempranos por registrar vocabulario utilizado por personas sordas en Ecuador. Las recopilaciones fotográficas y gráficas permitían asociar una forma manual con una palabra o glosa en español, haciendo posible conservar y compartir parte de ese conocimiento. Las publicaciones de este tipo fueron instrumentos de documentación y enseñanza, aunque una imagen fija no siempre registra todos los componentes de una seña, como el movimiento o la expresión facial. Por ello, los materiales históricos deben apreciarse por su valor documental y complementarse con videos y consulta a usuarios competentes de LSEC.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-14",
+      "section": "Aprende LSEC",
+      "title": "Diccionario oficial y recursos audiovisuales",
+      "text": "En 2012 se publicó el Diccionario Oficial de Lengua de Señas Ecuatoriana, en dos tomos y con 4.363 entradas según el Atlas Sordo. La obra incluyó material complementario y un CD interactivo. CONADIS, con apoyo de FENASEC y la Universidad Tecnológica Indoamérica, impulsó después el diccionario web Gabriel Román, que informa alrededor de 5.000 palabras con gráficos y videos explicativos.\n\nLos diccionarios y materiales audiovisuales son herramientas de consulta, no sustitutos de la interacción con la comunidad lingüística. Las obras impresas permiten revisar entradas y comparar representaciones; los recursos digitales añaden videos que ayudan a observar movimiento, orientación y expresión. Al consultar un recurso, revisa quién lo produjo, cuándo se publicó, qué región o variante documenta y si ofrece contexto de uso. Una entrada aislada puede no explicar todos los matices de una palabra. Los diccionarios ecuatorianos son especialmente importantes para evitar confundir LSEC con otras lenguas de señas.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-15",
+      "section": "Aprende LSEC",
+      "title": "¿Qué son las glosas y cómo se escribe sobre LSEC?",
+      "text": "En materiales educativos se usa a menudo una palabra en español en MAYÚSCULAS como glosa para identificar aproximadamente una seña. La glosa no es una transcripción completa ni equivale a escribir la seña. Al redactar sobre LSEC, escribe “Lengua de Señas Ecuatoriana (LSEC)” en la primera mención y usa después la sigla. Conserva tildes y ortografía del español en las explicaciones.\n\nUna glosa es una etiqueta escrita, generalmente tomada del español y a menudo presentada en mayúsculas, que sirve para referirse de manera práctica a una seña o concepto durante el análisis y la enseñanza. No representa exactamente la forma visual ni reproduce toda la gramática de la LSEC. Por ejemplo, una glosa puede ayudar a identificar el tema de una secuencia, pero no indica por sí sola la configuración, el movimiento, el espacio ni los rasgos faciales. En textos escolares, conviene explicar cuándo se está usando una glosa y no presentar las mayúsculas como si fueran una escritura oficial de la lengua de señas.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-16",
+      "section": "Aprende LSEC",
+      "title": "Ortografía del español y LSEC",
+      "text": "La LSEC es una lengua visual-gestual y no tiene una ortografía alfabética equivalente a la del español. Las personas sordas pueden leer y escribir español como segunda lengua o lengua adicional, con trayectorias individuales diversas. El alfabeto manual puede representar letras en nombres propios, siglas o términos específicos, pero no se debe deletrear automáticamente cada palabra.\n\nLa ortografía es el conjunto de convenciones para escribir una lengua. La LSEC se expresa principalmente en una modalidad visual-gestual y no cuenta con una ortografía alfabética estándar equivalente a la escritura del español. Esto no significa que las personas sordas no escriban: muchas leen y escriben español, con experiencias y niveles diversos, y pueden utilizarlo como lengua adicional. En esta plataforma, las explicaciones y los textos de apoyo siguen la ortografía del español: tildes, signos de puntuación, mayúsculas y nombres propios. El alfabeto manual sirve para representar letras en determinados contextos, pero no debe confundirse con una escritura completa de la LSEC.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-17",
+      "section": "Aprende LSEC",
+      "title": "Gramática: orden y estructura",
+      "text": "Las lenguas de señas tienen gramática propia. No son español representado con las manos. El orden de los elementos, el uso del espacio, la referencia a personas y lugares, el movimiento y las expresiones no manuales contribuyen a construir significado. Para aprender estructuras concretas de LSEC se recomienda trabajar con docentes competentes y materiales producidos por la comunidad sorda.\n\nLa gramática organiza cómo se combinan los elementos para construir significados. En las lenguas de señas, esa organización utiliza recursos visuales y espaciales, y no reproduce necesariamente el orden de las palabras del español. El espacio puede servir para establecer referentes, ubicar personas o lugares y relacionar acciones; el movimiento y los componentes no manuales también pueden aportar información gramatical. Por ello, traducir literalmente una oración española palabra por palabra no garantiza una expresión natural en LSEC. Para estudiar estructuras concretas, utiliza ejemplos producidos por personas competentes en LSEC y explica siempre el contexto de cada ejemplo.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-18",
+      "section": "Aprende LSEC",
+      "title": "Parámetros de formación de las señas",
+      "text": "Para observar una seña, presta atención a la configuración de la mano, orientación de la palma y los dedos, lugar de articulación, movimiento y componentes no manuales. Un cambio pequeño puede modificar el significado. No basta con copiar una fotografía estática: los videos permiten observar trayectorias y ritmo.\n\nLos parámetros articulatorios son una guía para observar con atención, no una fórmula mecánica que permita inventar señas. La configuración, orientación, ubicación y movimiento interactúan y pueden distinguir una seña de otra. Los rasgos no manuales también pueden ser esenciales. Al estudiar un video, míralo primero completo para comprender el contexto; después observa cada componente y vuelve a reproducirlo si es necesario. Evita asumir que dos señas son iguales porque las manos parecen adoptar una forma parecida: la trayectoria, el lugar de articulación o la expresión pueden cambiar el significado. Contrasta siempre con una fuente ecuatoriana fiable.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-19",
+      "section": "Aprende LSEC",
+      "title": "Expresión facial, mirada y espacio",
+      "text": "La expresión facial, la mirada, la posición del cuerpo y el uso del espacio pueden cumplir funciones lingüísticas y gramaticales. No son gestos decorativos. Mantén el rostro y las manos visibles y evita exagerar expresiones sin conocer su función en la lengua.\n\nEl espacio visual puede funcionar como parte de la organización del discurso. Quien se comunica puede establecer lugares de referencia y volver a ellos para mantener claro de quién o de qué está hablando. La mirada puede dirigir la atención y los movimientos del rostro pueden acompañar estructuras como preguntas o énfasis. Estos recursos no son adornos ni expresiones teatrales; forman parte de la lengua. Al aprender, observa ejemplos completos en contexto y evita exagerar movimientos faciales por imitación. La mejor referencia es el uso natural de personas sordas y docentes con experiencia en LSEC.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-20",
+      "section": "Aprende LSEC",
+      "title": "Variación regional y diversidad",
+      "text": "Como otras lenguas, la LSEC presenta variaciones entre regiones y grupos. El Atlas Sordo describe diferencias entre zonas costeras y de montaña. Una variante no debe calificarse automáticamente como incorrecta. Consulta el contexto, la región y las preferencias de quienes usan la lengua.\n\nLa variación lingüística es normal en cualquier lengua. Puede relacionarse con la región, la edad, las experiencias educativas, las redes sociales y las preferencias individuales. Por eso, no todas las personas sordas de Ecuador necesariamente utilizan exactamente las mismas señas. Encontrar dos formas distintas no significa automáticamente que una sea incorrecta: puede tratarse de variantes legítimas o de diferencias de contexto. Al registrar vocabulario, anota la fuente y, cuando sea posible, la región o comunidad de referencia. En el aula, fomenta la curiosidad y evita corregir a una persona sin conocer la variante que utiliza.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-21",
+      "section": "Aprende LSEC",
+      "title": "Alfabeto manual y dactilología",
+      "text": "La dactilología representa letras mediante configuraciones manuales. Es útil para nombres propios, siglas y palabras que no se conocen o que requieren precisión. No reemplaza el vocabulario ni la gramática de la LSEC. Practica lentamente, con buena visibilidad y siguiendo una fuente ecuatoriana validada.\n\nLa dactilología suele emplearse cuando es necesario precisar la forma escrita de un nombre, una sigla o un término. Para que resulte comprensible, la mano debe permanecer visible y las configuraciones deben producirse con claridad, sin acelerar innecesariamente. Es importante aprender el repertorio manual que se utiliza en Ecuador, porque los alfabetos manuales pueden presentar diferencias entre lenguas y países. La práctica debe acompañarse de vocabulario real: deletrear el nombre de una persona no sustituye aprender cómo se presenta, pregunta o conversa en LSEC.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-22",
+      "section": "Aprende LSEC",
+      "title": "Números, fechas y cantidades",
+      "text": "Los números y las referencias temporales se expresan mediante recursos visuales convencionales de la LSEC. La forma exacta puede depender del contexto y la variante. No deduzcas una seña a partir de la forma escrita del número: consulta el diccionario audiovisual o a un instructor de LSEC.\n\nLos números, las fechas y las cantidades se comunican mediante convenciones lingüísticas y recursos visuales que deben aprenderse en contexto. No siempre basta con reproducir manualmente los dígitos escritos: puede haber diferencias según se trate de edad, hora, fecha, dinero, cantidad u orden. Para enseñar estos contenidos, presenta situaciones concretas y utiliza ejemplos de fuentes ecuatorianas. Comprueba que el material explique el contexto y no solo muestre una forma aislada. Si una fecha o cantidad es importante, confirma que ambas personas la hayan entendido correctamente.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-23",
+      "section": "Aprende LSEC",
+      "title": "Cómo aprender vocabulario de forma responsable",
+      "text": "Aprende la palabra, observa el video completo, identifica configuración, orientación, ubicación y movimiento, repite con retroalimentación y revisa el contexto. Evita memorizar una imagen aislada como si fuera una seña completa. Contrasta variantes y registra la fuente y fecha de consulta.\n\nAprender vocabulario requiere más que memorizar una imagen. Comienza por identificar la palabra y el contexto en que se utiliza; observa el video completo y presta atención a la configuración, orientación, ubicación, movimiento y expresión facial. Practica sin forzar posturas y compara tu comprensión con el modelo. Cuando sea posible, solicita retroalimentación de un docente o usuario competente de LSEC. Registra la fuente y evita combinar señas de distintos países. Una palabra puede tener variantes o sentidos diferentes, por lo que aprenderla dentro de una frase o situación ayuda a comprender su uso real.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-24",
+      "section": "Aprende LSEC",
+      "title": "Materiales didácticos y primeros instrumentos",
+      "text": "Entre los primeros instrumentos documentados para registrar y enseñar vocabulario en Ecuador se encuentran las recopilaciones fotográficas y gráficas del proyecto Mano a Mano y la guía publicada en 1988. Más adelante se publicaron diccionarios impresos, guías, CD interactivos y plataformas web con video. No se ha encontrado evidencia suficiente para afirmar que existió un único “primer instrumento” universal.\n\nLos instrumentos didácticos reflejan cómo cambia la tecnología y cómo las comunidades buscan conservar y compartir su lengua. Las fotografías, dibujos y glosas de las primeras guías permitieron registrar vocabulario; los diccionarios impresos facilitaron la consulta; los discos interactivos y plataformas digitales incorporaron recursos multimedia; y los videos actuales permiten observar movimiento y expresión. No se debe afirmar que un único objeto fue el primer instrumento de toda la historia sin una fuente que lo demuestre. Es más preciso hablar de materiales documentados y explicar qué aportó cada formato a la enseñanza y difusión.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-25",
+      "section": "Aprende LSEC",
+      "title": "Derechos, accesibilidad e inclusión",
+      "text": "La Constitución ecuatoriana reconoce el acceso a mecanismos, medios y formas alternativas de comunicación, incluida la lengua de señas. La accesibilidad requiere más que buena voluntad: intérpretes cualificados cuando corresponda, información visual, participación de personas sordas y respeto por sus decisiones lingüísticas.\n\nLa accesibilidad comunicativa es una condición para ejercer derechos y participar en igualdad. Puede requerir intérpretes cualificados, materiales visuales, subtítulos, información disponible en LSEC, ajustes en el entorno y participación directa de personas sordas en las decisiones. No basta con ofrecer ayuda de manera improvisada ni con asumir que una persona oyente puede interpretar por otra. En contextos educativos, la institución debe identificar las necesidades concretas y planificar apoyos adecuados. Aprender vocabulario es una contribución valiosa, pero forma parte de un compromiso más amplio con la eliminación de barreras.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-26",
+      "section": "Aprende LSEC",
+      "title": "Cómo comunicarse con respeto",
+      "text": "Antes de iniciar, busca la atención de la persona de manera respetuosa. Colócate de frente, mantén iluminación adecuada, no tapes tus manos ni rostro, respeta turnos y confirma cómo prefiere comunicarse. No supongas que todas las personas sordas leen labios o utilizan audífonos.\n\nLa atención puede solicitarse de manera respetuosa y acordada con la persona; lo importante es no sorprenderla ni interrumpir bruscamente. Durante la conversación, mantén una distancia y posición que permitan ver el rostro y las manos, procura una iluminación suficiente y evita hablar mientras miras hacia otro lado. Respeta los turnos y no completes las ideas de la otra persona. Si no entiendes, pide que repita o aclare de la forma que resulte adecuada. No presupongas que todas las personas sordas leen labios, utilizan dispositivos auditivos o prefieren comunicarse de la misma manera.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-27",
+      "section": "Aprende LSEC",
+      "title": "La LSEC en la escuela",
+      "text": "La escuela puede crear oportunidades reales: incorporar docentes o facilitadores competentes, consultar a la comunidad sorda, utilizar materiales ecuatorianos, garantizar visibilidad en el aula y permitir que estudiantes sordos participen en igualdad. Los compañeros oyentes pueden aprender vocabulario, pero no sustituyen intérpretes ni docentes especializados.\n\nUna escuela inclusiva no se limita a enseñar algunas señas en una actividad aislada. Requiere crear oportunidades sostenidas de aprendizaje, consultar a personas sordas, utilizar materiales adecuados, preparar a docentes y garantizar que la comunicación sea accesible en clases y eventos. Los estudiantes oyentes pueden aprender vocabulario y actitudes de respeto, mientras que los estudiantes sordos deben contar con los apoyos lingüísticos y educativos que correspondan. La LSEC puede incorporarse en proyectos, señalética, presentaciones y actividades culturales, siempre evitando que la inclusión se convierta en una exhibición sin participación real de la comunidad sorda.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-28",
+      "section": "Aprende LSEC",
+      "title": "Cultura e identidad sorda",
+      "text": "La comunidad sorda no es homogénea. Sus integrantes tienen experiencias, identidades, preferencias y trayectorias distintas. La lengua, las asociaciones, las expresiones artísticas, el deporte y los encuentros comunitarios son espacios importantes de pertenencia y participación.\n\nLa identidad sorda puede relacionarse con la lengua, la comunidad, la historia compartida y distintas experiencias personales. No todas las personas sordas se identifican de la misma manera ni tienen las mismas preferencias, por lo que es importante escuchar cómo cada persona habla de sí misma. Las asociaciones, actividades culturales, expresiones artísticas, deportes y espacios de encuentro pueden fortalecer la pertenencia y la participación. Aprender sobre cultura sorda implica reconocer capacidades, aportes y derechos, y dejar atrás ideas que reducen a las personas a una condición médica o a una supuesta limitación.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-29",
+      "section": "Aprende LSEC",
+      "title": "Mitos frecuentes",
+      "text": "Mito: todas las lenguas de señas son iguales. Realidad: existen distintas lenguas y variantes. Mito: la lengua de señas es mímica. Realidad: es una lengua natural con estructura. Mito: el alfabeto manual permite traducir cualquier oración. Realidad: solo representa letras y no sustituye la gramática.\n\nLos mitos pueden crear barreras y reproducir ideas equivocadas. No todas las lenguas de señas son iguales: cada una tiene una historia y convenciones propias. La LSEC no es mímica improvisada, sino una lengua natural. El alfabeto manual no traduce oraciones completas ni reemplaza la gramática. Tampoco todas las personas sordas utilizan los mismos recursos de comunicación. Cuando encuentres una afirmación sobre LSEC, comprueba quién la publica y si cuenta con el respaldo de personas sordas, organizaciones o especialistas ecuatorianos. La información responsable evita generalizaciones y reconoce la diversidad.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "theory-30",
+      "section": "Aprende LSEC",
+      "title": "Fuentes y límites de la información histórica",
+      "text": "Las fechas históricas pueden variar entre cronologías y publicaciones. Esta plataforma identifica las fuentes utilizadas y evita atribuir la lengua a una sola persona. Para ampliar, consulta FENASEC, CONADIS, el Atlas Sordo de Ecuador y estudios académicos sobre enseñanza de LSEC.\n\nLa historia lingüística y educativa puede incluir fechas aproximadas, testimonios y documentos que no siempre coinciden. Por eso, una plataforma educativa debe diferenciar entre hechos documentados, interpretaciones y asuntos que todavía requieren investigación. Las fuentes institucionales ofrecen información importante, pero también es valioso contrastarlas con estudios académicos y voces de la comunidad sorda. Si se utiliza un dato en una exposición o trabajo escolar, anota la fuente y evita presentarlo como definitivo cuando existan versiones distintas. Investigar con cuidado también es una forma de respeto hacia la historia de la LSEC.",
+      "kind": "platform",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "Módulo educativo de la plataforma LSEC San Agustín; consultar además el diccionario CONADIS para señas concretas."
+    },
+    {
+      "id": "reflexion-01-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 01",
+      "text": "¿Por qué decimos que la LSEC no es «español con las manos»? Explica con tus palabras qué significa tener recursos lingüísticos propios.",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-01-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 01",
+      "text": "¿Qué diferencia hay entre recibir información por la vista y recibirla por el oído? ¿Cómo cambia eso la forma de comunicarse?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-01-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 01",
+      "text": "¿Qué pasaría en una conversación si solo usáramos las manos y olvidáramos el rostro y el cuerpo?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-02-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 02",
+      "text": "Si viajas a otro país y ves una seña distinta, ¿por qué no deberías asumir que significa lo mismo que en Ecuador?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-02-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 02",
+      "text": "¿Qué ejemplos de lenguas orales te ayudan a entender que cada comunidad desarrolla su propia lengua?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-02-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 02",
+      "text": "¿Qué problemas podría causar creer que existe una sola lengua de señas para todo el mundo?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-03-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 03",
+      "text": "¿En qué situaciones de tu día sería indispensable poder comunicarse en LSEC o contar con apoyos accesibles?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-03-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 03",
+      "text": "¿Cómo reduce una barrera comunicativa el aprender LSEC? Piensa en un ejemplo dentro de tu colegio.",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-03-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 03",
+      "text": "¿Qué diferencia hay entre participar en una actividad y solo estar presente? Relaciónalo con la lectura.",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-04-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 04",
+      "text": "Elige una seña que conozcas y describe su configuración, orientación, lugar de articulación y movimiento.",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-04-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 04",
+      "text": "¿Por qué crees que un cambio mínimo en uno de los elementos puede modificar el significado de una seña?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-04-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 04",
+      "text": "¿Qué componentes no manuales observarías al ver a alguien señar y qué información podrían aportar?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-05-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 05",
+      "text": "¿Por qué la lectura afirma que el rostro y el cuerpo «no son adornos»? ¿Qué argumentos da?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-05-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 05",
+      "text": "Piensa en tu propia manera de hablar: ¿cuándo cambia el sentido de una frase según el gesto o la mirada?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-05-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 05",
+      "text": "¿Qué riesgo hay en exagerar expresiones sin conocer la función que cumplen en la lengua?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-06-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 06",
+      "text": "¿Cuál de las recomendaciones de la lectura te parece más fácil de olvidar y por qué es importante recordarla?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-06-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 06",
+      "text": "¿Cómo cambiaría una conversación si alguien se tapa el rostro o las manos mientras se comunica?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-06-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 06",
+      "text": "¿Por qué es mejor preguntar cómo prefiere comunicarse una persona que suponerlo?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-07-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 07",
+      "text": "¿Qué papel crees que tuvo la organización de las personas sordas en el reconocimiento de la LSEC?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-07-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 07",
+      "text": "¿Por qué una lengua no puede imponerse por decreto ni por la decisión aislada de una institución?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-07-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 07",
+      "text": "¿Qué preguntas harías a una asociación de personas sordas para conocer mejor la historia de su comunidad?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-08-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 08",
+      "text": "¿En qué situaciones sería útil deletrear con el alfabeto manual y en cuáles no?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-08-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 08",
+      "text": "¿Por qué deletrear letra por letra no es lo mismo que comunicarse en LSEC?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-08-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 08",
+      "text": "Explica a un compañero qué es el alfabeto manual sin decir que sirve para «traducir» todo.",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-09-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 09",
+      "text": "¿Por qué resulta engañoso atribuir una lengua natural a una sola persona creadora?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-09-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 09",
+      "text": "¿Qué diferencia hay entre quienes documentaron o defendieron la lengua y quienes «la crearon»?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-09-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 09",
+      "text": "¿Qué costumbres o tradiciones de tu entorno surgieron sin que exista una persona fundadora?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-10-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 10",
+      "text": "¿Por qué la historia educativa no debe confundirse con el nacimiento de la LSEC?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-10-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 10",
+      "text": "¿Qué pudo cambiar en la vida de un niño sordo de Quito cuando se crearon espacios de enseñanza para él?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-10-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 10",
+      "text": "¿Qué ideas sobre la sordera podrían haber influido en la forma de enseñar en cada época?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-11-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 11",
+      "text": "¿Qué beneficios puede tener para una persona sorda pertenecer a un club o a una asociación?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-11-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 11",
+      "text": "¿Por qué la lectura menciona que distintas cronologías registran fechas diferentes para las primeras agrupaciones?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-11-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 11",
+      "text": "¿De qué maneras una asociación puede transmitir conocimientos de una generación a otra?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-12-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 12",
+      "text": "¿Qué significa que un diccionario lleve el nombre de una persona como homenaje y no como autoría de la lengua?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-12-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 12",
+      "text": "¿Por qué es importante reconocer a dirigentes y organizaciones sin atribuirles la creación de la lengua?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-12-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 12",
+      "text": "¿Qué papel puede cumplir una federación nacional en la defensa de los derechos de su comunidad?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-13-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 13",
+      "text": "¿Por qué crees que registrar señas con fotografías y dibujos fue un paso importante?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-13-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 13",
+      "text": "¿Qué limitaciones tiene una foto o un dibujo para conservar una seña que incluye movimiento?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-13-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 13",
+      "text": "La guía de 1988 incluyó vocabulario de Quito y Guayaquil. ¿Qué nos dice eso sobre la variación de la lengua?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-14-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 14",
+      "text": "¿Qué ventajas tienen los videos frente a un diccionario impreso para aprender una seña?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-14-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 14",
+      "text": "¿Por qué un diccionario, aunque sea muy completo, no sustituye la interacción con personas usuarias de la LSEC?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-14-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 14",
+      "text": "¿Por qué es valioso que instituciones distintas colaboren en un recurso como el diccionario web?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-15-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 15",
+      "text": "¿Por qué una glosa en mayúsculas no es lo mismo que una seña escrita?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-15-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 15",
+      "text": "Escribe una frase en español y una posible glosa: ¿qué información se pierde en el camino?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-15-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 15",
+      "text": "¿Por qué importa la forma de nombrar a la lengua en un texto, por ejemplo en la primera mención?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-16-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 16",
+      "text": "¿Por qué no tener una escritura alfabética no significa que la LSEC sea «menos lengua»?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-16-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 16",
+      "text": "¿Qué desafíos puede enfrentar una persona sorda al aprender a leer y escribir español como segunda lengua?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-16-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 16",
+      "text": "¿Qué lugar ocupa el alfabeto manual cuando un texto incluye nombres propios o siglas?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-17-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 17",
+      "text": "¿Qué recursos, además de las palabras, usa la LSEC para construir significado?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-17-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 17",
+      "text": "¿Por qué traducir palabra por palabra del español a señas puede producir mensajes confusos?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-17-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 17",
+      "text": "¿Cómo imaginas que se puede indicar «quién hizo qué» utilizando el espacio?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-18-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 18",
+      "text": "Observa una seña en video: ¿qué parámetro te costó más identificar y por qué?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-18-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 18",
+      "text": "¿Por qué los parámetros son una guía para observar y no una fórmula para inventar señas?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-18-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 18",
+      "text": "¿Qué ventajas tiene ver primero el video completo antes de fijarte en los detalles?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-19-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 19",
+      "text": "¿Cómo puede la mirada indicar a quién o a qué se refiere la persona que señala?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-19-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 19",
+      "text": "¿Qué ocurre en una conversación visual si una persona mira su teléfono mientras la otra se comunica?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-19-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 19",
+      "text": "¿Por qué es mejor observar ejemplos completos en contexto que copiar gestos faciales aislados?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-20-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 20",
+      "text": "¿Por qué una variante no debe calificarse automáticamente como incorrecta?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-20-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 20",
+      "text": "Además de la región, ¿qué factores podrían explicar que dos personas usen señas diferentes?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-20-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 20",
+      "text": "¿Cómo podrías averiguar qué variante se usa en tu ciudad sin imponer la que tú conoces?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-21-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 21",
+      "text": "¿Por qué practicar lentamente y con buena visibilidad ayuda a que te comprendan?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-21-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 21",
+      "text": "¿Qué nombres o siglas de tu colegio podrías deletrear? ¿Qué dificultades podrían aparecer?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-21-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 21",
+      "text": "¿Por qué conviene seguir un alfabeto manual de una fuente ecuatoriana y no el de otro país?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-22-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 22",
+      "text": "¿Por qué no se debe deducir una seña numérica a partir de la forma escrita del número?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-22-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 22",
+      "text": "Piensa en edad, hora, dinero y orden: ¿por qué podrían expresarse de maneras distintas?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-22-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 22",
+      "text": "¿Qué fuentes consultarías para asegurarte de aprender bien los números en LSEC?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-23-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 23",
+      "text": "Describe tu propio plan para aprender una seña nueva siguiendo los pasos de la lectura.",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-23-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 23",
+      "text": "¿Por qué es importante registrar la fuente de lo que aprendes?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-23-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 23",
+      "text": "¿Qué riesgos tiene memorizar una imagen aislada como si fuera la seña completa?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-24-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 24",
+      "text": "¿Qué cambió desde las fotografías de Mano a Mano hasta las plataformas web con video?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-24-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 24",
+      "text": "¿Por qué la lectura evita afirmar que existió un único «primer instrumento»?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-24-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 24",
+      "text": "¿Qué material didáctico te gustaría crear para tu curso y cómo lo harías accesible?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-25-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 25",
+      "text": "¿Por qué la accesibilidad requiere algo más que buena voluntad?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-25-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 25",
+      "text": "¿Qué relación hay entre la lengua de señas y el derecho a la información y a la educación?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-25-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 25",
+      "text": "Piensa en un evento de tu colegio: ¿qué apoyos concretos lo harían accesible?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-26-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 26",
+      "text": "Describe los primeros pasos que darías para iniciar una conversación respetuosa con una persona sorda.",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-26-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 26",
+      "text": "¿Por qué no debemos suponer que todas las personas sordas leen los labios o usan audífonos?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-26-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 26",
+      "text": "Si no comprendes lo que alguien te comunica, ¿cómo lo harías saber para evitar incomodidad?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-27-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 27",
+      "text": "¿Qué diferencia hay entre enseñar unas cuantas señas y construir una escuela realmente inclusiva?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-27-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 27",
+      "text": "¿Por qué los compañeros oyentes que aprenden vocabulario no sustituyen a intérpretes ni a docentes especializados?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-27-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 27",
+      "text": "¿Qué cambios en tu aula garantizarían mejor visibilidad y participación para todos?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-28-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 28",
+      "text": "¿Por qué decir «la comunidad sorda» no significa que todas las personas sean iguales?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-28-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 28",
+      "text": "¿Qué espacios, como el arte, el deporte o las asociaciones, pueden fortalecer el sentido de pertenencia?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-28-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 28",
+      "text": "¿Cómo puedes informarte sobre una cultura sin hablar en nombre de quienes la viven?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-29-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 29",
+      "text": "Elige un mito de la lectura y explica con tus palabras por qué no es cierto.",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-29-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 29",
+      "text": "¿Qué consecuencias puede tener creer que la lengua de señas es solo mímica?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-29-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 29",
+      "text": "¿Cómo puedes comprobar si una afirmación sobre la LSEC es un mito o un dato confiable?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-30-1",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 30",
+      "text": "¿Por qué dos fuentes serias pueden dar fechas distintas para un mismo hecho?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-30-2",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 30",
+      "text": "¿Qué diferencia hay entre un hecho documentado y una interpretación?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "reflexion-30-3",
+      "section": "Actividades y reflexión",
+      "title": "Pregunta de reflexión del módulo 30",
+      "text": "¿Qué fuentes consultarías para ampliar un dato histórico y cómo las compararías?",
+      "kind": "activity",
+      "source": "Banco de preguntas de reflexión incluido en js/datos.js"
+    },
+    {
+      "id": "quiz-001",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: ¿La LSEC es una lengua universal compartida por todos los países?\nTipo: Opción múltiple\nOpciones: Sí, es igual en todo el mundo | No, las lenguas de señas varían entre comunidades y países | Solo cambia el alfabeto\nRespuesta correcta: No, las lenguas de señas varían entre comunidades y países\nExplicación: Las lenguas de señas tienen características propias y varían entre países y comunidades.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-002",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: ¿Qué elementos pueden formar parte de una seña?\nTipo: Opción múltiple\nOpciones: Solo la forma de la mano | Manos, movimiento, ubicación, orientación y componentes no manuales | Únicamente la expresión facial\nRespuesta correcta: Manos, movimiento, ubicación, orientación y componentes no manuales\nExplicación: La articulación puede incluir configuración manual, movimiento, ubicación, orientación y componentes no manuales.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-003",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: ¿Para qué sirve principalmente el alfabeto dactilológico?\nTipo: Opción múltiple\nOpciones: Para deletrear letras, por ejemplo nombres propios | Para reemplazar todas las señas | Para traducir automáticamente cualquier frase\nRespuesta correcta: Para deletrear letras, por ejemplo nombres propios\nExplicación: El alfabeto manual representa letras; no sustituye el vocabulario ni la gramática de la lengua.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-004",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: La lengua de señas tiene gramática y estructura lingüística propias.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: Las lenguas de señas son lenguas naturales con reglas y estructuras propias; no son simples gestos.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-005",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: La expresión facial y corporal puede aportar información lingüística en una lengua de señas.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: Los componentes no manuales, como expresiones faciales y movimientos corporales, pueden cumplir funciones lingüísticas.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-006",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: ¿Qué es una comunidad lingüística?\nTipo: Opción múltiple\nOpciones: Un grupo que comparte una lengua y prácticas de comunicación | Un grupo que utiliza exactamente los mismos gestos en todo momento | Una lista de palabras sin usuarios\nRespuesta correcta: Un grupo que comparte una lengua y prácticas de comunicación\nExplicación: Una comunidad lingüística reúne personas que usan y desarrollan una lengua en contextos sociales.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-007",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: Todas las personas sordas tienen las mismas preferencias de comunicación.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Falso\nExplicación: Las preferencias varían. Lo respetuoso es preguntar a cada persona cómo prefiere comunicarse.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-008",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: ¿Qué conviene hacer si no comprendes una seña durante una conversación?\nTipo: Opción múltiple\nOpciones: Fingir que entendiste | Interrumpir y cambiar de tema | Pedir respetuosamente que la repitan o expliquen de otra manera\nRespuesta correcta: Pedir respetuosamente que la repitan o expliquen de otra manera\nExplicación: Expresar que no comprendiste y pedir una aclaración favorece una comunicación honesta y respetuosa.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-009",
+      "section": "Banco de evaluación",
+      "title": "Historia y comunidad",
+      "text": "Pregunta: La LSEC debe entenderse como una lengua desarrollada y utilizada por una comunidad, no como la creación individual de una sola persona.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: Las lenguas se desarrollan en comunidades a lo largo del tiempo. Es importante no atribuir su creación a una sola persona sin evidencia.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-010",
+      "section": "Banco de evaluación",
+      "title": "Historia y comunidad",
+      "text": "Pregunta: ¿Qué organización representa al movimiento asociativo de personas sordas en Ecuador?\nTipo: Opción múltiple\nOpciones: FENASEC | Una academia de idiomas extranjera | Una editorial escolar\nRespuesta correcta: FENASEC\nExplicación: FENASEC es la Federación Nacional de Personas Sordas del Ecuador y una fuente relevante para conocer la organización comunitaria.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-011",
+      "section": "Banco de evaluación",
+      "title": "Historia y comunidad",
+      "text": "Pregunta: Al investigar la historia de la LSEC, es importante comparar fuentes y reconocer cuando existen fechas o relatos diferentes.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: La investigación responsable contrasta documentos, testimonios y estudios, sin presentar como definitivo lo que aún requiere verificación.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-012",
+      "section": "Banco de evaluación",
+      "title": "Historia y comunidad",
+      "text": "Pregunta: ¿Cuál es una buena práctica al presentar la biografía de una persona sorda referente?\nTipo: Opción múltiple\nOpciones: Compartir datos sin comprobarlos | Verificar fechas, aportes y fuentes, y respetar cómo desea ser presentada | Atribuirle todos los avances de la comunidad\nRespuesta correcta: Verificar fechas, aportes y fuentes, y respetar cómo desea ser presentada\nExplicación: Las biografías deben basarse en información comprobable y reconocer también los procesos colectivos.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-013",
+      "section": "Banco de evaluación",
+      "title": "Historia y comunidad",
+      "text": "Pregunta: Las asociaciones de personas sordas pueden cumplir un papel importante en la defensa de derechos y la vida comunitaria.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: Las organizaciones impulsan participación, representación, servicios, actividades culturales y defensa de derechos.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-014",
+      "section": "Banco de evaluación",
+      "title": "Historia y comunidad",
+      "text": "Pregunta: ¿Qué fuente conviene consultar para aprender vocabulario de LSEC?\nTipo: Opción múltiple\nOpciones: Un diccionario o recurso ecuatoriano elaborado con participación especializada | Cualquier lista de gestos de internet | Una traducción automática sin revisión\nRespuesta correcta: Un diccionario o recurso ecuatoriano elaborado con participación especializada\nExplicación: Es preferible utilizar recursos ecuatorianos confiables y contrastarlos con personas competentes en LSEC.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-015",
+      "section": "Banco de evaluación",
+      "title": "Comunicación respetuosa",
+      "text": "Pregunta: ¿Qué actitud ayuda a una comunicación respetuosa?\nTipo: Opción múltiple\nOpciones: Hablar mientras miras a otro lado | Tapar las manos del interlocutor | Mantener atención visual y respetar el ritmo de comunicación\nRespuesta correcta: Mantener atención visual y respetar el ritmo de comunicación\nExplicación: La atención visual y el respeto al ritmo de comunicación facilitan el intercambio.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-016",
+      "section": "Banco de evaluación",
+      "title": "Comunicación respetuosa",
+      "text": "Pregunta: Gritar siempre ayuda a que una persona sorda comprenda mejor.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Falso\nExplicación: Gritar no garantiza comprensión. Es mejor preguntar qué forma de comunicación prefiere la persona.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-017",
+      "section": "Banco de evaluación",
+      "title": "Comunicación respetuosa",
+      "text": "Pregunta: En una conversación grupal, ¿qué ayuda a que todos sigan el intercambio?\nTipo: Opción múltiple\nOpciones: Que varias personas hablen al mismo tiempo | Respetar turnos y procurar que la persona pueda ver a quienes participan | Hablar de espaldas\nRespuesta correcta: Respetar turnos y procurar que la persona pueda ver a quienes participan\nExplicación: Los turnos claros y la visibilidad de los participantes favorecen el acceso a la conversación.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-018",
+      "section": "Banco de evaluación",
+      "title": "Comunicación respetuosa",
+      "text": "Pregunta: Es adecuado preguntar con respeto qué forma de comunicación prefiere una persona.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: Preguntar evita suposiciones y permite respetar las preferencias individuales.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-019",
+      "section": "Banco de evaluación",
+      "title": "Comunicación respetuosa",
+      "text": "Pregunta: Si participa un intérprete de lengua de señas, ¿a quién debes dirigir tu mensaje?\nTipo: Opción múltiple\nOpciones: A la persona con quien estás conversando | Únicamente al intérprete | A otra persona del grupo\nRespuesta correcta: A la persona con quien estás conversando\nExplicación: El intérprete facilita la comunicación; dirige tu mensaje a la persona con quien conversas.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-020",
+      "section": "Banco de evaluación",
+      "title": "Comunicación respetuosa",
+      "text": "Pregunta: Todas las personas sordas leen los labios con la misma facilidad.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Falso\nExplicación: La lectura labial no es igual para todas las personas y no debe darse por supuesta.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-021",
+      "section": "Banco de evaluación",
+      "title": "Inclusión y derechos",
+      "text": "Pregunta: ¿Qué significa accesibilidad comunicacional?\nTipo: Opción múltiple\nOpciones: Que la información esté disponible en formatos que permitan comprenderla y utilizarla | Que todas las personas reciban solo información oral | Que no se realicen ajustes\nRespuesta correcta: Que la información esté disponible en formatos que permitan comprenderla y utilizarla\nExplicación: La accesibilidad comunicacional elimina barreras mediante formatos y apoyos adecuados.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-022",
+      "section": "Banco de evaluación",
+      "title": "Inclusión y derechos",
+      "text": "Pregunta: La inclusión consiste solamente en permitir que una persona esté presente en el aula.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Falso\nExplicación: La inclusión requiere participación real, eliminación de barreras y apoyos pertinentes.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-023",
+      "section": "Banco de evaluación",
+      "title": "Inclusión y derechos",
+      "text": "Pregunta: ¿Cuál es un ejemplo de apoyo visual en el aula?\nTipo: Opción múltiple\nOpciones: Dar instrucciones únicamente de forma oral | Utilizar agenda visual, esquemas o instrucciones escritas claras | Apagar la iluminación\nRespuesta correcta: Utilizar agenda visual, esquemas o instrucciones escritas claras\nExplicación: Los apoyos visuales complementan la información y pueden facilitar el acceso para distintos estudiantes.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-024",
+      "section": "Banco de evaluación",
+      "title": "Inclusión y derechos",
+      "text": "Pregunta: La igualdad de oportunidades puede requerir apoyos diferentes según las necesidades de cada persona.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: Ofrecer apoyos pertinentes permite que las personas participen en condiciones más equitativas.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-025",
+      "section": "Banco de evaluación",
+      "title": "Inclusión y derechos",
+      "text": "Pregunta: ¿Qué debería hacer un curso si detecta una barrera de comunicación?\nTipo: Opción múltiple\nOpciones: Ignorarla | Decidir por la persona sin consultarla | Escuchar a quienes están involucrados y proponer ajustes accesibles\nRespuesta correcta: Escuchar a quienes están involucrados y proponer ajustes accesibles\nExplicación: Las soluciones deben construirse consultando a las personas involucradas y considerando sus preferencias.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-026",
+      "section": "Banco de evaluación",
+      "title": "Inclusión y derechos",
+      "text": "Pregunta: Aprender algunas señas básicas convierte automáticamente a un estudiante en intérprete de LSEC.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Falso\nExplicación: Aprender vocabulario básico es valioso, pero no sustituye la formación y competencia profesional de interpretación.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-027",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: La LSEC es una lengua natural que se desarrolla y utiliza dentro de una comunidad lingüística.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: La LSEC es una lengua natural vinculada a sus usuarios y a la comunidad sorda ecuatoriana.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-028",
+      "section": "Banco de evaluación",
+      "title": "Fundamentos de LSEC",
+      "text": "Pregunta: La orientación de una seña indica hacia dónde se dirige la mano o la palma.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Verdadero\nExplicación: La orientación es uno de los componentes que ayudan a describir y distinguir las señas.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-029",
+      "section": "Banco de evaluación",
+      "title": "Aprendizaje de LSEC",
+      "text": "Pregunta: Una fotografía aislada siempre permite observar todos los componentes de una seña.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Falso\nExplicación: Una fotografía puede no mostrar el movimiento, el contexto ni todos los componentes no manuales.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "quiz-030",
+      "section": "Banco de evaluación",
+      "title": "Accesibilidad e inclusión",
+      "text": "Pregunta: Aprender vocabulario básico de LSEC sustituye la necesidad de intérpretes cualificados cuando se requieren.\nTipo: Verdadero o falso\nOpciones: Verdadero | Falso\nRespuesta correcta: Falso\nExplicación: El aprendizaje básico es valioso, pero no reemplaza los servicios de interpretación cualificada cuando son necesarios.",
+      "kind": "assessment",
+      "source": "Banco de actividades de la plataforma; usar como práctica, no como certificación."
+    },
+    {
+      "id": "video-01",
+      "section": "Videoteca",
+      "title": "Abecedario LSEC",
+      "text": "Tutorial de alfabeto manual ecuatoriano.\nVideo de YouTube: https://www.youtube.com/watch?v=K6tuWefifxc",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=K6tuWefifxc",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-02",
+      "section": "Videoteca",
+      "title": "Saludos",
+      "text": "Vocabulario de saludos y expresiones cotidianas.\nVideo de YouTube: https://www.youtube.com/watch?v=hMdReGv2Zbs",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=hMdReGv2Zbs",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-03",
+      "section": "Videoteca",
+      "title": "Familia",
+      "text": "Palabras relacionadas con la familia.\nVideo de YouTube: https://www.youtube.com/watch?v=qDUAJWmD-Rc",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=qDUAJWmD-Rc",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-04",
+      "section": "Videoteca",
+      "title": "Frases específicas",
+      "text": "Ejemplos de frases en LSEC.\nVideo de YouTube: https://www.youtube.com/watch?v=h_KJuCCbfFk",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=h_KJuCCbfFk",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-05",
+      "section": "Videoteca",
+      "title": "Colores",
+      "text": "Vocabulario de colores.\nVideo de YouTube: https://www.youtube.com/watch?v=eJUXB3iFNLo",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=eJUXB3iFNLo",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-06",
+      "section": "Videoteca",
+      "title": "Vocabulario",
+      "text": "Práctica de vocabulario general.\nVideo de YouTube: https://www.youtube.com/watch?v=tC59RtWWekc",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=tC59RtWWekc",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-07",
+      "section": "Videoteca",
+      "title": "Datos personales",
+      "text": "Expresiones relacionadas con datos personales.\nVideo de YouTube: https://www.youtube.com/watch?v=Z631p3qwiPM",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=Z631p3qwiPM",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-08",
+      "section": "Videoteca",
+      "title": "Preguntas",
+      "text": "Formas de realizar preguntas.\nVideo de YouTube: https://www.youtube.com/watch?v=hSEYblp4n7k",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=hSEYblp4n7k",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-09",
+      "section": "Videoteca",
+      "title": "Días y meses",
+      "text": "Vocabulario del calendario.\nVideo de YouTube: https://www.youtube.com/watch?v=qNPqAYsGPqQ",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=qNPqAYsGPqQ",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-10",
+      "section": "Videoteca",
+      "title": "Verbos",
+      "text": "Vocabulario de acciones.\nVideo de YouTube: https://www.youtube.com/watch?v=rjknZV6-gnE",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=rjknZV6-gnE",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "video-11",
+      "section": "Videoteca",
+      "title": "Pronombres",
+      "text": "Práctica de pronombres.\nVideo de YouTube: https://www.youtube.com/watch?v=R6p6m2_kfnI",
+      "kind": "resource",
+      "url": "https://www.youtube.com/watch?v=R6p6m2_kfnI",
+      "source": "Recurso audiovisual enlazado por la plataforma."
+    },
+    {
+      "id": "recurso-01",
+      "section": "Recursos externos",
+      "title": "Colección LSEC: vocabulario cotidiano",
+      "text": "Colección temática. Acceso a recopilaciones de tutoriales ecuatorianos sobre expresiones de uso diario.",
+      "kind": "resource",
+      "url": "https://www.wikinclusion.org/index.php/VIDEOS_LENGUA_DE_SE%C3%91AS_ECUATORIANA",
+      "source": "Recurso enlazado desde js/datos.js; comprobar disponibilidad y autoría al consultarlo."
+    },
+    {
+      "id": "recurso-02",
+      "section": "Recursos externos",
+      "title": "Colección LSEC: familia y comunidad",
+      "text": "Familia y comunidad. Busca materiales sobre parentesco, presentaciones y vida comunitaria.",
+      "kind": "resource",
+      "url": "https://www.wikinclusion.org/index.php/VIDEOS_LENGUA_DE_SE%C3%91AS_ECUATORIANA",
+      "source": "Recurso enlazado desde js/datos.js; comprobar disponibilidad y autoría al consultarlo."
+    },
+    {
+      "id": "recurso-03",
+      "section": "Recursos externos",
+      "title": "Colección LSEC: escuela y educación",
+      "text": "Escuela y educación. Material para ampliar vocabulario relacionado con el entorno escolar.",
+      "kind": "resource",
+      "url": "https://www.wikinclusion.org/index.php/VIDEOS_LENGUA_DE_SE%C3%91AS_ECUATORIANA",
+      "source": "Recurso enlazado desde js/datos.js; comprobar disponibilidad y autoría al consultarlo."
+    },
+    {
+      "id": "recurso-04",
+      "section": "Recursos externos",
+      "title": "Colección LSEC: colores y números",
+      "text": "Colores y números. Recursos para practicar vocabulario básico y categorías visuales.",
+      "kind": "resource",
+      "url": "https://www.wikinclusion.org/index.php/VIDEOS_LENGUA_DE_SE%C3%91AS_ECUATORIANA",
+      "source": "Recurso enlazado desde js/datos.js; comprobar disponibilidad y autoría al consultarlo."
+    },
+    {
+      "id": "recurso-05",
+      "section": "Recursos externos",
+      "title": "Colección LSEC: acciones y preguntas",
+      "text": "Acciones y preguntas. Consulta materiales sobre verbos, preguntas y expresiones.",
+      "kind": "resource",
+      "url": "https://www.wikinclusion.org/index.php/VIDEOS_LENGUA_DE_SE%C3%91AS_ECUATORIANA",
+      "source": "Recurso enlazado desde js/datos.js; comprobar disponibilidad y autoría al consultarlo."
+    },
+    {
+      "id": "recurso-06",
+      "section": "Recursos externos",
+      "title": "FENASEC: historia y comunidad sorda",
+      "text": "Historia y cultura. Video y material institucional para conocer la organización de la comunidad sorda ecuatoriana.",
+      "kind": "resource",
+      "url": "https://fenasec-ecu.wixsite.com/fenasec/historia",
+      "source": "Recurso enlazado desde js/datos.js; comprobar disponibilidad y autoría al consultarlo."
+    },
+    {
+      "id": "alfabeto-manual",
+      "section": "Abecedario",
+      "title": "Abecedario manual publicado en la plataforma",
+      "text": "La plataforma contiene imágenes para las letras: A, B, C, CH, D, E, F, G, H, I, J, K, L, LL, M, N, Ñ, O, P, Q, R, RR, S, T, U, V, W, X, Y, Z. Estas imágenes son recursos de apoyo para el alfabeto manual. No describen por sí solas el movimiento, el contexto ni la gramática de la LSEC; no deben usarse para deletrear todas las palabras ni como sustituto de la lengua.",
+      "kind": "platform",
+      "source": "Inventario de letras y rutas de imágenes definido en js/datos.js."
+    },
+    {
+      "id": "plataforma-secciones",
+      "section": "Uso de la plataforma",
+      "title": "Secciones de LSEC San Agustín",
+      "text": "La plataforma incluye Abecedario, Videoteca, Aprende LSEC, Glosario LSEC, Actividades, Cultura e inclusión, Chatbot LSEC y El proyecto. Orienta a la persona hacia la sección que corresponda. Si se necesita una seña concreta, recomienda el Diccionario de Lengua de Señas Ecuatoriano Gabriel Román de CONADIS y aclara que la plataforma educativa no sustituye la enseñanza de personas sordas o docentes competentes.",
+      "kind": "platform",
+      "source": "Nombres de secciones descritos en el Worker y en la interfaz de la plataforma."
+    },
+    {
+      "id": "proposito-plataforma",
+      "section": "El proyecto",
+      "title": "Propósito educativo de LSEC San Agustín",
+      "text": "LSEC San Agustín es una plataforma educativa vinculada a la Unidad Educativa San Agustín, en Ecuador. Su propósito es acercar la Lengua de Señas Ecuatoriana a estudiantes, docentes y comunidad educativa, ofrecer recursos de consulta y promover comunicación accesible, respeto e inclusión. No atribuyas autorías, nombres, fechas o resultados que no estén documentados en el contexto institucional del Worker.",
+      "kind": "platform",
+      "source": "Contexto institucional documentado en el Worker V9."
+    },
+    {
+      "id": "source-conadis",
+      "section": "LSEC y recursos ecuatorianos",
+      "title": "Diccionario de Lengua de Señas Ecuatoriano «Gabriel Román»",
+      "text": "CONADIS informa que la versión web del diccionario cuenta con alrededor de 5.000 palabras e incluye gráficos y videos. Señala que el desarrollo contó con apoyo de FENASEC y la Universidad Tecnológica Indoamérica. Es una referencia prioritaria para consultar vocabulario ecuatoriano; una entrada concreta debe revisarse en el propio recurso.",
+      "kind": "external_reference",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/",
+      "source": "CONADIS"
+    },
+    {
+      "id": "source-un-crpd-21",
+      "section": "Derechos y accesibilidad",
+      "title": "Convención sobre los Derechos de las Personas con Discapacidad: artículo 21",
+      "text": "El artículo 21 establece medidas para facilitar que las personas con discapacidad ejerzan la libertad de expresión y accedan a información en igualdad, incluyendo el reconocimiento y la promoción del uso de las lenguas de señas. Al explicar derechos, distinguir el texto de la Convención de las normas nacionales de aplicación.",
+      "kind": "external_reference",
+      "url": "https://www.un.org/development/desa/disabilities/convention-on-the-rights-of-persons-with-disabilities/article-21-freedom-of-expression-and-opinion-and-access-to-information.html",
+      "source": "Naciones Unidas"
+    },
+    {
+      "id": "source-un-sign-day",
+      "section": "Historia y reconocimiento",
+      "title": "Día Internacional de las Lenguas de Señas",
+      "text": "Naciones Unidas señala que la Asamblea General proclamó el 23 de septiembre como Día Internacional de las Lenguas de Señas para crear conciencia sobre su importancia para la plena realización de los derechos humanos de las personas sordas. La ONU también describe las lenguas de señas como lenguas naturales completas y distintas de las lenguas habladas.",
+      "kind": "external_reference",
+      "url": "https://www.un.org/en/observances/sign-languages-day",
+      "source": "Naciones Unidas"
+    },
+    {
+      "id": "source-wfd-variation",
+      "section": "Lingüística y variación",
+      "title": "Declaración de la WFD sobre la estandarización de las lenguas de señas",
+      "text": "La Federación Mundial de Personas Sordas advierte que imponer una única seña por concepto puede borrar la variación natural. La variación puede ser regional, generacional, social, educativa y léxica. La documentación debe reflejar los usos de las comunidades y no eliminar variantes sin justificación.",
+      "kind": "external_reference",
+      "url": "https://wfdeaf.org/wfd-statement-on-standardized-sign-language/",
+      "source": "World Federation of the Deaf"
+    },
+    {
+      "id": "source-wfd-deaf-led",
+      "section": "Comunidad sorda y enseñanza",
+      "title": "Primacía de las personas sordas en el desarrollo y enseñanza de sus lenguas",
+      "text": "La WFD sostiene que las personas sordas y sus comunidades deben ocupar un lugar central en las actividades relacionadas con sus lenguas, incluida la enseñanza y la investigación. La experiencia vivida de las personas usuarias debe reconocerse y su participación debe ser efectiva.",
+      "kind": "external_reference",
+      "url": "https://wfdeaf.org/position-paper-on-the-primacy-of-deaf-people-in-the-development-and-teaching-of-national-sign-languages/",
+      "source": "World Federation of the Deaf"
+    },
+    {
+      "id": "source-wfd-rights",
+      "section": "Derechos lingüísticos",
+      "title": "Derechos de las lenguas de señas",
+      "text": "La WFD resume instrumentos de derechos humanos que incluyen el reconocimiento de las lenguas de señas, la accesibilidad, la educación y la identidad cultural y lingüística de las comunidades sordas. Para una consulta jurídica concreta, verificar el texto oficial de la Convención y la legislación del país.",
+      "kind": "external_reference",
+      "url": "https://wfdeaf.org/resources/sign-language-rights/",
+      "source": "World Federation of the Deaf"
+    },
+    {
+      "id": "source-wfd-early-language",
+      "section": "Adquisición y educación",
+      "title": "Acceso temprano a lenguas de señas",
+      "text": "La WFD explica que el acceso temprano a una lengua natural de señas es importante para el desarrollo lingüístico y el bienestar de niñas y niños sordos. Al abordar políticas educativas o sanitarias, distinguir la posición institucional de la WFD de la evidencia científica individual y consultar fuentes académicas adicionales.",
+      "kind": "external_reference",
+      "url": "https://wfdeaf.org/resources/position-paper-on-access-to-sign-languages-as-a-health-need/",
+      "source": "World Federation of the Deaf"
+    },
+    {
+      "id": "source-wfd-charter",
+      "section": "Derechos y cultura",
+      "title": "Carta de la WFD sobre los derechos a las lenguas de señas",
+      "text": "La Carta de la WFD destaca la necesidad de formación en lenguas de señas, acceso a intérpretes y participación plena de las personas sordas. Los avatares o sistemas automatizados pueden tener usos limitados, pero no deben presentarse como reemplazo de intérpretes cualificados.",
+      "kind": "external_reference",
+      "url": "https://wfdeaf.org/wp-content/uploads/WFD-Charter-on-Sign-Language-Rights-for-All.doc.pdf",
+      "source": "World Federation of the Deaf"
+    }
+  ],
+  "sources": [
+    {
+      "name": "CONADIS — Diccionario Gabriel Román",
+      "url": "https://www.consejodiscapacidades.gob.ec/diccionario-de-lengua-de-senas-ecuatoriano-gabriel-roman/"
+    },
+    {
+      "name": "Naciones Unidas — Artículo 21 CRPD",
+      "url": "https://www.un.org/development/desa/disabilities/convention-on-the-rights-of-persons-with-disabilities/article-21-freedom-of-expression-and-opinion-and-access-to-information.html"
+    },
+    {
+      "name": "Naciones Unidas — Día Internacional de las Lenguas de Señas",
+      "url": "https://www.un.org/en/observances/sign-languages-day"
+    },
+    {
+      "name": "WFD — Variación y estandarización",
+      "url": "https://wfdeaf.org/wfd-statement-on-standardized-sign-language/"
+    },
+    {
+      "name": "WFD — Primacía de personas sordas",
+      "url": "https://wfdeaf.org/position-paper-on-the-primacy-of-deaf-people-in-the-development-and-teaching-of-national-sign-languages/"
+    },
+    {
+      "name": "WFD — Derechos lingüísticos",
+      "url": "https://wfdeaf.org/resources/sign-language-rights/"
+    },
+    {
+      "name": "WFD — Acceso temprano",
+      "url": "https://wfdeaf.org/resources/position-paper-on-access-to-sign-languages-as-a-health-need/"
+    },
+    {
+      "name": "WFD — Charter",
+      "url": "https://wfdeaf.org/wp-content/uploads/WFD-Charter-on-Sign-Language-Rights-for-All.doc.pdf"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+/* ==========================================================================
+   MÓVIL Y TABLET · LSEC San Agustín
+   --------------------------------------------------------------------------
+   Se carga al final. No es la versión de escritorio "encogida": en teléfono y
+   tablet el menú pasa a ser un panel lateral, las tarjetas se recomponen y los
+   botones y fichas tienen tamaño táctil (≥ 44 px).
+   Puntos de corte:  1240 (portátiles) · 1024 (tablet: menú en panel) ·
+                     760 (tablet vertical) · 640 (teléfono) · baja altura (horizontal)
+   ========================================================================== */
+
+/* ---------- Portátiles pequeños y tablets en horizontal ---------- */
+@media (max-width: 1240px) {
+  /* Los títulos de los banners ocupan todo el ancho para mostrarse en una sola línea:
+     el botón / la ilustración pasan debajo del texto en lugar de quitarle espacio. */
+  .callout { flex-direction: column; align-items: flex-start; }
+  .culture-banner { grid-template-columns: minmax(0, 1fr); }
+  .culture-banner img { width: min(60%, 290px); }
+  :root { --lado: 228px; }
+  .feature-grid.glo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sa-quotes-inner { grid-template-columns: 210px minmax(0, 1fr); }
+  .sa-gallery { grid-row: span 2; align-self: start; }
+  .sa-quotes-side p { max-width: 56ch; }
+  .search-box { width: min(260px, 24vw); }
+}
+
+/* ---------- Tablet y teléfono: el menú pasa a ser un panel ---------- */
+@media (max-width: 1024px) {
+  :root { --lado: min(288px, 86vw); }
+  body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  body:has(.sidebar.open) { overflow: hidden; }
+
+  .sidebar {
+    z-index: 30;
+    padding-left: calc(16px + env(safe-area-inset-left, 0px));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-102%);
+    visibility: hidden;
+    box-shadow: none;
+    transition: transform .34s var(--fx-ease), visibility 0s .34s, box-shadow .34s ease;
+  }
+  .sidebar.open { transform: none; visibility: visible; box-shadow: 0 0 60px rgba(0, 0, 0, .55); transition-delay: 0s; }
+  .nav-link { min-height: 52px; }
+  .main-area { margin-left: 0; }
+  .mobile-menu { display: grid; flex: none; }
+  .topbar { height: 56px; gap: 10px; }
+  .breadcrumb { flex: 1; min-width: 0; overflow: hidden; }
+  .breadcrumb span, .breadcrumb b { display: none; }
+  .breadcrumb strong { overflow: hidden; text-overflow: ellipsis; font-size: 1.25rem; }
+  .search-box { width: min(240px, 32vw); }
+  .theme-toggle-label, .teacher-btn span { display: none; }
+  .theme-toggle, .teacher-btn { justify-content: center; width: 42px; min-height: 42px; padding: 0; }
+  .teacher-btn { font-size: 1.05rem; }
+
+  .hero { grid-template-columns: 1fr; padding-top: 0; text-align: left; }
+  .hero::before { opacity: .2; background-position: right top; }
+  .hero-copy { max-width: none; }
+  /* La pintura pasa a ser una franja superior que se funde hacia abajo con el texto */
+  .hero-art { position: relative; z-index: 0; inset: auto; order: -1; width: calc(100% + 2 * var(--hero-pad)); height: clamp(180px, 40vw, 290px); margin: 0 calc(-1 * var(--hero-pad)) -26px; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+  .hero-art img { object-position: 50% 18%; transform: none; }
+  .hero-art::after { background: radial-gradient(50% 60% at 60% 24%, rgba(242, 200, 95, .18), transparent 70%), linear-gradient(0deg, rgba(5, 43, 23, .7) 0%, rgba(5, 43, 23, 0) 45%); }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-grid.glo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alphabet-layout { grid-template-columns: 1fr; }
+  .letter-detail { position: static; width: min(100%, 560px); margin-inline: auto; scroll-margin-top: 80px; }
+  .letter-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+  .page-intro::before { width: min(300px, 42%); opacity: .8; }
+  .culture-banner { grid-template-columns: 1fr; }
+  .culture-banner img { width: min(70%, 320px); }
+  .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--papel); }
+}
+
+/* ---------- Tablet en vertical ---------- */
+@media (max-width: 860px) {
+  .activity-hub-grid { grid-template-columns: 1fr; }
+  .activity-hub-card { width: min(100%, 440px); margin-inline: auto; }
+  .stats-row { grid-template-columns: 1fr; }
+  .stat-card { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 16px; padding-block: 16px; }
+  .stat-card strong { margin: 0; }
+  .callout { flex-direction: column; align-items: flex-start; }
+  .sa-quotes-inner { grid-template-columns: 1fr; justify-items: start; }
+  .sa-gallery { grid-row: auto; justify-self: center; max-width: min(230px, 64vw); }
+}
+
+/* ---------- Teléfono ---------- */
+@media (max-width: 640px) {
+  :root { --margen: 16px; }
+  html::before { background: radial-gradient(70% 40% at 100% 0%, color-mix(in srgb, var(--acc) 14%, transparent), transparent 70%); }
+  body::before { opacity: .55; }
+  h1 { font-size: clamp(1.5rem, 6.4vw, 1.8rem); }
+  h2 { font-size: 1.28rem; }
+
+  .topbar { height: 54px; }
+  .search-box { flex: 1; width: auto; min-width: 0; padding: 0 12px; min-height: 42px; }
+  .search-box input { font-size: 1rem; } /* 16 px evita que iPhone haga zoom al escribir */
+  .top-actions { flex: 1; justify-content: flex-end; }
+  .breadcrumb { display: none; }
+  .page-content { padding-top: 18px; padding-bottom: 44px; }
+  .footer { flex-direction: column; align-items: flex-start; text-align: left; }
+  .sa-footer-mid { text-align: left; }
+
+  .page-intro { flex-direction: column; align-items: flex-start; gap: 14px; min-height: 0; padding-bottom: 20px; margin-bottom: 22px; }
+  .page-intro::before { top: -8px; width: 46%; opacity: .5; }
+  .page-intro h1 { max-width: none; }
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro::before { position: static; order: -1; width: 92px; max-height: none; border-width: 4px; margin-bottom: -2px; }
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro { min-height: 0; }
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro .pill { position: static; order: -1; }
+  .section-head { flex-direction: column; align-items: flex-start; margin-top: 38px; }
+  #app > .section-head::before { display: none; }
+
+  .hero { --hero-pad: 18px; padding-bottom: 24px; border-radius: 26px; gap: 16px; }
+  .hero h1 { font-size: clamp(1.9rem, 8.4vw, 2.3rem); }
+  .hero .lead { font-size: .95rem; }
+  .hero .button-row { flex-direction: column; margin-top: 18px; }
+  .hero .button-row .btn { width: 100%; }
+  .hero-art { height: clamp(170px, 52vw, 240px); }
+  .sa-hero-motto { margin-top: 16px; font-size: .9rem; }
+
+  .feature-grid, .feature-grid.glo-grid { grid-template-columns: 1fr; gap: 12px; }
+  .feature-card { grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 2px; min-height: 0; padding: 14px 16px; }
+  .feature-card .feature-icon { grid-row: span 2; margin: 0; }
+  .feature-card h3 { font-size: 1.1rem; align-self: end; }
+  .feature-card p { align-self: start; }
+  .glo-card { display: grid; grid-template-columns: 46px 1fr; min-height: 0; }
+  .glo-card .feature-icon { grid-row: span 4; }
+  .glo-card-meta, .glo-card-go { grid-column: 2; justify-self: start; margin-top: 6px; }
+
+  .callout { padding: 26px 22px; border-radius: 26px; }
+  .callout .btn { width: 100%; }
+  .sa-quotes { padding: 28px 20px 34px; border-radius: 28px; }
+  .sa-quotes-inner { gap: 22px; }
+  .sa-quote-stage { min-height: 210px; }
+  .sa-quote blockquote { font-size: 1.12rem; }
+  .sa-quote-btn { width: 48px; height: 48px; }
+  .sa-quote-dots { margin-left: 4px; }
+
+  .letter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .letter-tile { padding: 6px 6px 5px; border-radius: 34px 34px 14px 14px; }
+  .letter-tile img { border-radius: 28px 28px 8px 8px; padding: 4px; }
+  .letter-tile span { font-size: 1.05rem; }
+  .big-letter { width: 82px; height: 94px; font-size: 2.8rem; }
+  .letter-controls .btn { padding: 0 10px; }
+  .letter-detail > .button-row { flex-direction: column; width: 100%; }
+  .letter-detail > .button-row .btn { width: 100%; }
+
+  .video-tools { flex-direction: column; }
+  .video-tools .btn { width: 100%; }
+  .search-input { flex: none; width: 100%; }
+  .video-grid { grid-template-columns: 1fr; gap: 16px; }
+  .video-play { padding: 11px 18px; }
+
+  .theory-grid { grid-template-columns: 1fr; gap: 12px; }
+  .theory-card { padding: 20px; }
+
+  .timeline::before { left: 9px; }
+  .timeline article { grid-template-columns: 1fr; gap: 6px; padding: 10px 0 10px 36px; }
+  .timeline article::after { left: 2px; top: 16px; }
+  .timeline strong { text-align: left; font-size: 1.15rem; }
+  .timeline p { border-radius: var(--r-m); padding: 12px 14px; }
+
+  .activity-box { padding: 20px 16px 22px; border-radius: 24px; }
+  .activity-hub-card { padding-top: 38px; }
+  .answer-btn { padding: 14px 16px; font-size: 1rem; }
+  .activity-box .button-row { flex-direction: column; }
+  .activity-box .button-row .btn { width: 100%; }
+  .activity-game-head { gap: 10px; }
+  .question-count { font-size: .86rem; }
+
+  .culture-banner { padding: 28px 20px 30px; border-radius: 28px; }
+  .culture-banner img { width: min(76%, 280px); }
+  .culture-banner .btn { width: 100%; }
+  .culture-topic-grid { grid-template-columns: minmax(0, 1fr); }
+  .culture-topic { padding: 22px 18px; }
+  .resource { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .notice-dedication { padding: 30px 22px; }
+  .notice-dedication::before { font-size: 6.5rem; left: 10px; }
+
+  /* Ventana de lectura: hoja que sube desde abajo */
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .content-modal { width: 100%; max-height: 92dvh; padding: 26px 20px calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; animation: subir .38s var(--fx-ease); }
+  .content-modal .button-row { flex-direction: column; }
+  .content-modal .button-row .btn { width: 100%; }
+
+  /* Glosario */
+  .glo-bar { gap: 8px; }
+  .glo-title { order: 3; flex-basis: 100%; }
+  .glo-tools { margin-left: auto; }
+  .glo-fs span { display: none; }
+  .glo-stage { height: clamp(300px, 54vh, 480px); }
+  .glo-arrow { width: 40px; height: 56px; font-size: 1.8rem; }
+  .glo-foot { flex-direction: column; align-items: stretch; gap: 8px; }
+  .glo-foot-info { order: 3; }
+  .glo-foot .btn { width: 100%; min-height: 48px; }
+  .glo-thumbs { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .glo-reader.is-full .glo-foot-info { display: none; }
+
+  /* Visor del abecedario */
+  .lv-stage { padding: 64px 12px 96px; }
+  .lv-btn span { display: none; }
+  .lv-arrow { top: auto; bottom: 20px; width: 60px; height: 60px; transform: none; }
+  .lv-arrow:not(:disabled):active { transform: scale(.92); }
+  .lv-prev { left: 20px; }
+  .lv-next { right: 20px; }
+  .lv-cap { position: absolute; bottom: 24px; left: 50%; flex-direction: column; align-items: center; gap: 0; transform: translateX(-50%); }
+}
+
+/* ---------- Teléfonos pequeños ---------- */
+@media (max-width: 380px) {
+  .letter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero h1 { font-size: 1.85rem; }
+  .brand strong { font-size: 1.5rem; }
+}
+
+/* ---------- Pantallas con poca altura (teléfono horizontal) ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .topbar { height: 54px; }
+  .page-content { padding-top: 16px; }
+  .sidebar { padding-top: 10px; }
+  .side-label { margin-top: 14px; }
+  .nav-link { min-height: 46px; }
+  .inclusion-mini p { display: none; }
+  .hero { --hero-pad: 22px; padding-top: var(--hero-pad); grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: 1.9rem; }
+  .hero-copy { max-width: 56%; }
+  .hero-art { position: absolute; z-index: -1; inset: 0 0 0 auto; order: 0; width: 56%; height: auto; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 46%); mask-image: linear-gradient(90deg, transparent 0, #000 46%); }
+  .hero-art img { object-position: 72% 20%; transform: none; }
+  .content-modal { max-height: 94dvh; }
+  .modal-backdrop { align-items: center; padding: 8px; }
+  .content-modal { border-radius: 24px; }
+  .glo-stage { height: 76vh; }
+  .lv-stage { padding: 56px clamp(70px, 9vw, 110px) 12px; }
+  .lv-arrow { top: 50%; bottom: auto; transform: translateY(-50%); width: 54px; height: 54px; }
+  .lv-arrow:not(:disabled):active { transform: translateY(-50%) scale(.92); }
+  .lv-prev { left: 14px; }
+  .lv-next { right: 14px; }
+  .lv-cap { position: static; flex-direction: row; align-items: baseline; gap: 12px; transform: none; }
+}
+
+/* ---------- Pantallas táctiles: sin efectos pesados ---------- */
+@media (pointer: coarse) {
+  .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav-link, .btn, .letter-tile { -webkit-tap-highlight-color: transparent; }
+}
+
+/* El proyecto en tablet: el texto no queda debajo del retrato */
+@media (min-width: 761px) and (max-width: 1100px) {
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro > div { padding-right: 200px; }
+}
+
+/* ---------- Portada en laptops pequeñas (1025–1279 px): misma composición que la tableta ---------- */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .hero { grid-template-columns: 1fr; padding-top: 0; text-align: left; }
+  .hero::before { opacity: .2; background-position: right top; }
+  .hero-copy { max-width: none; }
+  .hero-art { position: relative; z-index: 0; inset: auto; order: -1; width: calc(100% + 2 * var(--hero-pad)); height: clamp(220px, 30vw, 300px); margin: 0 calc(-1 * var(--hero-pad)) -26px; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+  .hero-art img { object-position: 78% 18%; }
+  .hero-art::after { background: linear-gradient(0deg, rgba(5, 43, 23, .7) 0%, rgba(5, 43, 23, 0) 45%); }
+}
+
+/* ---------- «Palabras de San Agustín»: fondo adaptado a pantallas medianas y pequeñas ---------- */
+@media (max-width: 1240px) {
+  .sa-quotes {
+    background:
+      linear-gradient(180deg, rgba(4, 38, 20, 0) 38%, rgba(4, 38, 20, .56) 72%, rgba(4, 38, 20, .5) 100%),
+      url(../assets/fondos/arcos/arcos-claro.svg) 0 0 / 132px 152px repeat,
+      url(../assets/images/san-agustin/fondo-inspiracion.webp) right 2% bottom 3% / min(94%, 540px) auto no-repeat,
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(224, 163, 26, .2), rgba(224, 163, 26, 0) 70%),
+      linear-gradient(150deg, var(--verde-noche) 0%, var(--verde-hondo) 55%, var(--verde) 100%);
+  }
+  .sa-quotes::before { background-position: 100% 0; background-size: auto 90%; mask-image: linear-gradient(180deg, #000, transparent 70%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); }
+}
+
+/* ---------- «El proyecto»: introducción más compacta y equilibrada (texto a la izquierda, retrato a la derecha) ---------- */
+@media (min-width: 761px) {
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(28px, 5vw, 72px);
+    row-gap: 16px;
+    align-items: center;
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro > div { grid-column: 1; grid-row: 1; align-self: end; padding-right: 0; }
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro .lead { max-width: 72ch; }
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro::before {
+    position: relative; top: auto; right: auto; opacity: 1;
+    grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end;
+    width: 156px; max-height: none; margin: 6px 6px 6px 0;
+  }
+  html[data-seccion=proyecto][data-seccion=proyecto][data-seccion=proyecto] .page-intro .pill { position: static; grid-column: 1; grid-row: 2; justify-self: start; align-self: start; }
+}
+
+/* Modo clase: solo en pantallas grandes; en el teléfono el botón no se muestra */
+@media (max-width: 760px) {
+  .teacher-btn { display: none; }
+}
+
+/* ==========================================================================
+   FLUIDEZ EN TELÉFONO Y TABLET (solo dispositivos táctiles o pantallas ≤ 760 px)
+   --------------------------------------------------------------------------
+   En computadora no se toca nada: todos los efectos y animaciones siguen igual.
+   Aquí se quita solo lo decorativo que cuesta trabajo al procesador del teléfono.
+   ========================================================================== */
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  /* Entrada de página: solo un fundido corto (sin escalar ni escalonar cada tarjeta) */
+  .fx-enter { animation: aparecer .18s ease backwards; }
+  .fx-enter .hero,
+  .fx-enter .feature-card,
+  .fx-enter .theory-card,
+  .fx-enter .activity-hub-card,
+  .fx-enter .stat-card,
+  .fx-enter .culture-topic,
+  .fx-enter .video-card { animation: none; }
+  .culture-topic details[open] > :not(summary) { animation: none; }
+
+  /* Sombras grandes → más cortas (menos píxeles que pintar al desplazarse) */
+  :root { --sombra-2: 0 2px 4px rgba(5, 43, 23, .07), 0 8px 18px rgba(5, 43, 23, .12); }
+  html[data-theme=dark] { --sombra-2: 0 2px 4px rgba(0, 0, 0, .45), 0 8px 18px rgba(0, 0, 0, .36); }
+
+  /* Sin desenfoque de fondo (backdrop-filter) en el visor del glosario */
+  .glo-reader, .glo-reader * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+  /* Robot del chatbot: parpadeo decorativo en reposo desactivado (al "pensar" sigue animándose) */
+  .robot-face .rb-eye, .robot-face .rb-tip { animation: none; }
+
+  /* Toque inmediato (sin esperar un posible doble toque) y blancos táctiles de al menos 44 px */
+  a, button, summary, label, input, select, textarea, [role=button], [data-letter], [data-go], [data-page] { touch-action: manipulation; }
+  .chatbot-suggestions button, .chatbot-clear { min-height: 44px; }
+}
+
+/* ---------- Botones táctiles de al menos 44 × 44 px (tablet y teléfono) ---------- */
+@media (pointer: coarse), (max-width: 1024px) {
+  .mobile-menu { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .theme-toggle, .teacher-btn { min-height: 44px; }
+  .btn { min-height: 44px; }
+  .culture-topic summary { min-height: 44px; }
+}
+@media (max-width: 1024px) {
+  .theme-toggle, .teacher-btn { width: 44px; min-width: 44px; }
+}
+
+/* ---------- Chatbot en teléfono: el texto de ayuda del cuadro cabe completo y el teclado no lo tapa ---------- */
+@media (max-width: 760px) {
+  /* Sugerencias: se acomodan en 2 columnas (las 4 visibles, sin barra ni texto cortado) */
+  .chatbot-suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow: visible; padding: 0 14px 14px; }
+  .chatbot-suggestions button { flex: none; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 18px; line-height: 1.2; text-align: center; white-space: normal; display: flex; align-items: center; justify-content: center; }
+  /* Cuadro de escribir: el texto de ayuda cabe completo y sin barras de desplazamiento visibles */
+  .chatbot-form { align-items: stretch; }
+  .chatbot-form textarea { min-height: 66px; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .chatbot-form textarea::-webkit-scrollbar { display: none; }
+  .chatbot-send { align-self: center; min-height: 48px; }
+}
+@media (max-width: 400px) {
+  .chatbot-form textarea::placeholder { font-size: 14px; }
+  .chatbot-suggestions button { font-size: .76rem; padding: 8px 8px; }
+}
+.chatbot-form { scroll-margin-bottom: 16px; }
+
+/* "Modo clase" oculto también con el teléfono girado (horizontal): sigue visible en tablet y computador */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .teacher-btn { display: none; }
+}
+
+/* ---------- Portada en teléfono y tableta: la pintura se ve COMPLETA y centrada, sin recortes ---------- */
+/* (solo hasta 1024 px y con la portada apilada; el computador y el teléfono girado no cambian) */
+@media (max-width: 1024px) and (not ((max-height: 520px) and (orientation: landscape))) {
+  .hero-art { height: auto; aspect-ratio: 1940 / 810; margin-bottom: 0; }
+  .hero-art img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 50%; }
+}
+
+/* Teléfono girado (horizontal): la portada también se apila arriba, completa y sin quedar detrás del texto */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 1024px) {
+  .hero { padding-top: 0; }
+  .hero-copy { max-width: none; }
+  .hero-art { position: relative; z-index: 0; inset: auto; order: -1; width: calc(100% + 2 * var(--hero-pad)); height: auto; aspect-ratio: 1940 / 810; margin: 0 calc(-1 * var(--hero-pad)) 0; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+  .hero-art img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 50%; }
+  .hero-art::after { background: linear-gradient(0deg, rgba(5, 43, 23, .7) 0%, rgba(5, 43, 23, 0) 45%); }
+}
+
+/* ---------- Cambio de tema en teléfono y tablet: todo cambia a la vez, sin desvanecidos parciales ---------- */
+html.theme-instant, html.theme-instant *, html.theme-instant *::before, html.theme-instant *::after { transition: none !important; }
+
+/* ---------- Teléfono: el botón de tema muestra su texto ("Modo oscuro" / "Modo claro") ---------- */
+@media (max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .theme-toggle { width: auto; min-width: 44px; padding: 0 16px; gap: 8px; }
+  .theme-toggle-label { display: inline; white-space: nowrap; }
+}
