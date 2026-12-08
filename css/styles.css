@@ -1455,6 +1455,7 @@ html:has(.nav-link.active[data-page=chatbot]) { --acc: var(--oro); --acc-suave: 
 .chatbot-shell { overflow: hidden; border: 1px solid var(--linea); border-radius: 24px; background: var(--superficie); box-shadow: var(--sombra-2); }
 .chatbot-heading { display:flex; align-items:center; gap:13px; padding:18px 22px; color:#f5f7ef; background:linear-gradient(110deg,#06351d,#07572b 70%,#0b6936); border-bottom:3px solid var(--oro); }
 .chatbot-avatar { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:15px 15px 9px 9px; color:#2c2105; background:linear-gradient(145deg,#f8dc8a,#d99a13); font-size:1.65rem; box-shadow:0 5px 14px #0003; }
+.chatbot-avatar .robot-face { width:34px; height:34px; overflow:visible; }
 .chatbot-heading > div:nth-child(2) { display:grid; gap:2px; min-width:0; }
 .chatbot-heading strong { font-family:var(--f-titulo); font-size:1.18rem; }
 .chatbot-heading span { color:#d9e9dd; font-size:.78rem; }

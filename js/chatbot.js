@@ -5,6 +5,15 @@
 (function () {
   const MAX_INPUT = 2000;
   const MAX_HISTORY = 24;
+  const ROBOT = '<svg class="robot-face" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+    '<path d="M24 14V9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<circle cx="24" cy="7" r="2.8" fill="currentColor"/>' +
+    '<rect x="9" y="14" width="30" height="25" rx="9.5" fill="none" stroke="currentColor" stroke-width="2.8"/>' +
+    '<path d="M5 23.5v8M43 23.5v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>' +
+    '<ellipse cx="18" cy="25.5" rx="2.7" ry="3.1" fill="currentColor"/>' +
+    '<ellipse cx="30" cy="25.5" rx="2.7" ry="3.1" fill="currentColor"/>' +
+    '<path d="M18.2 32c3.5 2.5 7.9 2.5 11.6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
+    "</svg>";
   let history = [];
   let sending = false;
 
@@ -19,7 +28,7 @@
   window.chatbotPage = function chatbotPage() {
     return `${pageIntro("PREGUNTA, EXPLORA Y APRENDE", "Chatbot LSEC", "Un asistente educativo para conocer la Lengua de Señas Ecuatoriana y descubrir otras lenguas de señas, sus historias y sus comunidades.", "Asistente educativo")}
       <section class="chatbot-shell" aria-label="Asistente de lengua de señas">
-        <div class="chatbot-heading"><div class="chatbot-avatar" aria-hidden="true">✧</div><div><strong>Asistente LSEC San Agustín</strong><span><i class="chatbot-status-dot"></i> ${configured() ? "Conexión configurada · Gemini" : "Interfaz preparada · conexión pendiente"}</span></div><span class="chatbot-model-tag">IA EDUCATIVA</span></div>
+        <div class="chatbot-heading"><div class="chatbot-avatar" aria-hidden="true">${ROBOT}</div><div><strong>Asistente LSEC San Agustín</strong><span><i class="chatbot-status-dot"></i> ${configured() ? "Conexión configurada · Gemini" : "Interfaz preparada · conexión pendiente"}</span></div><span class="chatbot-model-tag">IA EDUCATIVA</span></div>
         <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-label="Conversación">
           <article class="chat-message assistant"><div class="chat-message-label">ASISTENTE LSEC</div><p>¡Hola! Soy el asistente educativo de LSEC San Agustín. Puedes preguntarme sobre la historia de la LSEC, otras lenguas de señas, cultura sorda, lingüística e inclusión.</p><p class="chatbot-hint">Puedo explicar y orientar, pero no sustituyo a docentes ni a instructores sordos. Para aprender una seña concreta, consulta materiales validados por la comunidad sorda.</p></article>
         </div>
