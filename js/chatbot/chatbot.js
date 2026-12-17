@@ -102,6 +102,41 @@
   }
   function apiBase() { return String(window.LSEC_CHATBOT_API_URL || "").replace(/\/+$/, ""); }
   function configured() { return /^https:\/\//i.test(apiBase()); }
+
+  /* El Worker puede devolver las fuentes dentro de answer (Markdown) y también
+     en data.sources. Esta función aprovecha el segundo formato sin duplicar
+     enlaces que ya estén incluidos en la respuesta. Solo acepta direcciones HTTPS. */
+  function includeWorkerSources(answer, sources) {
+    let result = String(answer || "").trim();
+    if (!Array.isArray(sources) || !sources.length) return result;
+
+    const known = new Set();
+    const foundUrls = result.match(/https:\/\/[^\s)<>]+/gi) || [];
+    foundUrls.forEach(url => known.add(url.replace(/[.,;:!?]+$/, "")));
+
+    const additions = [];
+    sources.slice(0, 8).forEach(source => {
+      const uri = String(source && (source.uri || source.url) || "").trim();
+      if (!/^https:\/\//i.test(uri) || known.has(uri)) return;
+      try {
+        const parsed = new URL(uri);
+        if (parsed.protocol !== "https:" || !parsed.hostname) return;
+      } catch (_) { return; }
+      known.add(uri);
+      const title = String(source.title || parsedTitle(uri)).replace(/[\[\]()*]/g, "").trim().slice(0, 120) || "Fuente consultada";
+      additions.push(`- [${title}](${uri})`);
+    });
+
+    if (!additions.length) return result;
+    if (/fuentes consultadas en internet/i.test(result)) return result;
+    return (result ? result + "\n\n" : "") + "Fuentes consultadas en internet:\n" + additions.join("\n");
+  }
+
+  function parsedTitle(uri) {
+    try { return new URL(uri).hostname.replace(/^www\./i, ""); }
+    catch (_) { return "Fuente consultada"; }
+  }
+
   function messageHTML(role, text, opts) {
     const o = opts || {};
     const label = role === "user" ? "TÚ" : "ASISTENTE LSEC";
@@ -343,7 +378,10 @@
         err.userMessage = data.error || (response.status === 429 ? "Se alcanzó el límite temporal de consultas. Inténtalo más tarde." : "No se pudo obtener una respuesta.");
         throw err;
       }
-      const answer = String(data.answer || "No recibí una respuesta válida. Inténtalo de nuevo.").slice(0, 16000);
+      const answer = includeWorkerSources(
+        String(data.answer || "No recibí una respuesta válida. Inténtalo de nuevo."),
+        data.sources
+      ).slice(0, 16000);
       history.push({ role: "user", text: clean }, { role: "model", text: answer });
       history = history.slice(-MAX_HISTORY);
       store("assistant", answer);
